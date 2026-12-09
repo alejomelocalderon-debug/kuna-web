@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Intranet KUNA — Mi panel</title>
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/css/marca.css">
+<link rel="stylesheet" href="../assets/css/intranet.css">
+</head>
+<body>
+<header class="bar-top"><div class="in">
+  <a class="marca" href="../"><img src="../assets/img/logo-blanco.svg" alt="KUNA"><span>Intranet</span></a>
+  <div class="user"><span data-nombre></span><button type="button" data-salir>Cerrar sesión</button></div>
+</div></header>
+
+<main>
+  <div class="head">
+    <div><p class="sub" id="hoy"></p><h1>Hola, <span data-nombre></span></h1><p class="sub" id="cargo"></p></div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="fila"><h2>Jornada de hoy</h2><span id="j-estado"></span></div>
+      <p class="big" id="j-hora">—</p>
+      <p class="label" id="j-franja"></p>
+      <button class="btn btn-accent" id="j-btn" type="button">Iniciar jornada</button>
+    </section>
+    <section class="card">
+      <h2>Horas marcadas esta semana</h2>
+      <p><span class="big" id="s-total">0</span> <span class="muted" id="s-meta"></span></p>
+      <div class="semana" id="s-dias"></div>
+    </section>
+    <section class="card oscura">
+      <h2>Honorario estimado del mes</h2>
+      <p class="big" id="l-total">—</p>
+      <div class="fila"><span class="label">Fijo</span><span id="l-fijo"></span></div>
+      <div class="fila"><span class="label">Variable (puntaje <span id="l-pts"></span>)</span><span id="l-var"></span></div>
+      <div class="fila"><span class="label">Horas con evidencia aprobada</span><span id="l-horas"></span></div>
+      <small id="l-nota"></small>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="fila"><h2 id="p-titulo">Puntaje del mes</h2><small>Se actualiza con cada evidencia revisada por la gerencia</small></div>
+    <div class="kpis" id="p-items"></div>
+    <div class="escala" id="p-escala"></div>
+  </section>
+
+  <div class="cols">
+    <section class="card ancha">
+      <h2>Mis entregables del mes</h2>
+      <div class="tabla"><table><thead><tr><th>Entregable</th><th>Cliente</th><th>Vence</th><th>Estado</th></tr></thead><tbody id="t-ent"></tbody></table></div>
+    </section>
+    <section class="card">
+      <h2>Cargar evidencia</h2>
+      <form class="form" id="f-ev">
+        <label for="ev-ent">Entregable
+          <select id="ev-ent"></select></label>
+        <div class="dos">
+          <label for="ev-cli">Cliente<input id="ev-cli" required></label>
+          <label for="ev-h" style="flex:0 1 110px">Horas<input id="ev-h" type="number" min="0.25" max="12" step="0.25" required></label>
+        </div>
+        <label for="ev-desc">Qué hiciste<input id="ev-desc" required maxlength="200"></label>
+        <label for="ev-link">Enlace al soporte (Drive, etc.)<input id="ev-link" type="url" placeholder="https://"></label>
+        <label for="ev-file">O sube el archivo<input id="ev-file" type="file"></label>
+        <label for="ev-nota">Nota para la gerencia<textarea id="ev-nota" rows="2" maxlength="500"></textarea></label>
+        <button class="btn btn-accent" type="submit">Enviar a revisión</button>
+      </form>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Mis evidencias del mes</h2>
+    <div class="tabla"><table><thead><tr><th>Fecha</th><th>Actividad</th><th>Cliente</th><th>Horas</th><th>Estado</th><th>Comentario</th></tr></thead><tbody id="t-ev"></tbody></table></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/calculos.js"></script>
+<script src="../assets/js/datos.js"></script>
+<script src="../assets/js/comun.js"></script>
+<script src="../assets/js/colaborador.js"></script>
+</body>
+</html>

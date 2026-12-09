@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Intranet KUNA — Gerencia</title>
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/css/marca.css">
+<link rel="stylesheet" href="../assets/css/intranet.css">
+</head>
+<body>
+<header class="bar-top"><div class="in">
+  <a class="marca" href="../"><img src="../assets/img/logo-blanco.svg" alt="KUNA"><span>Intranet · Gerencia</span></a>
+  <div class="user"><span data-nombre></span><button type="button" data-salir>Cerrar sesión</button></div>
+</div></header>
+
+<main>
+  <div class="head">
+    <div><p class="sub">Panel de gerencia</p><h1>Así va el equipo de KUNA</h1></div>
+    <label for="mes" style="flex-direction:row;align-items:center;gap:10px">Mes <input id="mes" type="month" style="width:auto"></label>
+  </div>
+
+  <div class="grid">
+    <section class="card"><p class="label">Personas activas</p><p class="big" id="k-personas">—</p><small>Prestación de servicios</small></section>
+    <section class="card"><p class="label">Horas soportadas del mes</p><p class="big" id="k-horas">—</p><small id="k-horas-meta"></small></section>
+    <section class="card" style="background:var(--k-warn-bg);border-color:#F2D7A6"><p class="label" style="color:var(--k-warn-ink)">Evidencias por revisar</p><p class="big" id="k-pend" style="color:var(--k-warn-ink)">—</p><small style="color:var(--k-warn-ink)">Revisar en máximo 3 días hábiles</small></section>
+    <section class="card oscura"><p class="label">Liquidación estimada del mes</p><p class="big" id="k-liq">—</p><small id="k-liq-det"></small></section>
+  </div>
+
+  <section class="card">
+    <h2>Equipo</h2>
+    <div class="tabla"><table><thead><tr><th>Persona</th><th>Cargo</th><th>Horas soportadas</th><th>Horas marcadas</th><th>Puntaje</th><th>Fijo</th><th>Variable</th><th>Total</th><th></th></tr></thead><tbody id="t-equipo"></tbody></table></div>
+    <div id="alertas" class="form"></div>
+  </section>
+
+  <section class="card">
+    <h2>Evidencias por revisar</h2>
+    <div id="pend"></div>
+  </section>
+
+  <div class="cols">
+    <section class="card">
+      <h2>Asignar entregable</h2>
+      <form class="form" id="f-ent">
+        <label for="en-per">Persona<select id="en-per" required></select></label>
+        <label for="en-tit">Entregable<input id="en-tit" required maxlength="160"></label>
+        <div class="dos">
+          <label for="en-cli">Cliente<input id="en-cli" required list="clientes"></label>
+          <label for="en-vence">Vence<input id="en-vence" type="date" required></label>
+        </div>
+        <datalist id="clientes"><option value="ACA"><option value="Zipa Lo Tiene"><option value="KUNA"></datalist>
+        <button class="btn btn-dark" type="submit">Asignar</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Evaluación de la gerencia</h2>
+      <p class="muted" style="font-size:14px">Tiempo de respuesta y asistencia a reuniones del mes seleccionado.</p>
+      <form class="form" id="f-eval">
+        <label for="ev-per">Persona<select id="ev-per" required></select></label>
+        <div class="dos">
+          <label for="ev-resp">Respuesta (0–20)<input id="ev-resp" type="number" min="0" max="20" step="0.5" required></label>
+          <label for="ev-reu">Reuniones (0–10)<input id="ev-reu" type="number" min="0" max="10" step="0.5" required></label>
+        </div>
+        <label for="ev-obs">Observaciones<textarea id="ev-obs" rows="2"></textarea></label>
+        <button class="btn btn-dark" type="submit">Guardar evaluación</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="cols">
+    <section class="card ancha">
+      <h2>Contrato de cada persona</h2>
+      <form class="form" id="f-per">
+        <label for="pe-per">Persona<select id="pe-per"></select></label>
+        <div class="dos">
+          <label for="pe-nom">Nombre<input id="pe-nom" required></label>
+          <label for="pe-cargo">Cargo<input id="pe-cargo"></label>
+        </div>
+        <div class="dos">
+          <label for="pe-meta">Horas por semana<input id="pe-meta" type="number" min="0" max="48" step="0.5"></label>
+          <label for="pe-fijo">Honorario fijo<input id="pe-fijo" type="number" min="0" step="1000"></label>
+          <label for="pe-var">Variable máximo<input id="pe-var" type="number" min="0" step="1000"></label>
+        </div>
+        <div class="dos">
+          <label for="pe-franja">Franja pactada<input id="pe-franja"></label>
+          <label for="pe-rol">Rol<select id="pe-rol"><option value="colaborador">Colaborador(a)</option><option value="gerencia">Gerencia</option></select></label>
+        </div>
+        <label style="flex-direction:row;align-items:center;gap:10px;font-weight:500"><input id="pe-activo" type="checkbox" style="width:20px;min-height:20px"> Usuario activo (desmárcalo al terminar el contrato)</label>
+        <button class="btn btn-dark" type="submit">Guardar cambios</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Crear usuario</h2>
+      <div id="crear-real" class="form" hidden>
+        <p style="font-size:14px">Por seguridad, los usuarios se crean en Supabase:</p>
+        <ol style="font-size:14px;margin:0;padding-left:18px;display:grid;gap:6px">
+          <li>Entra a Supabase › Authentication › Users › Add user.</li>
+          <li>Escribe el correo y una clave temporal, y marca “Auto confirm”.</li>
+          <li>Vuelve aquí, recarga y completa su contrato en el formulario de al lado.</li>
+        </ol>
+      </div>
+      <form class="form" id="f-nuevo" hidden>
+        <label for="nu-nom">Nombre<input id="nu-nom" required></label>
+        <label for="nu-cargo">Cargo<input id="nu-cargo" required></label>
+        <label for="nu-email">Correo<input id="nu-email" type="email" required></label>
+        <label for="nu-clave">Clave temporal<input id="nu-clave" required minlength="6"></label>
+        <button class="btn btn-dark" type="submit">Crear usuario</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/calculos.js"></script>
+<script src="../assets/js/datos.js"></script>
+<script src="../assets/js/comun.js"></script>
+<script src="../assets/js/gerencia.js"></script>
+</body>
+</html>

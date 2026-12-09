@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Intranet KUNA — Ingreso</title>
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/css/marca.css">
+<link rel="stylesheet" href="../assets/css/intranet.css">
+</head>
+<body>
+<div class="login">
+  <section class="lado">
+    <a href="../"><img src="../assets/img/logo-blanco.svg" alt="KUNA, volver al sitio" style="height:30px"></a>
+    <div>
+      <h1>Tu jornada, tus entregables y tu liquidación en un solo lugar.</h1>
+      <p>Marca tu jornada, carga la evidencia de cada entregable y mira cómo tu puntaje del mes suma a tu honorario variable.</p>
+    </div>
+    <small style="color:var(--k-on-dark-muted)">Acceso exclusivo para el personal de KUNA.</small>
+  </section>
+  <div class="caja">
+    <form id="f" class="form" novalidate>
+      <h2 style="font-size:26px">Ingresar</h2>
+      <p class="muted" style="font-size:14px">Usa el correo y la clave que te entregó la gerencia de KUNA.</p>
+      <label for="email">Correo
+        <input id="email" type="email" autocomplete="username" required></label>
+      <label for="clave">Clave
+        <input id="clave" type="password" autocomplete="current-password" required></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-accent" id="b" type="submit">Ingresar</button>
+      <p id="demo" class="alerta" hidden>Modo demo. Colaborador: <b>demo@demo.kuna</b> · Gerencia: <b>gerencia@demo.kuna</b> · Clave: <b>kuna2027</b></p>
+      <small>Las cuentas solo las crea la gerencia. Si olvidaste tu clave, pídele a la gerencia que la restablezca.</small>
+    </form>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/calculos.js"></script>
+<script src="../assets/js/datos.js"></script>
+<script>
+  const ir = (p) => location.replace(p.rol === 'gerencia' ? 'gerencia.html' : 'colaborador.html');
+  if (KUNA_DB.modo === 'demo') document.getElementById('demo').hidden = false;
+  KUNA_DB.sesion().then((p) => p && ir(p)).catch(() => {});
+  document.getElementById('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const b = document.getElementById('b'), err = document.getElementById('err');
+    err.textContent = ''; b.disabled = true;
+    try { ir(await KUNA_DB.login(email.value, clave.value)); }
+    catch (x) { err.textContent = /Invalid login/i.test(x.message) ? 'Usuario o clave incorrectos.' : x.message; b.disabled = false; }
+  });
+</script>
+</body>
+</html>

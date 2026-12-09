@@ -1,0 +1,31 @@
+/* =========================================================
+   KUNA — Variables de marca
+   ÚNICO archivo que se cambia al aplicar el manual de marca:
+   colores, tipografías, radios y logo. Todo el sitio y la
+   intranet leen estos valores.
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+  /* Colores (provisionales hasta recibir el manual de marca) */
+  --k-ink: #17171C;          /* texto principal / fondos oscuros */
+  --k-bg: #F5F4F0;           /* fondo general */
+  --k-surface: #FFFFFF;      /* tarjetas */
+  --k-line: #E4E2DC;         /* bordes */
+  --k-muted: #5B5B66;        /* texto secundario */
+  --k-on-dark: #F5F4F0;      /* texto sobre fondo oscuro */
+  --k-on-dark-muted: #C9C9D1;
+  --k-accent: #F2A93B;       /* color de acento */
+  --k-accent-ink: #17171C;   /* texto sobre el acento */
+  --k-ok: #0E7C66;  --k-ok-bg: #E3F3EE;  --k-ok-ink: #0B5E4E;
+  --k-warn-bg: #FDF1DC;      --k-warn-ink: #7A4700;
+  --k-bad-bg: #FBE9E7;       --k-bad-ink: #9B2019;
+
+  /* Tipografías */
+  --k-font-display: "Space Grotesk", system-ui, sans-serif;
+  --k-font-body: "Inter", system-ui, sans-serif;
+
+  /* Forma */
+  --k-radius: 16px;
+  --k-radius-sm: 10px;
+}
