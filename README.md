@@ -5,29 +5,34 @@ Sitio público de KUNA (servicios, productos, portafolio, equipo y contacto) y u
 - **Sitio público:** `index.html`
 - **Intranet:** `intranet/` — ingreso, panel del colaborador y panel de gerencia.
 
-## Qué hace la intranet
+## Sitio público
 
-| Colaborador(a) | Gerencia |
+Estética cinematográfica centrada en la producción audiovisual y el diseño: precarga con el oso, visor de cámara con código de tiempo en el inicio, marquesina, reel animado, línea de tiempo de edición que avanza con el scroll, portafolio filtrable con detalle, cotizador interactivo que arma el mensaje de WhatsApp, y animaciones respetuosas con quienes prefieren menos movimiento.
+
+- **Reel:** cuando tengas el video, pega el enlace de inserción de YouTube o Vimeo en `REEL_URL`, al inicio de `assets/js/sitio.js`.
+- **WhatsApp:** el número está en `WHATSAPP`, en el mismo archivo.
+
+## Intranet
+
+| Colaborador(a) (pensada para celular) | Gerencia |
 | --- | --- |
-| Marca inicio y fin de jornada | Ve horas soportadas, horas marcadas, puntaje y liquidación de cada persona |
-| Ve sus horas de la semana frente a su meta | Aprueba o devuelve evidencias, con comentario |
-| Carga evidencias (enlace o archivo) por entregable | Asigna entregables con fecha de vencimiento |
-| Ve su puntaje del mes y su honorario estimado | Registra la evaluación de tiempo de respuesta y reuniones |
-| Consulta el estado de sus entregables y evidencias | Ajusta el contrato de cada persona y genera el informe mensual en PDF |
+| Botón grande para iniciar y finalizar la jornada, con cronómetro | Resumen: proyectos activos, entregas de la semana, atrasos, evidencias por revisar y liquidación estimada |
+| Horas de la semana y lo que vence | Tablero de proyectos por estado (se arrastran las tarjetas) y vista de lista |
+| Mis proyectos: avance, estado, entregables y seguimiento | Crear y asignar proyectos con responsable, prioridad, fechas y descripción |
+| Cargar evidencia con enlace o archivo en tres toques | Asignar entregables dentro de cada proyecto y publicar seguimientos |
+| Puntaje del mes y honorario estimado | Aprobar o devolver evidencias, evaluar respuesta y reuniones, contratos e informe mensual en PDF |
 
 Reglas aplicadas (manual de funciones del cargo):
 - Puntaje de 100: oportunidad 30, calidad 25, tiempo de respuesta 20, soportes 15, reuniones 10.
 - Variable según el puntaje: 95–100 → 100 %, 90–94 → 75 %, 80–89 → 50 %, 70–79 → 25 %, menos de 70 → 0.
-- Solo cuentan las horas con evidencia aprobada. Al cierre del mes, si no llegan al 90 % de la meta (días hábiles × horas diarias), el fijo se paga en proporción.
+- Solo cuentan las horas con evidencia aprobada. Al cierre del mes, si no llegan al 90 % de la meta, el fijo se paga en proporción.
+- El responsable de un proyecto puede cambiar su avance y estado (hasta "En revisión"); solo la gerencia lo marca como entregado.
 
 La escala, el umbral y los festivos se cambian en `assets/js/config.js`.
 
 ## Modo demo
 
-Mientras `assets/js/config.js` no tenga los datos de Supabase, la intranet funciona en **modo demo**, con datos de prueba guardados solo en el navegador:
-
-- Colaborador: `demo@demo.kuna` · clave `kuna2027`
-- Gerencia: `gerencia@demo.kuna` · clave `kuna2027`
+Mientras `assets/js/config.js` no tenga los datos de Supabase, la intranet funciona en **modo demo** con datos de prueba guardados solo en el navegador. En la pantalla de ingreso hay botones para entrar con un clic como auxiliar, editor(a), diseñador(a) o gerencia (clave `kuna2027`).
 
 ## Activar el modo real con Supabase (15 minutos)
 
