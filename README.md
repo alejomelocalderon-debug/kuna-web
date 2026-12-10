@@ -47,6 +47,11 @@ Para cada persona nueva: créala en **Authentication › Users › Add user** y 
 
 ## Marca
 
-Todos los colores, tipografías y radios están en `assets/css/marca.css`, y el logo en `assets/img/logo.svg` (y `logo-blanco.svg` para fondos oscuros). Para aplicar el manual de marca solo se cambian esos archivos.
+El sitio y la intranet siguen el Manual de Marca de KUNA (abril 2026):
+
+- **Colores** (`assets/css/marca.css`): negro `#0E1116`, petróleo `#23535F` (color principal), dorado `#B08950`, gris `#9DA1A2` y azul noche `#0A151B`, más la escala de grises oficial.
+- **Tipografía:** Inter para todo el texto. Ananias Regular solo vive en el arte del logotipo; nunca se recrea en texto.
+- **Logos** (`assets/img/`): `logo-color.png` (petróleo, fondos claros), `logo-negativo.png` (blanco, fondos oscuros), y el logosímbolo solo en `simbolo-color.png` y `simbolo-negativo.png`. Se usan completos, sin alterar proporción, color ni composición.
+- **Gráfica:** `motivo.png`, el motivo geométrico de inspiración indígena en dorado, como fondo sutil en secciones oscuras.
 
 Las imágenes del portafolio y la foto del fundador tienen espacios marcados con `data-imagen` en `index.html`.

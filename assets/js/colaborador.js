@@ -26,7 +26,7 @@
     const metaDia = yo.meta_horas_semana / 5 || 1;
     $('s-dias').innerHTML = ['L', 'M', 'M', 'J', 'V'].map((d, i) => {
       const pct = Math.min(porDia[i] / metaDia, 1) * 100;
-      return `<div><div class="col"><div style="height:${pct}%;background:${porDia[i] >= metaDia ? 'var(--k-ok)' : 'var(--k-accent)'}"></div></div>${d}</div>`;
+      return `<div><div class="col"><div style="height:${pct}%;background:${porDia[i] >= metaDia ? 'var(--k-ok)' : 'var(--k-primary)'}"></div></div>${d}</div>`;
     }).join('');
     $('s-total').textContent = porDia.reduce((a, b) => a + b, 0).toFixed(1).replace('.', ',');
     $('s-meta').textContent = 'de ' + yo.meta_horas_semana + ' h';

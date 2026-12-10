@@ -90,9 +90,9 @@
     const w = window.open('', '_blank');
     if (!w) return U.aviso('Permite las ventanas emergentes para ver el informe.', 'error');
     w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Informe ${U.esc(f.p.nombre)} ${f.mes}</title>
-      <style>body{font-family:Arial,sans-serif;color:#17171C;margin:40px;font-size:12pt}h1{font-size:20pt;margin:0 0 4px}h2{font-size:13pt;margin:22px 0 8px}
-      table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:11pt}th{background:#F5F4F0}.tot{font-size:14pt;font-weight:bold}</style></head><body>
-      <h1>Informe mensual de actividades — ${f.mes}</h1>
+      <style>body{font-family:Inter,Arial,sans-serif;color:#0E1116;margin:40px;font-size:12pt}h1{font-size:20pt;margin:0 0 4px;color:#23535F}h2{font-size:13pt;margin:22px 0 8px;color:#23535F}.logo{height:90px;float:right}
+      table{width:100%;border-collapse:collapse}td,th{border:1px solid #D1D3D4;padding:6px 8px;text-align:left;font-size:11pt}th{background:#E3EDEF}.tot{font-size:14pt;font-weight:bold}</style></head><body>
+      <img class="logo" src="${new URL('../assets/img/logo-color.png', location.href)}" alt="KUNA"><h1>Informe mensual de actividades — ${f.mes}</h1>
       <p>${U.esc(f.p.nombre)} · ${U.esc(f.p.cargo || '')} · Contrato de prestación de servicios con KUNA</p>
       <h2>Liquidación</h2><table><tr><th>Horas soportadas</th><td>${f.liq.horas} de ${f.liq.meta} h</td></tr>
       <tr><th>Honorario fijo</th><td>${K.pesos(f.liq.fijo)}</td></tr><tr><th>Honorario variable por cumplimiento (puntaje ${f.pts.total})</th><td>${K.pesos(f.liq.variable)}</td></tr>
