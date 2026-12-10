@@ -3,262 +3,336 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KUNA — Create the Future · Agencia creativa y tecnológica</title>
-<meta name="description" content="KUNA es una agencia creativa y tecnológica en Zipaquirá: producción audiovisual, marketing digital, inteligencia artificial, desarrollo de software y soporte administrativo.">
+<title>KUNA — Create the Future · Producción audiovisual y diseño</title>
+<meta name="description" content="KUNA es una casa de producción audiovisual y diseño en Zipaquirá. Video de marca, contenido para redes, cubrimiento de eventos, identidad visual y dirección de arte.">
+<meta name="theme-color" content="#0A151B">
+<meta property="og:title" content="KUNA — Create the Future">
+<meta property="og:description" content="Producción audiovisual y diseño que mueven marcas.">
+<meta property="og:image" content="assets/img/portafolio/tableta.jpg">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/marca.css">
 <link rel="stylesheet" href="assets/css/sitio.css">
 </head>
-<body>
-<a class="skip" href="#inicio">Saltar al contenido</a>
+<body class="cargando">
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="marca" href="#inicio"><img src="assets/img/simbolo-color.png" alt="KUNA, inicio"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
-    <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#nosotros">Nosotros</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#productos">Productos</a>
-      <a href="#portafolio">Portafolio</a>
-      <a href="#proceso">Cómo trabajamos</a>
-      <a href="#equipo">Equipo</a>
-      <a href="#contacto">Contacto</a>
-      <a class="btn btn-dark" href="intranet/">Intranet</a>
-    </nav>
-  </div>
+<!-- Precarga -->
+<div class="preload" aria-hidden="true">
+  <img src="assets/img/simbolo-negativo.png" alt="">
+  <span class="preload-num">00</span>
+  <span class="preload-txt">Create the Future</span>
+</div>
+
+<!-- Cursor -->
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+<div class="barra-progreso" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <a class="top-logo" href="#inicio" aria-label="KUNA, inicio"><img src="assets/img/simbolo-negativo.png" alt=""></a>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="#reel">Reel</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#portafolio">Portafolio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="intranet/" class="nav-intranet">Intranet</a>
+  </nav>
+  <a class="btn btn-gold magnet nav-cta" href="#cotiza"><span>Cotiza tu proyecto</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">Menú</span></button>
 </header>
 
-<main id="inicio">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Create the Future · Agencia creativa y tecnológica</p>
-        <h1>Impulsamos el crecimiento de tu marca con <em>creatividad, estrategia y tecnología.</em></h1>
-        <p class="lead">En KUNA integramos estrategia, contenido, producción audiovisual e inteligencia artificial en un mismo equipo, para que tu organización se posicione, crezca y trabaje con menos fricción.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="https://wa.me/573222658287?text=Hola%20KUNA%2C%20quiero%20conocer%20sus%20servicios" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
-          <a class="btn btn-line" href="#portafolio">Ver portafolio</a>
-        </div>
+<main id="contenido">
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="leak leak-1"></div><div class="leak leak-2"></div>
+      <img class="hero-motivo" src="assets/img/motivo.png" alt="">
+      <div class="grain"></div>
+    </div>
+    <div class="visor" aria-hidden="true">
+      <i class="esq e1"></i><i class="esq e2"></i><i class="esq e3"></i><i class="esq e4"></i>
+      <span class="v-tl"><b class="rec"></b>REC</span>
+      <span class="v-tr" id="timecode">00:00:00:00</span>
+      <span class="v-bl">KUNA · CAM A · 4K 24p</span>
+      <span class="v-br">ISO 800 · f/2.8 · 1/50</span>
+      <div class="foco"></div>
+    </div>
+    <div class="hero-in">
+      <p class="eyebrow reveal">KUNA · Create the Future</p>
+      <h1 class="hero-t">
+        <span class="ln"><span>Producimos</span></span>
+        <span class="ln"><span>imágenes que</span></span>
+        <span class="ln"><span>mueven <em class="rota"><span>marcas.</span></em></span></span>
+      </h1>
+      <p class="hero-sub reveal">Casa de producción audiovisual y diseño en Zipaquirá. Dirigimos, grabamos, diseñamos y editamos piezas que hacen que tu marca se vea, se escuche y se sienta distinta.</p>
+      <div class="hero-ctas reveal">
+        <a class="btn btn-gold magnet" href="#cotiza"><span>Arma tu proyecto</span></a>
+        <a class="btn btn-ghost magnet" href="#reel" data-cursor="Play"><span>▶ Ver el reel</span></a>
       </div>
-      <aside class="hero-card" aria-label="KUNA en cifras">
-        <img class="motivo" style="width:420px;right:-160px;opacity:.22" src="assets/img/motivo.png" alt="" aria-hidden="true">
-        <img class="logo" src="assets/img/logo-negativo.png" alt="KUNA">
-        <div class="row"><span>Productos digitales en operación</span><strong>3</strong></div>
-        <div class="row"><span>Líneas de servicio</span><strong>5</strong></div>
-        <div class="row"><span>Base de operación</span><strong>Zipaquirá</strong></div>
-        <div class="row"><span>Atención</span><strong>Remota y presencial</strong></div>
-      </aside>
+    </div>
+    <a class="scroll-cue" href="#reel" aria-label="Bajar"><span></span></a>
+  </section>
+
+  <!-- MARQUESINA -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Producción audiovisual</span><i>◆</i><span>Diseño</span><i>◆</i><span>Dirección de arte</span><i>◆</i><span>Motion graphics</span><i>◆</i><span>Fotografía</span><i>◆</i><span>Identidad de marca</span><i>◆</i><span>Contenido para redes</span><i>◆</i><span>Postproducción</span><i>◆</i>
+      <span>Producción audiovisual</span><i>◆</i><span>Diseño</span><i>◆</i><span>Dirección de arte</span><i>◆</i><span>Motion graphics</span><i>◆</i><span>Fotografía</span><i>◆</i><span>Identidad de marca</span><i>◆</i><span>Contenido para redes</span><i>◆</i><span>Postproducción</span><i>◆</i>
+    </div>
+  </div>
+
+  <!-- REEL -->
+  <section class="reel" id="reel">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Reel</p>
+        <h2>Cada marca tiene una historia. Nosotros la ponemos en pantalla.</h2>
+      </div>
+    </div>
+    <div class="reel-frame reveal" data-cursor="Play">
+      <div class="reel-slides" aria-hidden="true">
+        <figure style="background-image:url(assets/img/portafolio/tableta.jpg)"><figcaption>Identidad</figcaption></figure>
+        <figure style="background-image:url(assets/img/portafolio/gorra.jpg)"><figcaption>Dirección de arte</figcaption></figure>
+        <figure style="background-image:url(assets/img/portafolio/reloj.jpg)"><figcaption>Aplicaciones digitales</figcaption></figure>
+        <figure style="background-image:url(assets/img/portafolio/taza.jpg)"><figcaption>Producción</figcaption></figure>
+        <figure style="background-image:url(assets/img/portafolio/buzo.jpg)"><figcaption>Campaña</figcaption></figure>
+        <figure style="background-image:url(assets/img/portafolio/cafe.jpg)"><figcaption>Create the Future</figcaption></figure>
+      </div>
+      <div class="reel-ui" aria-hidden="true">
+        <span class="reel-tag"><b class="rec"></b> KUNA REEL</span>
+        <div class="reel-bar"><i></i></div>
+      </div>
+      <button class="reel-play" type="button" aria-label="Reproducir el reel de KUNA"><span>▶</span></button>
     </div>
   </section>
 
-  <section id="nosotros" style="padding-top:24px">
+  <!-- SERVICIOS -->
+  <section class="servicios" id="servicios">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Nosotros</p>
-        <h2>Un puente entre creatividad, estrategia y tecnología</h2>
-        <p>KUNA es una agencia creativa y tecnológica que transforma la manera en que las marcas se relacionan con las personas, la cultura y su entorno.</p>
+      <div class="sec-head reveal">
+        <p class="eyebrow">Lo que hacemos</p>
+        <h2>Somos fuertes en dos cosas: <em>imagen en movimiento</em> y <em>diseño</em>.</h2>
       </div>
-      <div class="mision">
-        <article class="card"><h3>Misión</h3><p>Impulsar el crecimiento de las marcas mediante la integración de creatividad, estrategia y tecnología, construyendo soluciones que generen valor real para las empresas, las personas y su entorno.</p></article>
-        <article class="card"><h3>Visión</h3><p>Consolidar a KUNA como un referente global en la construcción de marcas, liderando la evolución del marketing a través de la innovación, la inteligencia artificial y un enfoque consciente del crecimiento.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="servicios" style="padding-top:24px">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Servicios</p>
-        <h2>Cinco líneas, un mismo equipo</h2>
-        <p>Puedes contratar una línea o combinarlas. Siempre trabajamos con un responsable, un cronograma y entregables medibles.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div>
+      <div class="core">
+        <article class="core-card tilt reveal">
+          <div class="core-num">01</div>
           <h3>Producción audiovisual</h3>
-          <p>Video institucional, entrevistas, cubrimiento de eventos y contenido para redes, desde el guion hasta la edición.</p>
-          <ul><li>Preproducción y guion</li><li>Rodaje y backstage</li><li>Edición y entrega por formato</li></ul>
+          <p>De la idea a la pantalla. Escribimos, dirigimos, grabamos y postproducimos con mirada de cine y ritmo de redes.</p>
+          <ul>
+            <li>Video institucional y de marca</li>
+            <li>Contenido para redes: reels y formato vertical</li>
+            <li>Cubrimiento de eventos y backstage</li>
+            <li>Entrevistas y documental</li>
+            <li>Micro-series y ficción vertical</li>
+            <li>Edición, color, sonido y motion</li>
+          </ul>
+          <div class="core-fx" aria-hidden="true"><span class="tl"></span><span class="tl"></span><span class="tl"></span></div>
         </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg></div>
-          <h3>Marketing digital</h3>
-          <p>Estrategia y ejecución: creación de contenido, redes sociales, email marketing y organización del sitio web.</p>
-          <ul><li>Parrilla y producción de contenido</li><li>Boletines y campañas por correo</li><li>Sitio web y presencia digital</li></ul>
+        <article class="core-card core-gold tilt reveal">
+          <div class="core-num">02</div>
+          <h3>Diseño</h3>
+          <p>Identidades que se reconocen a primera vista y piezas que hablan el mismo idioma en cada canal.</p>
+          <ul>
+            <li>Identidad visual y manual de marca</li>
+            <li>Dirección de arte</li>
+            <li>Piezas gráficas y campañas</li>
+            <li>Diseño editorial y presentaciones</li>
+            <li>Motion graphics</li>
+            <li>Diseño web e interfaces</li>
+          </ul>
+          <div class="core-fx" aria-hidden="true"><i></i><i></i><i></i></div>
         </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V3M9 12h.01M15 12h.01M9 16h6"/></svg></div>
-          <h3>IA y automatización</h3>
-          <p>Chatbots de WhatsApp con inteligencia artificial y flujos automáticos que conectan tus herramientas.</p>
-          <ul><li>Bots de atención y ventas</li><li>Automatización de procesos</li><li>Integraciones con hojas, correo y CRM</li></ul>
-        </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg></div>
-          <h3>Desarrollo de software</h3>
-          <p>Plataformas web y aplicaciones a la medida de tu proceso, desplegadas en la nube y con soporte.</p>
-          <ul><li>Plataformas de gestión</li><li>Paneles e intranets</li><li>Soporte y mejoras continuas</li></ul>
-        </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
-          <h3>Soporte administrativo y contable</h3>
-          <p>Outsourcing para organizaciones: gestión documental, contabilidad, pagos y legalización de convenios.</p>
-          <ul><li>Auxiliar administrativo y contable</li><li>Contratos, actas y archivo</li><li>Legalización ante entidades públicas</li></ul>
-        </article>
+      </div>
+      <div class="anexos reveal">
+        <p class="anexos-t">Y para que tu marca no se detenga, también te acompañamos con:</p>
+        <div class="anexos-grid">
+          <div class="anexo"><b>Marketing digital</b><span>Estrategia, redes y email marketing</span></div>
+          <div class="anexo"><b>IA y automatización</b><span>Bots de WhatsApp y flujos automáticos</span></div>
+          <div class="anexo"><b>Desarrollo web</b><span>Sitios, plataformas e intranets</span></div>
+          <div class="anexo"><b>Soporte administrativo</b><span>Outsourcing administrativo y contable</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="productos" class="dark">
-    <img class="motivo" src="assets/img/motivo.png" alt="" aria-hidden="true">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Productos</p>
-        <h2>Tecnología propia, ya en operación</h2>
-        <p>Desarrollamos y operamos productos digitales que hoy trabajan para nuestros clientes.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <span class="tag">En operación</span>
-          <h3>Bot comercial para WhatsApp</h3>
-          <p>Asistente con inteligencia artificial que recomienda productos y negocios según lo que pide el cliente, por sinónimos y relevancia. Implementado para Zipa Lo Tiene.</p>
-        </article>
-        <article class="card">
-          <span class="tag">En operación</span>
-          <h3>Bot de servicios a asociados</h3>
-          <p>Atención automática para los asociados de una organización gremial: consultas, trámites y actualización de datos por WhatsApp.</p>
-        </article>
-        <article class="card">
-          <span class="tag">En operación</span>
-          <h3>FleetOS</h3>
-          <p>Plataforma de gestión de flotas para el transporte de carga en Colombia, con planes por nivel de servicio.</p>
-        </article>
+  <!-- PROCESO -->
+  <section class="proceso" id="proceso">
+    <div class="proceso-sticky">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2>Tu proyecto, como una línea de tiempo de edición.</h2>
+        </div>
+        <div class="timeline" aria-hidden="true">
+          <div class="tl-ruler"></div>
+          <div class="tl-track v"><span style="left:0;width:18%">Brief</span><span style="left:19%;width:24%">Preproducción</span><span style="left:44%;width:20%">Rodaje</span><span style="left:65%;width:22%">Postproducción</span><span style="left:88%;width:12%">Entrega</span></div>
+          <div class="tl-track a"><span style="left:4%;width:38%"></span><span style="left:46%;width:52%"></span></div>
+          <div class="playhead"><b id="tc-proceso">00:00:00</b></div>
+        </div>
+        <ol class="pasos">
+          <li class="paso"><span>01</span><h3>Brief y concepto</h3><p>Entendemos tu marca, tu público y el objetivo. Proponemos la idea creativa.</p></li>
+          <li class="paso"><span>02</span><h3>Preproducción</h3><p>Guion, storyboard, casting, locaciones y plan de rodaje.</p></li>
+          <li class="paso"><span>03</span><h3>Rodaje</h3><p>Dirección, cámara, luz y sonido con equipo propio.</p></li>
+          <li class="paso"><span>04</span><h3>Postproducción</h3><p>Edición, color, mezcla de sonido, motion y subtítulos.</p></li>
+          <li class="paso"><span>05</span><h3>Entrega</h3><p>Versiones para cada canal y formato, listas para publicar.</p></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section id="portafolio">
+  <!-- PORTAFOLIO -->
+  <section class="portafolio" id="portafolio">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="eyebrow">Portafolio</p>
-        <h2>Proyectos que hemos llevado de principio a fin</h2>
+        <h2>Trabajo reciente</h2>
       </div>
-
-      <article class="case">
-        <div class="media" data-imagen="premios-bravo">Imagen del proyecto</div>
-        <div class="body">
-          <p class="meta">Asociación Colombiana de Actores — ACA · 2026</p>
-          <h3>Premios Bravo 2026</h3>
-          <p>Coordinación administrativa, contabilidad, soporte tecnológico y edición durante toda la temporada, más la producción audiovisual de las entrevistas a maestras y maestros y el backstage de la ceremonia.</p>
-          <div class="chips"><span>Producción audiovisual</span><span>Soporte administrativo</span><span>Tecnología</span></div>
-        </div>
-      </article>
-
-      <article class="case">
-        <div class="media" data-imagen="aca">Imagen del proyecto</div>
-        <div class="body">
-          <p class="meta">Asociación Colombiana de Actores — ACA</p>
-          <h3>Outsourcing administrativo y digital</h3>
-          <p>Gestión administrativa y contable, bot de servicios a asociados por WhatsApp y campañas de correo para comunicar a la base de asociados.</p>
-          <div class="chips"><span>Soporte administrativo</span><span>IA y automatización</span><span>Email marketing</span></div>
-        </div>
-      </article>
-
-      <article class="case">
-        <div class="media" data-imagen="zipa">Imagen del proyecto</div>
-        <div class="body">
-          <p class="meta">Zipa Lo Tiene · Zipaquirá</p>
-          <h3>Bot comercial con inteligencia artificial</h3>
-          <p>Chatbot de WhatsApp que conecta a las personas con los negocios de la ciudad y recomienda opciones según lo que buscan.</p>
-          <div class="chips"><span>IA y automatización</span><span>Desarrollo</span></div>
-        </div>
-      </article>
-
-      <article class="case">
-        <div class="media" data-imagen="fleetos">Imagen del proyecto</div>
-        <div class="body">
-          <p class="meta">Transporte de carga · Colombia</p>
-          <h3>FleetOS</h3>
-          <p>De prototipo a plataforma desplegada en la nube para administrar flotas, conductores y operación de transporte.</p>
-          <div class="chips"><span>Desarrollo de software</span><span>SaaS</span></div>
-        </div>
-      </article>
+      <div class="filtros reveal" role="group" aria-label="Filtrar proyectos">
+        <button type="button" class="on" data-f="todo">Todo</button>
+        <button type="button" data-f="audiovisual">Audiovisual</button>
+        <button type="button" data-f="diseno">Diseño</button>
+        <button type="button" data-f="digital">Digital</button>
+      </div>
+      <div class="obras">
+        <button type="button" class="obra grande tilt" data-cat="diseno" data-id="kuna" data-cursor="Ver">
+          <span class="obra-img" style="background-image:url(assets/img/portafolio/tableta.jpg)"></span>
+          <span class="obra-txt"><small>Diseño · Identidad visual</small><b>KUNA — Create the Future</b></span>
+        </button>
+        <button type="button" class="obra tilt" data-cat="audiovisual" data-id="bravo" data-cursor="Ver">
+          <span class="obra-img obra-tipo"><em>Premios<br>Bravo</em><i>2026</i></span>
+          <span class="obra-txt"><small>Audiovisual · Entrevistas y backstage</small><b>Premios Bravo 2026</b></span>
+        </button>
+        <button type="button" class="obra tilt" data-cat="diseno" data-id="merch" data-cursor="Ver">
+          <span class="obra-img" style="background-image:url(assets/img/portafolio/bolso.jpg)"></span>
+          <span class="obra-txt"><small>Diseño · Papelería y merchandising</small><b>Universo de marca KUNA</b></span>
+        </button>
+        <button type="button" class="obra tilt" data-cat="audiovisual digital" data-id="aca" data-cursor="Ver">
+          <span class="obra-img obra-tipo obra-petroleo"><em>Asociados<br>ACA</em><i>Contenido</i></span>
+          <span class="obra-txt"><small>Audiovisual · Contenido y campañas</small><b>Asociación Colombiana de Actores</b></span>
+        </button>
+        <button type="button" class="obra tilt" data-cat="digital" data-id="zipa" data-cursor="Ver">
+          <span class="obra-img obra-tipo obra-gris"><em>Zipa<br>Lo Tiene</em><i>Bot IA</i></span>
+          <span class="obra-txt"><small>Digital · IA en WhatsApp</small><b>Bot comercial Zipa Lo Tiene</b></span>
+        </button>
+        <button type="button" class="obra tilt" data-cat="digital" data-id="fleet" data-cursor="Ver">
+          <span class="obra-img obra-tipo"><em>Fleet<br>OS</em><i>SaaS</i></span>
+          <span class="obra-txt"><small>Digital · Plataforma</small><b>FleetOS</b></span>
+        </button>
+      </div>
     </div>
   </section>
 
-  <section id="proceso" class="dark">
-    <img class="motivo" src="assets/img/motivo.png" alt="" aria-hidden="true">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Cómo trabajamos</p>
-        <h2>Un proceso claro, de la primera llamada al soporte</h2>
+  <!-- COTIZADOR -->
+  <section class="cotiza" id="cotiza">
+    <img class="cotiza-motivo" src="assets/img/motivo.png" alt="" aria-hidden="true">
+    <div class="wrap cotiza-in">
+      <div class="cotiza-head reveal">
+        <p class="eyebrow">Arma tu proyecto</p>
+        <h2>Cuéntanos qué necesitas en 30 segundos.</h2>
+        <p>Elige las opciones y te llevamos a WhatsApp con el mensaje listo.</p>
       </div>
-      <ol class="steps">
-        <li><strong>Contacto y demo</strong><span>Entendemos tu necesidad y te mostramos ejemplos.</span></li>
-        <li><strong>Diagnóstico</strong><span>Revisamos tu proceso y definimos el alcance.</span></li>
-        <li><strong>Propuesta</strong><span>Entregables, tiempos y valor por escrito.</span></li>
-        <li><strong>Anticipo y diseño</strong><span>Con el 50 % iniciamos el diseño.</span></li>
-        <li><strong>Desarrollo</strong><span>Producción o integración, con avances.</span></li>
-        <li><strong>Pruebas</strong><span>Validamos contigo antes de salir.</span></li>
-        <li><strong>Entrega y capacitación</strong><span>Despliegue, formación y pago final.</span></li>
-        <li><strong>Soporte</strong><span>Acompañamiento y mejoras continuas.</span></li>
-      </ol>
+      <form class="cotizador reveal" id="cotizador">
+        <div class="cz-prog"><i></i></div>
+        <fieldset class="cz-paso activo" data-paso="1">
+          <legend>1. ¿Qué quieres crear? <small>Puedes elegir varias</small></legend>
+          <div class="chips multi">
+            <button type="button">Video de marca</button><button type="button">Contenido para redes</button><button type="button">Cubrimiento de evento</button><button type="button">Entrevistas o documental</button><button type="button">Identidad de marca</button><button type="button">Piezas gráficas</button><button type="button">Motion graphics</button><button type="button">Sitio web</button>
+          </div>
+        </fieldset>
+        <fieldset class="cz-paso" data-paso="2">
+          <legend>2. ¿Para cuándo lo necesitas?</legend>
+          <div class="chips uno"><button type="button">Este mes</button><button type="button">En 1 a 3 meses</button><button type="button">Estoy explorando</button></div>
+        </fieldset>
+        <fieldset class="cz-paso" data-paso="3">
+          <legend>3. ¿Cuál es tu presupuesto aproximado?</legend>
+          <div class="chips uno"><button type="button">Menos de $3 millones</button><button type="button">$3 a $10 millones</button><button type="button">Más de $10 millones</button><button type="button">Aún no lo sé</button></div>
+        </fieldset>
+        <fieldset class="cz-paso" data-paso="4">
+          <legend>4. ¿Quién nos escribe?</legend>
+          <div class="cz-campos">
+            <label>Tu nombre<input id="cz-nombre" autocomplete="name"></label>
+            <label>Empresa o marca<input id="cz-empresa" autocomplete="organization"></label>
+          </div>
+        </fieldset>
+        <div class="cz-preview"><small>Tu mensaje</small><p id="cz-msg">Hola KUNA, quiero cotizar un proyecto.</p></div>
+        <div class="cz-acc">
+          <button type="button" class="btn btn-ghost" id="cz-atras" hidden>Atrás</button>
+          <button type="button" class="btn btn-gold magnet" id="cz-sig"><span>Siguiente</span></button>
+          <a class="btn btn-gold magnet" id="cz-enviar" href="#" target="_blank" rel="noopener" hidden><span>Enviar por WhatsApp</span></a>
+        </div>
+      </form>
     </div>
   </section>
 
-  <section id="equipo">
+  <!-- NOSOTROS -->
+  <section class="nosotros" id="nosotros">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Equipo</p>
-        <h2>Quién está detrás de KUNA</h2>
+      <div class="nos-grid">
+        <div class="nos-marca reveal">
+          <img src="assets/img/logo-color.png" alt="KUNA">
+          <p class="nos-slogan">Create the Future</p>
+        </div>
+        <div class="nos-txt">
+          <p class="eyebrow reveal">Nosotros</p>
+          <h2 class="reveal">Un puente entre creatividad, estrategia y tecnología.</h2>
+          <p class="reveal">KUNA nace en Zipaquirá con la mirada puesta en el mundo. Nuestro símbolo es el oso andino: inteligencia, equilibrio y conexión con el territorio.</p>
+          <div class="mv reveal">
+            <div><h3>Misión</h3><p>Impulsar el crecimiento de las marcas mediante la integración de creatividad, estrategia y tecnología, construyendo soluciones que generen valor real para las empresas, las personas y su entorno.</p></div>
+            <div><h3>Visión</h3><p>Consolidar a KUNA como un referente global en la construcción de marcas, liderando la evolución del marketing a través de la innovación, la inteligencia artificial y un enfoque consciente del crecimiento.</p></div>
+          </div>
+        </div>
       </div>
-      <div class="founder">
-        <div class="photo" data-imagen="fundador">Foto del fundador</div>
-        <div>
+      <div class="fundador reveal">
+        <div class="fund-txt">
+          <p class="eyebrow">Dirección</p>
           <h3>Alejandro Melo</h3>
-          <p class="role">Fundador y director general</p>
-          <p>Artista multidisciplinario y gestor: Maestro en Arte Dramático de la Universidad Central, con formación en producción audiovisual, animación digital, efectos visuales y desarrollo de videojuegos.</p>
-          <p>Suma quince años como actor y como músico, ocho como cineasta y años como docente en colegios y universidades. Ha sido jurado de los Premios India Catalina y de los Premios Bravo.</p>
+          <p class="fund-rol">Fundador y director general</p>
+          <p>Maestro en Arte Dramático de la Universidad Central, con formación en producción audiovisual, animación digital, efectos visuales y desarrollo de videojuegos. Ha sido jurado de los Premios India Catalina y de los Premios Bravo.</p>
         </div>
-      </div>
-      <div class="grid areas">
-        <article class="card"><h3>Producción audiovisual</h3><p>Guion, rodaje, edición y piezas para cada canal.</p></article>
-        <article class="card"><h3>Tecnología y automatización</h3><p>Desarrollo web, bots e integraciones.</p></article>
-        <article class="card"><h3>Marketing y contenido</h3><p>Estrategia, redes y campañas.</p></article>
-        <article class="card"><h3>Administración y finanzas</h3><p>Operación administrativa y contable para clientes.</p></article>
+        <div class="cifras">
+          <div><b data-cuenta="15">0</b><span>años en actuación</span></div>
+          <div><b data-cuenta="15">0</b><span>años en música</span></div>
+          <div><b data-cuenta="8">0</b><span>años en cine</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contacto" class="dark">
-    <img class="motivo" src="assets/img/motivo.png" alt="" aria-hidden="true">
-    <div class="wrap contact">
-      <div>
-        <p class="eyebrow">Contacto</p>
-        <h2>¿Tienes un proyecto? Cuéntanoslo.</h2>
-        <p style="margin-top:16px;font-size:18px;color:var(--k-on-dark-muted)">Te respondemos por WhatsApp y agendamos una llamada o una visita.</p>
-      </div>
-      <div class="contact-box">
-        <a class="btn btn-accent" href="https://wa.me/573222658287?text=Hola%20KUNA%2C%20quiero%20conocer%20sus%20servicios" target="_blank" rel="noopener">WhatsApp +57 322 265 8287</a>
-        <p>Zipaquirá, Cundinamarca · Colombia</p>
-        <p style="font-size:14px;color:var(--k-on-dark-muted)">¿Haces parte del equipo? <a href="intranet/" style="text-decoration:underline">Ingresa a la intranet</a>.</p>
+  <!-- CTA -->
+  <section class="cta" id="contacto">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow reveal">Contacto</p>
+      <h2 class="cta-t reveal">¿Grabamos tu<br>próxima <em>historia</em>?</h2>
+      <div class="cta-acc reveal">
+        <a class="btn btn-gold btn-xl magnet" href="https://wa.me/573222658287?text=Hola%20KUNA%2C%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener"><span>Escríbenos por WhatsApp</span></a>
+        <p>+57 322 265 8287 · Zipaquirá, Cundinamarca</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <img src="assets/img/logo-negativo.png" alt="KUNA">
-    <span>Create the Future · © <span id="anio"></span> KUNA · Zipaquirá, Colombia</span>
-    <a href="intranet/">Intranet del equipo</a>
+<footer class="pie">
+  <div class="wrap pie-in">
+    <img src="assets/img/logo-negativo.png" alt="KUNA" class="pie-logo">
+    <nav aria-label="Pie de página">
+      <a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#cotiza">Cotiza</a><a href="intranet/">Intranet del equipo</a>
+    </nav>
+    <p>Create the Future · © <span id="anio"></span> KUNA · Zipaquirá, Colombia</p>
   </div>
 </footer>
 
-<script>
-  document.getElementById('anio').textContent = new Date().getFullYear();
-  const b = document.querySelector('.menu-btn'), n = document.getElementById('nav');
-  b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
-  n.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { n.classList.remove('open'); b.setAttribute('aria-expanded', false); }));
-</script>
+<!-- Detalle de proyecto -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-t" hidden>
+  <div class="modal-fondo" data-cerrar></div>
+  <div class="modal-caja">
+    <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">×</button>
+    <div class="modal-media" id="modal-media"></div>
+    <div class="modal-txt"><small id="modal-cat"></small><h3 id="modal-t"></h3><p id="modal-d"></p>
+      <a class="btn btn-gold" href="#cotiza" data-cerrar><span>Quiero algo así</span></a></div>
+  </div>
+</div>
+
+<script src="assets/js/sitio.js"></script>
 </body>
 </html>

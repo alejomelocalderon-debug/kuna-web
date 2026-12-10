@@ -2,8 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A151B">
 <title>Intranet KUNA — Ingreso</title>
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="stylesheet" href="../assets/css/marca.css">
@@ -13,25 +14,26 @@
 <div class="login">
   <section class="lado">
     <img class="motivo" src="../assets/img/motivo.png" alt="" aria-hidden="true">
-    <a href="../"><img src="../assets/img/logo-negativo.png" alt="KUNA, volver al sitio" style="height:96px;width:auto"></a>
+    <a href="../"><img src="../assets/img/logo-negativo.png" alt="KUNA, volver al sitio" style="height:84px;width:auto"></a>
     <div>
-      <h1>Tu jornada, tus entregables y tu liquidación en un solo lugar.</h1>
-      <p>Marca tu jornada, carga la evidencia de cada entregable y mira cómo tu puntaje del mes suma a tu honorario variable.</p>
+      <h1>Tu jornada, tus proyectos y tu <em>liquidación</em> en un solo lugar.</h1>
+      <p>Marca tu jornada, carga la evidencia de cada entregable y mira cómo tu puntaje del mes suma a tu honorario.</p>
     </div>
-    <small style="color:var(--k-on-dark-muted)">Create the Future · Acceso exclusivo para el personal de KUNA.</small>
+    <small style="color:var(--k-gris)">Create the Future · Acceso exclusivo para el equipo de KUNA</small>
   </section>
   <div class="caja">
     <form id="f" class="form" novalidate>
-      <h2 style="font-size:26px">Ingresar</h2>
-      <p class="muted" style="font-size:14px">Usa el correo y la clave que te entregó la gerencia de KUNA.</p>
-      <label for="email">Correo
-        <input id="email" type="email" autocomplete="username" required></label>
-      <label for="clave">Clave
-        <input id="clave" type="password" autocomplete="current-password" required></label>
+      <h2 style="font-size:28px;font-weight:800">Hola de nuevo</h2>
+      <p class="muted" style="font-size:14px;margin-top:-6px">Ingresa con el correo y la clave que te entregó la gerencia.</p>
+      <label for="email">Correo<input id="email" type="email" autocomplete="username" inputmode="email" required></label>
+      <label for="clave" class="ver-clave">Clave<input id="clave" type="password" autocomplete="current-password" required><button type="button" id="ver">Ver</button></label>
       <p class="err" id="err" role="alert"></p>
-      <button class="btn btn-accent" id="b" type="submit">Ingresar</button>
-      <p id="demo" class="alerta" hidden>Modo demo. Colaborador: <b>demo@demo.kuna</b> · Gerencia: <b>gerencia@demo.kuna</b> · Clave: <b>kuna2027</b></p>
-      <small>Las cuentas solo las crea la gerencia. Si olvidaste tu clave, pídele a la gerencia que la restablezca.</small>
+      <button class="btn btn-p btn-w" id="b" type="submit">Ingresar</button>
+      <div id="demo" class="demo-acc" hidden>
+        <b>Modo demo · entra con un clic</b>
+        <div><button type="button" data-u="demo@demo.kuna">Auxiliar</button><button type="button" data-u="editor@demo.kuna">Editor(a)</button><button type="button" data-u="disena@demo.kuna">Diseñador(a)</button><button type="button" data-u="gerencia@demo.kuna">Gerencia</button></div>
+      </div>
+      <small>Las cuentas solo las crea la gerencia. Si olvidaste tu clave, pídele que la restablezca.</small>
     </form>
   </div>
 </div>
@@ -41,15 +43,19 @@
 <script src="../assets/js/datos.js"></script>
 <script>
   const ir = (p) => location.replace(p.rol === 'gerencia' ? 'gerencia.html' : 'colaborador.html');
-  if (KUNA_DB.modo === 'demo') document.getElementById('demo').hidden = false;
+  const $ = (id) => document.getElementById(id);
   KUNA_DB.sesion().then((p) => p && ir(p)).catch(() => {});
-  document.getElementById('f').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const b = document.getElementById('b'), err = document.getElementById('err');
-    err.textContent = ''; b.disabled = true;
-    try { ir(await KUNA_DB.login(email.value, clave.value)); }
-    catch (x) { err.textContent = /Invalid login/i.test(x.message) ? 'Usuario o clave incorrectos.' : x.message; b.disabled = false; }
-  });
+  $('ver').onclick = () => { const c = $('clave'); c.type = c.type === 'password' ? 'text' : 'password'; $('ver').textContent = c.type === 'password' ? 'Ver' : 'Ocultar'; };
+  async function entrar(email, clave) {
+    const b = $('b'), err = $('err'); err.textContent = ''; b.disabled = true; b.textContent = 'Ingresando…';
+    try { ir(await KUNA_DB.login(email, clave)); }
+    catch (x) { err.textContent = /Invalid login/i.test(x.message) ? 'Usuario o clave incorrectos.' : x.message; b.disabled = false; b.textContent = 'Ingresar'; }
+  }
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); entrar($('email').value, $('clave').value); });
+  if (KUNA_DB.modo === 'demo') {
+    $('demo').hidden = false;
+    $('demo').addEventListener('click', (e) => { const u = e.target.closest('[data-u]'); if (u) entrar(u.dataset.u, 'kuna2027'); });
+  }
 </script>
 </body>
 </html>

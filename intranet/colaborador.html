@@ -2,86 +2,118 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Intranet KUNA — Mi panel</title>
+<meta name="theme-color" content="#0A151B">
+<title>Intranet KUNA</title>
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="stylesheet" href="../assets/css/marca.css">
 <link rel="stylesheet" href="../assets/css/intranet.css">
 </head>
 <body>
-<header class="bar-top"><div class="in">
-  <a class="marca" href="../"><img src="../assets/img/simbolo-negativo.png" alt="KUNA"><span>Intranet</span></a>
-  <div class="user"><span data-nombre></span><button type="button" data-salir>Cerrar sesión</button></div>
-</div></header>
+<header class="barra-movil">
+  <img src="../assets/img/simbolo-negativo.png" alt="KUNA">
+  <div class="bm-acc"><span data-avatar="36"></span><button type="button" data-salir aria-label="Cerrar sesión" id="salir-m"></button></div>
+</header>
+<div class="app">
+  <aside class="lateral">
+    <a class="lat-logo" href="#inicio"><img src="../assets/img/simbolo-negativo.png" alt="KUNA"><span>Equipo</span></a>
+    <nav class="lat-nav" aria-label="Secciones">
+      <a href="#inicio" data-ir="inicio"><i data-icon="inicio"></i>Inicio</a>
+      <a href="#proyectos" data-ir="proyectos"><i data-icon="proyectos"></i>Mis proyectos</a>
+      <a href="#evidencia" data-ir="evidencia"><i data-icon="evidencia"></i>Cargar evidencia</a>
+      <a href="#liquidacion" data-ir="liquidacion"><i data-icon="dinero"></i>Mi liquidación</a>
+    </nav>
+    <div class="lat-user"><span data-avatar="38"></span><div><b data-nombre></b><small id="cargo-lat"></small></div><button type="button" data-salir aria-label="Cerrar sesión"><i data-icon="salir"></i></button></div>
+  </aside>
 
-<main>
-  <div class="head">
-    <div><p class="sub" id="hoy"></p><h1>Hola, <span data-nombre></span></h1><p class="sub" id="cargo"></p></div>
-  </div>
-
-  <div class="grid">
-    <section class="card">
-      <div class="fila"><h2>Jornada de hoy</h2><span id="j-estado"></span></div>
-      <p class="big" id="j-hora">—</p>
-      <p class="label" id="j-franja"></p>
-      <button class="btn btn-accent" id="j-btn" type="button">Iniciar jornada</button>
-    </section>
-    <section class="card">
-      <h2>Horas marcadas esta semana</h2>
-      <p><span class="big" id="s-total">0</span> <span class="muted" id="s-meta"></span></p>
-      <div class="semana" id="s-dias"></div>
-    </section>
-    <section class="card oscura">
-      <h2>Honorario estimado del mes</h2>
-      <p class="big" id="l-total">—</p>
-      <div class="fila"><span class="label">Fijo</span><span id="l-fijo"></span></div>
-      <div class="fila"><span class="label">Variable (puntaje <span id="l-pts"></span>)</span><span id="l-var"></span></div>
-      <div class="fila"><span class="label">Horas con evidencia aprobada</span><span id="l-horas"></span></div>
-      <small id="l-nota"></small>
-    </section>
-  </div>
-
-  <section class="card">
-    <div class="fila"><h2 id="p-titulo">Puntaje del mes</h2><small>Se actualiza con cada evidencia revisada por la gerencia</small></div>
-    <div class="kpis" id="p-items"></div>
-    <div class="escala" id="p-escala"></div>
-  </section>
-
-  <div class="cols">
-    <section class="card ancha">
-      <h2>Mis entregables del mes</h2>
-      <div class="tabla"><table><thead><tr><th>Entregable</th><th>Cliente</th><th>Vence</th><th>Estado</th></tr></thead><tbody id="t-ent"></tbody></table></div>
-    </section>
-    <section class="card">
-      <h2>Cargar evidencia</h2>
-      <form class="form" id="f-ev">
-        <label for="ev-ent">Entregable
-          <select id="ev-ent"></select></label>
-        <div class="dos">
-          <label for="ev-cli">Cliente<input id="ev-cli" required></label>
-          <label for="ev-h" style="flex:0 1 110px">Horas<input id="ev-h" type="number" min="0.25" max="12" step="0.25" required></label>
+  <main class="principal">
+    <!-- INICIO -->
+    <section class="vista" id="v-inicio">
+      <div class="cab"><div><p class="sub" id="hoy"></p><h1>Hola, <span data-primer-nombre></span></h1></div></div>
+      <div class="grid g2">
+        <div class="card oscura">
+          <div class="card-h"><h2>Jornada de hoy</h2><span id="j-estado"></span></div>
+          <div class="jornada">
+            <button type="button" class="j-btn" id="j-btn"></button>
+            <div class="j-info"><span class="j-reloj" id="j-reloj">00:00:00</span><small id="j-franja"></small><small id="j-hoy"></small></div>
+          </div>
         </div>
-        <label for="ev-desc">Qué hiciste<input id="ev-desc" required maxlength="200"></label>
-        <label for="ev-link">Enlace al soporte (Drive, etc.)<input id="ev-link" type="url" placeholder="https://"></label>
-        <label for="ev-file">O sube el archivo<input id="ev-file" type="file"></label>
-        <label for="ev-nota">Nota para la gerencia<textarea id="ev-nota" rows="2" maxlength="500"></textarea></label>
-        <button class="btn btn-accent" type="submit">Enviar a revisión</button>
-      </form>
+        <div class="card">
+          <div class="card-h"><h2>Esta semana</h2><b id="s-total"></b></div>
+          <div class="semana" id="semana"></div>
+          <small>Horas marcadas en tu jornada. Las que cuentan para el pago son las que tienen evidencia aprobada.</small>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card">
+          <div class="card-h"><h2>Para hoy y lo que viene</h2><a href="#evidencia">Cargar evidencia</a></div>
+          <ul class="lista" id="proximos"></ul>
+        </div>
+        <div class="card petroleo" style="justify-content:space-between">
+          <div class="card-h"><h2>Honorario estimado del mes</h2><a href="#liquidacion" style="color:#fff">Ver detalle</a></div>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+            <div id="mini-anillo"></div>
+            <div class="stat"><span class="big" id="h-total">—</span><small id="h-det"></small></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-h"><h2>Mis proyectos</h2><a href="#proyectos">Ver todos</a></div>
+        <div class="p-carrusel" id="mis-proy"></div>
+      </div>
     </section>
-  </div>
 
-  <section class="card">
-    <h2>Mis evidencias del mes</h2>
-    <div class="tabla"><table><thead><tr><th>Fecha</th><th>Actividad</th><th>Cliente</th><th>Horas</th><th>Estado</th><th>Comentario</th></tr></thead><tbody id="t-ev"></tbody></table></div>
-  </section>
-</main>
+    <!-- PROYECTOS -->
+    <section class="vista" id="v-proyectos">
+      <div class="cab"><div><p class="sub">Lo que tienes a cargo o en lo que participas</p><h1>Mis proyectos</h1></div></div>
+      <div class="grid g3" id="lista-proy"></div>
+    </section>
+
+    <!-- EVIDENCIA -->
+    <section class="vista" id="v-evidencia">
+      <div class="cab"><div><p class="sub">Cada entregable con su soporte</p><h1>Cargar evidencia</h1></div></div>
+      <div class="grid g2">
+        <div class="card"><div id="form-ev"></div></div>
+        <div class="card"><div class="card-h"><h2>Mis evidencias del mes</h2></div><ul class="lista" id="mis-ev"></ul></div>
+      </div>
+    </section>
+
+    <!-- LIQUIDACIÓN -->
+    <section class="vista" id="v-liquidacion">
+      <div class="cab"><div><p class="sub" id="liq-mes"></p><h1>Mi liquidación</h1></div></div>
+      <div class="grid g2">
+        <div class="card oscura">
+          <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+            <div id="anillo-pts" style="color:#fff"></div>
+            <div class="stat"><small>Honorario estimado</small><span class="big dorado" id="l-total">—</span><small id="l-nota"></small></div>
+          </div>
+          <ul class="lista" id="l-desglose" style="color:#fff"></ul>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Tu puntaje del mes</h2></div>
+          <div class="kpis" id="p-items"></div>
+          <div class="escala" id="p-escala"></div>
+          <small>Oportunidad, calidad y soportes se calculan con tus entregables y evidencias. Respuesta y reuniones los registra la gerencia.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabs" aria-label="Secciones">
+  <a href="#inicio" data-ir="inicio"><i data-icon="inicio"></i>Inicio</a>
+  <a href="#proyectos" data-ir="proyectos"><i data-icon="proyectos"></i>Proyectos</a>
+  <a href="#evidencia" data-ir="evidencia" class="tab-mas"><span class="circ"><i data-icon="mas"></i></span>Evidencia</a>
+  <a href="#liquidacion" data-ir="liquidacion"><i data-icon="dinero"></i>Pago</a>
+</nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/js/config.js"></script>
 <script src="../assets/js/calculos.js"></script>
 <script src="../assets/js/datos.js"></script>
 <script src="../assets/js/comun.js"></script>
+<script src="../assets/js/proyectos.js"></script>
 <script src="../assets/js/colaborador.js"></script>
 </body>
 </html>
