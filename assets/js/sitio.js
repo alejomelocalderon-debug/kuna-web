@@ -325,6 +325,88 @@ gl_FragColor=vec4(col,1.);}`;
       <div class="acc"><a class="btn btn-gold" href="${wa('Hola KUNA, quiero ver su reel.')}" target="_blank" rel="noopener"><span>Pedir el reel por WhatsApp</span></a></div></div>`);
   }));
 
+  /* ---------- Línea de tiempo en serpiente ---------- */
+  const serp = $('[data-serpiente]');
+  if (serp) {
+    const hitos = $$('.serp-hito', serp), base = $('.serp-base', serp), trazo = $('.serp-trazo', serp);
+    let largo = 0, puntos = [];
+    function trazar() {
+      const W = serp.clientWidth, n = hitos.length;
+      const cols = W >= 980 ? 3 : W >= 640 ? 2 : 1;
+      const alto = cols === 1 ? 190 : 250, margen = cols === 1 ? 0 : Math.min(130, W * .12);
+      puntos = hitos.map((h, i) => {
+        const fila = Math.floor(i / cols), c = i % cols, col = fila % 2 ? cols - 1 - c : c;
+        const x = cols === 1 ? W * (i % 2 ? .72 : .28) : margen + col * (W - 2 * margen) / (cols - 1);
+        return { x, y: 70 + fila * alto, fila };
+      });
+      const filas = puntos[n - 1].fila + 1;
+      serp.style.height = `${70 + (filas - 1) * alto + 190}px`;
+      let d = `M${puntos[0].x - (cols === 1 ? 0 : 60)} ${puntos[0].y - (cols === 1 ? 60 : 0)} L${puntos[0].x} ${puntos[0].y}`;
+      for (let i = 1; i < n; i++) {
+        const a = puntos[i - 1], b = puntos[i];
+        if (cols === 1) d += ` C${a.x} ${a.y + alto * .55} ${b.x} ${b.y - alto * .55} ${b.x} ${b.y}`;
+        else if (a.fila === b.fila) { const mx = (a.x + b.x) / 2, s = i % 2 ? -1 : 1; d += ` C${mx} ${a.y + 70 * s} ${mx} ${b.y - 70 * s} ${b.x} ${b.y}`; }
+        else { const lado = a.x > W / 2 ? 1 : -1, r = Math.min(alto * .62, margen + 40); d += ` C${a.x + lado * r} ${a.y} ${b.x + lado * r} ${b.y} ${b.x} ${b.y}`; }
+      }
+      const u = puntos[n - 1]; d += cols === 1 ? ` L${u.x} ${u.y + 70}` : ` L${u.x + (u.fila % 2 ? -60 : 60)} ${u.y}`;
+      base.setAttribute('d', d); trazo.setAttribute('d', d);
+      largo = trazo.getTotalLength();
+      trazo.style.strokeDasharray = largo;
+      // posición de cada hito sobre el trazo (para encenderlos cuando la línea pase)
+      const muestras = 400; const dist = puntos.map(() => 0);
+      puntos.forEach((p, i) => {
+        let mejor = 1e9;
+        for (let k = 0; k <= muestras; k++) { const q = trazo.getPointAtLength(largo * k / muestras); const e = (q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (e < mejor) { mejor = e; dist[i] = k / muestras; } }
+      });
+      hitos.forEach((h, i) => {
+        h.style.transform = `translate(${puntos[i].x}px, ${puntos[i].y}px)`;
+        h.dataset.p = dist[i];
+        const card = $('.serp-card', h);
+        const ancho = Math.min(340, W - 8);
+        const izq = Math.max(-puntos[i].x + 4, Math.min(-ancho / 2, W - puntos[i].x - ancho - 4));
+        card.style.setProperty('--cx', `${izq}px`); card.style.width = `${ancho}px`;
+        card.classList.toggle('arriba', cols > 1 && puntos[i].fila === puntos[n - 1].fila && puntos[n - 1].fila > 0);
+      });
+      avanzar();
+    }
+    function avanzar() {
+      const r = serp.getBoundingClientRect();
+      let p = reducido ? 1 : Math.min(1, Math.max(0, (innerHeight * .75 - r.top) / (r.height * .85)));
+      trazo.style.strokeDashoffset = largo * (1 - p);
+      hitos.forEach((h) => h.classList.toggle('llego', p + .001 >= +h.dataset.p));
+    }
+    const cerrarTodos = (salvo) => hitos.forEach((h) => { if (h !== salvo) { h.classList.remove('abierto'); $('.serp-btn', h).setAttribute('aria-expanded', 'false'); } });
+    hitos.forEach((h) => {
+      const b = $('.serp-btn', h);
+      b.addEventListener('click', (e) => { e.stopPropagation(); const o = fino ? true : !h.classList.contains('abierto'); cerrarTodos(h); h.classList.toggle('abierto', o); b.setAttribute('aria-expanded', o); });
+      if (fino) {
+        h.addEventListener('mouseenter', () => { cerrarTodos(h); h.classList.add('abierto'); b.setAttribute('aria-expanded', 'true'); });
+        h.addEventListener('mouseleave', () => { h.classList.remove('abierto'); b.setAttribute('aria-expanded', 'false'); });
+      }
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.serp-hito')) cerrarTodos(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarTodos(); });
+    trazar(); addEventListener('resize', trazar); addEventListener('scroll', () => requestAnimationFrame(avanzar), { passive: true });
+  }
+
+  /* ---------- Mapa ---------- */
+  const mapa = $('.mapa');
+  if (mapa) {
+    const marcas = $$('.mapa-marca', mapa), sede = $('.mapa-sede', mapa);
+    const activar = (pais) => {
+      marcas.forEach((m) => m.classList.toggle('activo', m.dataset.pais === pais));
+      $$('.mapa-lista button', mapa).forEach((b) => b.classList.toggle('activo', b.dataset.pais === pais));
+      if (sede) sede.classList.toggle('callado', !!pais && pais !== sede.dataset.pais);
+    };
+    $$('.mapa-lista button', mapa).forEach((b) => {
+      b.addEventListener('mouseenter', () => activar(b.dataset.pais));
+      b.addEventListener('focus', () => activar(b.dataset.pais));
+      b.addEventListener('click', () => activar(b.dataset.pais));
+    });
+    marcas.forEach((m) => { m.addEventListener('mouseenter', () => activar(m.dataset.pais)); m.addEventListener('focus', () => activar(m.dataset.pais)); m.addEventListener('click', () => activar(m.dataset.pais)); });
+    mapa.addEventListener('mouseleave', () => activar(null));
+  }
+
   /* ---------- Detalle de proyectos ---------- */
   $$('.proy').forEach((pr) => {
     const b = $('button.proy-btn', pr), det = $('.proy-detalle', pr);

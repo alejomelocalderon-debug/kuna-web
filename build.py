@@ -18,6 +18,8 @@ import math
 import os
 import re
 
+from siluetas import SILUETAS
+
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 FUENTE = os.path.join(RAIZ, "fuente")
 
@@ -73,6 +75,31 @@ FOTO_UNIDAD = {"consultoria": "taller_postits", "produccion": "cine_set", "gesti
 
 def foto(clave, ancho=1600):
     return f"https://images.unsplash.com/photo-{FOTOS[clave]}?auto=format&fit=crop&w={ancho}&q=70"
+
+
+def mapa_html():
+    d = json.load(open(os.path.join(FUENTE, "mapa.json"), encoding="utf-8"))
+    sede = d["marcas"][0]
+    arcos, marcas = [], []
+    for i, m in enumerate(d["marcas"]):
+        if i:
+            mx, my = (sede["x"] + m["x"]) / 2, (sede["y"] + m["y"]) / 2
+            dist = math.dist((sede["x"], sede["y"]), (m["x"], m["y"]))
+            arcos.append(f'<path class="mapa-arco" style="--i:{i}" d="M{sede["x"]} {sede["y"]} Q{mx:.1f} {my - dist * .35:.1f} {m["x"]} {m["y"]}"/>')
+        etiqueta = esc(m["n"] + (f' · {m["d"]}' if m["d"] else ""))
+        ancho = 14 + len(etiqueta) * 6.4
+        lado = -1 if m["x"] > 560 else 1
+        tx = m["x"] + (10 if lado > 0 else -10 - ancho)
+        marcas.append(
+            f'<g class="mapa-marca{" mapa-sede" if i == 0 else ""}" data-pais="{esc(m["n"])}" tabindex="0" role="img" aria-label="{etiqueta}" style="--i:{i}">'
+            f'<circle class="mapa-onda" cx="{m["x"]}" cy="{m["y"]}" r="6"/><circle class="mapa-punto" cx="{m["x"]}" cy="{m["y"]}" r="{6 if i == 0 else 4.5}"/>'
+            f'<g class="mapa-tt"><rect x="{tx:.1f}" y="{m["y"] - 13}" width="{ancho:.1f}" height="24" rx="12"/>'
+            f'<text x="{tx + 9:.1f}" y="{m["y"] + 3.5}">{etiqueta}</text></g></g>')
+    chips = "".join(f'<li><button type="button" data-pais="{esc(m["n"])}">{esc(m["n"])}</button></li>' for m in d["marcas"])
+    return (f'<div class="mapa reveal"><svg class="mapa-svg" viewBox="236 34 596 516" role="group" aria-label="Mapa de países donde KUNA ha trabajado">'
+            f'<path class="mapa-gris" d="{d["gris"]}"/><path class="mapa-oro" d="{d["oro"]}"/>'
+            f'<g class="mapa-arcos">{"".join(arcos)}</g>{"".join(marcas)}</svg>'
+            f'<ul class="mapa-lista" aria-label="Países">{chips}</ul></div>')
 
 
 def poner_fotos(texto):
@@ -318,7 +345,7 @@ def pagina(*, cuerpo, titulo, descripcion, ruta, activo, r, tono="petroleo", jso
       <p>{CIUDAD}, {REGION} · Colombia</p>
     </div>
   </div>
-  <p class="wrap pie-legal">© <span id="anio">{dt.date.today().year}</span> KUNA · {ESLOGAN} · Fotografías de apoyo: Unsplash · Marcas y logos de clientes: propiedad de sus titulares</p>
+  <p class="wrap pie-legal">© <span id="anio">{dt.date.today().year}</span> KUNA · {ESLOGAN} · Marcas y logos de clientes: propiedad de sus titulares</p>
 </footer>
 
 <a class="wa-flotante magnet" href="https://wa.me/{WHATSAPP}?text={'Hola%20KUNA%2C%20quiero%20hablar%20de%20un%20proyecto'}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
@@ -360,7 +387,6 @@ def tarjeta_articulo(a, r):
     etiqueta = esc(a.get("categoria", u[2] if u else "Blog"))
     img = foto(a.get("imagen") or FOTO_UNIDAD.get(a.get("unidad", ""), "cine_set"), 800)
     return (f'<a class="post-card tilt reveal" href="{r}blog/{a["slug"]}.html" data-cursor="Leer" data-unidad="{a.get("unidad", "")}">'
-            f'<span class="post-img"><img src="{img}" alt="" loading="lazy"></span>'
             f'<span class="post-meta"><i>{etiqueta}</i><time datetime="{a["fecha"]}">{fecha_larga(a["fecha"])}</time></span>'
             f'<strong>{esc(a["titulo"])}</strong><span class="post-res">{esc(a["descripcion"])}</span>'
             f'<span class="post-mas">{a["minutos"]} min de lectura <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>')
@@ -376,7 +402,6 @@ def pagina_articulo(a, todos):
 <article class="articulo">
   <header class="art-hero">
     <canvas class="lienzo" aria-hidden="true"></canvas>
-    <img class="hero-foto" src="{foto(a.get("imagen") or FOTO_UNIDAD.get(a.get("unidad", ""), "cine_set"))}" alt="" aria-hidden="true">
     <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="wrap art-hero-in">
       <nav class="migas" aria-label="Ruta"><a href="{r}index.html">Inicio</a><span>/</span><a href="{r}blog/">Blog</a><span>/</span><span>{esc(a.get("categoria", "Artículo"))}</span></nav>
@@ -422,7 +447,6 @@ def pagina_blog(arts):
     cuerpo = f"""
 <section class="pag-hero">
   <canvas class="lienzo" aria-hidden="true"></canvas>
-  <img class="hero-foto" src="{foto("redes")}" alt="" aria-hidden="true">
   <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap pag-hero-in">
     <p class="claqueta" aria-hidden="true">ESC. 07 · BLOG · TOMA 1</p>
@@ -463,6 +487,9 @@ def construir():
         r = "../" * ruta.count("/")
         ultimos = "".join(tarjeta_articulo(a, r) for a in arts[: int(datos.get("posts", 3))])
         cuerpo = poner_fotos(cuerpo.replace("{{R}}", r).replace("{{BLOG_ULTIMOS}}", ultimos))
+        cuerpo = re.sub(r"\{\{SILUETA:([a-z]+)\}\}", lambda m: SILUETAS[m.group(1)], cuerpo)
+        if "{{MAPA}}" in cuerpo:
+            cuerpo = cuerpo.replace("{{MAPA}}", mapa_html())
         cuerpo = re.sub(r"<!--WEB_ALEJANDRO-->(.*?)<!--/WEB_ALEJANDRO-->", (lambda m: m.group(1).replace("{{WEB_ALEJANDRO}}", WEB_ALEJANDRO)) if WEB_ALEJANDRO else "", cuerpo, flags=re.S)
         cuerpo = cuerpo.replace("{{WHATSAPP}}", WHATSAPP).replace("{{CORREO}}", CORREO).replace("{{TELEFONO}}", TELEFONO)
         jsonld = None

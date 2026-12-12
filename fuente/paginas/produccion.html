@@ -9,12 +9,12 @@ tipos: Largometrajes, Cortometrajes, Documentales, Videoclips, Series verticales
 faq: si
 prioridad: 0.9
 -->
-<section class="pag-hero pag-hero-cine">
+<section class="pag-hero pag-hero-silueta pag-hero-cine">
   <canvas class="lienzo" aria-hidden="true"></canvas>
-  <img class="hero-foto" src="{{FOTO:camara_monitor}}" alt="" aria-hidden="true">
   <div class="letterbox" aria-hidden="true"><i></i><i></i></div>
   <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hud" aria-hidden="true"><span class="rec"><b></b>REC</span><span class="hud-tc" data-timecode>00:00:00:00</span><span class="hud-der">2.39:1 · 24 FPS</span></div>
+  <div class="hero-silueta" aria-hidden="true">{{SILUETA:produccion}}</div>
   <div class="wrap pag-hero-in">
     <p class="claqueta" aria-hidden="true">UNIDAD 02 · PRODUCCIÓN · TOMA 1</p>
     <p class="eyebrow scramble">Producción audiovisual</p>
@@ -36,20 +36,20 @@ prioridad: 0.9
       <button type="button" class="on" data-f="todo">Todo</button><button type="button" data-f="cine">Cine y video</button><button type="button" data-f="grafica">Gráfica e imagen</button><button type="button" data-f="social">Redes sociales</button><button type="button" data-f="escena">Teatro y eventos</button>
     </div>
     <div class="formatos" id="diseno">
-      <article class="formato reveal" data-cat="cine" data-cursor="Play"><img class="formato-foto" src="{{FOTO:cine_set:700}}" alt="" loading="lazy"><span class="formato-n">01</span><h3>Largometrajes</h3><p>Desarrollo, producción y acompañamiento a convocatorias y fondos.</p></article>
-      <article class="formato reveal" data-cat="cine" data-cursor="Play"><img class="formato-foto" src="{{FOTO:camara_azul:700}}" alt="" loading="lazy"><span class="formato-n">02</span><h3>Cortometrajes</h3><p>Ficción de autor para festivales, convocatorias y televisión.</p></article>
-      <article class="formato reveal" data-cat="cine" data-cursor="Play"><img class="formato-foto" src="{{FOTO:paramo:700}}" alt="" loading="lazy"><span class="formato-n">03</span><h3>Documentales</h3><p>Historias reales de territorios, comunidades, marcas y personas.</p></article>
-      <article class="formato reveal" data-cat="cine" data-cursor="Play"><img class="formato-foto" src="{{FOTO:evento_azul:700}}" alt="" loading="lazy"><span class="formato-n">04</span><h3>Videoclips</h3><p>Concepto visual, dirección, rodaje y postproducción para artistas.</p></article>
-      <article class="formato reveal" data-cat="cine" data-cursor="Play"><img class="formato-foto" src="{{FOTO:redes_manos:700}}" alt="" loading="lazy"><span class="formato-n">05</span><h3>Series y microdramas verticales</h3><p>Ficción pensada para el celular: TikTok, Reels y Shorts.</p></article>
-      <article class="formato reveal" data-cat="cine" data-cursor="Play"><img class="formato-foto" src="{{FOTO:camara_monitor:700}}" alt="" loading="lazy"><span class="formato-n">06</span><h3>Video corporativo y de marca</h3><p>Institucionales, testimoniales, lanzamientos y campañas.</p></article>
-      <article class="formato reveal" data-cat="grafica" data-cursor="Play"><img class="formato-foto" src="{{FOTO:foto_estudio:700}}" alt="" loading="lazy"><span class="formato-n">07</span><h3>Fotografía</h3><p>Retrato, producto, eventos, campañas y fotografía fija de rodaje.</p></article>
-      <article class="formato reveal" data-cat="grafica" data-cursor="Play"><img class="formato-foto" src="{{FOTO:diseno_paleta:700}}" alt="" loading="lazy"><span class="formato-n">08</span><h3>Diseño gráfico e identidad</h3><p>Logos, manuales de marca, piezas impresas y dirección de arte.</p></article>
-      <article class="formato reveal" data-cat="grafica" data-cursor="Play"><img class="formato-foto" src="{{FOTO:edicion:700}}" alt="" loading="lazy"><span class="formato-n">09</span><h3>Animación y efectos visuales</h3><p>Motion graphics, animación 2D y VFX para elevar cada pieza.</p></article>
-      <article class="formato reveal" data-cat="social" data-cursor="Play"><img class="formato-foto" src="{{FOTO:redes:700}}" alt="" loading="lazy"><span class="formato-n">10</span><h3>Contenido para redes sociales</h3><p>Parrillas, piezas y videos cortos con estrategia por plataforma.</p></article>
-      <article class="formato reveal" data-cat="social" data-cursor="Play"><img class="formato-foto" src="{{FOTO:redes_manos:700}}" alt="" loading="lazy"><span class="formato-n">11</span><h3>Community management</h3><p>Gestión de comunidades, calendario editorial y reportes.</p></article>
-      <article class="formato reveal" data-cat="escena" data-cursor="Play"><img class="formato-foto" src="{{FOTO:evento_luces:700}}" alt="" loading="lazy"><span class="formato-n">12</span><h3>Producción de eventos</h3><p>Concepto, logística, producción técnica y cubrimiento audiovisual.</p></article>
-      <article class="formato reveal" data-cat="escena" data-cursor="Play"><img class="formato-foto" src="{{FOTO:teatro_escenario:700}}" alt="" loading="lazy"><span class="formato-n">13</span><h3>Producción de teatro</h3><p>Montajes, musicales y temporadas: producción general y de campo.</p></article>
-      <article class="formato reveal" data-cat="escena" data-cursor="Play"><img class="formato-foto" src="{{FOTO:teatro_siluetas:700}}" alt="" loading="lazy"><span class="formato-n">14</span><h3>Eventos artísticos y culturales</h3><p>Festivales, premiaciones, conciertos y ceremonias.</p></article>
+      <article class="formato reveal" data-cat="cine" data-cursor="Play"><span class="formato-n">01</span><h3>Largometrajes</h3><p>Desarrollo, producción y acompañamiento a convocatorias y fondos.</p></article>
+      <article class="formato reveal" data-cat="cine" data-cursor="Play"><span class="formato-n">02</span><h3>Cortometrajes</h3><p>Ficción de autor para festivales, convocatorias y televisión.</p></article>
+      <article class="formato reveal" data-cat="cine" data-cursor="Play"><span class="formato-n">03</span><h3>Documentales</h3><p>Historias reales de territorios, comunidades, marcas y personas.</p></article>
+      <article class="formato reveal" data-cat="cine" data-cursor="Play"><span class="formato-n">04</span><h3>Videoclips</h3><p>Concepto visual, dirección, rodaje y postproducción para artistas.</p></article>
+      <article class="formato reveal" data-cat="cine" data-cursor="Play"><span class="formato-n">05</span><h3>Series y microdramas verticales</h3><p>Ficción pensada para el celular: TikTok, Reels y Shorts.</p></article>
+      <article class="formato reveal" data-cat="cine" data-cursor="Play"><span class="formato-n">06</span><h3>Video corporativo y de marca</h3><p>Institucionales, testimoniales, lanzamientos y campañas.</p></article>
+      <article class="formato reveal" data-cat="grafica" data-cursor="Play"><span class="formato-n">07</span><h3>Fotografía</h3><p>Retrato, producto, eventos, campañas y fotografía fija de rodaje.</p></article>
+      <article class="formato reveal" data-cat="grafica" data-cursor="Play"><span class="formato-n">08</span><h3>Diseño gráfico e identidad</h3><p>Logos, manuales de marca, piezas impresas y dirección de arte.</p></article>
+      <article class="formato reveal" data-cat="grafica" data-cursor="Play"><span class="formato-n">09</span><h3>Animación y efectos visuales</h3><p>Motion graphics, animación 2D y VFX para elevar cada pieza.</p></article>
+      <article class="formato reveal" data-cat="social" data-cursor="Play"><span class="formato-n">10</span><h3>Contenido para redes sociales</h3><p>Parrillas, piezas y videos cortos con estrategia por plataforma.</p></article>
+      <article class="formato reveal" data-cat="social" data-cursor="Play"><span class="formato-n">11</span><h3>Community management</h3><p>Gestión de comunidades, calendario editorial y reportes.</p></article>
+      <article class="formato reveal" data-cat="escena" data-cursor="Play"><span class="formato-n">12</span><h3>Producción de eventos</h3><p>Concepto, logística, producción técnica y cubrimiento audiovisual.</p></article>
+      <article class="formato reveal" data-cat="escena" data-cursor="Play"><span class="formato-n">13</span><h3>Producción de teatro</h3><p>Montajes, musicales y temporadas: producción general y de campo.</p></article>
+      <article class="formato reveal" data-cat="escena" data-cursor="Play"><span class="formato-n">14</span><h3>Eventos artísticos y culturales</h3><p>Festivales, premiaciones, conciertos y ceremonias.</p></article>
     </div>
   </div>
 </section>
@@ -119,15 +119,15 @@ prioridad: 0.9
     </div>
     <div class="casos">
       <article class="caso reveal">
-        <div class="caso-visual fv-monte" aria-hidden="true"><img class="fv-img" src="{{FOTO:paramo:900}}" alt="" loading="lazy"><b>Lo que guarda<br>el monte</b><span class="caso-tag">Ganador MINTIC 2026</span></div>
+        <div class="caso-visual fv-monte" aria-hidden="true"><b>Lo que guarda<br>el monte</b><span class="caso-tag">Ganador MINTIC 2026</span></div>
         <div class="caso-txt"><p class="eyebrow">Cortometraje de ficción</p><h3>Lo que guarda el monte</h3><p>Cortometraje ganador de la convocatoria MINTIC Historias del Cambio 2026, con emisión en Telecafé. Desarrollamos el guion, la biblia de producción, el desglose, el storyboard, la planeación del rodaje con un equipo de doce personas y la estrategia de festivales y distribución.</p></div>
       </article>
       <article class="caso reveal">
-        <div class="caso-visual fv-vertical" aria-hidden="true"><img class="fv-img" src="{{FOTO:redes_manos:900}}" alt="" loading="lazy"><b>Corazones<br>en Vertical</b><span class="caso-tag">60 episodios</span></div>
+        <div class="caso-visual fv-vertical" aria-hidden="true"><b>Corazones<br>en Vertical</b><span class="caso-tag">60 episodios</span></div>
         <div class="caso-txt"><p class="eyebrow">Serie de microdramas verticales</p><h3>Corazones en Vertical</h3><p>Una serie de 60 episodios y tres historias pensada para consumirse en el celular. Escribimos la biblia completa, los 60 guiones y una versión nativa para TikTok, con un plan de producción ágil y de bajo presupuesto.</p></div>
       </article>
       <article class="caso reveal">
-        <div class="caso-visual fv-bravo" aria-hidden="true"><img class="fv-img" src="{{FOTO:teatro_siluetas:900}}" alt="" loading="lazy"><img class="fv-logo" src="https://premiosbravo.com.co/wp-content/uploads/2025/06/logo-bravo-blanco-amarillo.png.webp" alt="Premios Bravo" loading="lazy"><span class="caso-tag">Eventos</span></div>
+        <div class="caso-visual fv-bravo" aria-hidden="true"><img class="fv-logo" src="https://premiosbravo.com.co/wp-content/uploads/2025/06/logo-bravo-blanco-amarillo.png.webp" alt="Premios Bravo" loading="lazy"><span class="caso-tag">Eventos</span></div>
         <div class="caso-txt"><p class="eyebrow">Producción de eventos</p><h3>Premios Bravo 2026</h3><p>Producción de las entrevistas a las maestras y maestros homenajeados y del backstage de la ceremonia, además de la coordinación administrativa de la temporada.</p></div>
       </article>
       <article class="caso reveal">

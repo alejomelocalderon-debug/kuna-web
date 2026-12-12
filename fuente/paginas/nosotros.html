@@ -6,10 +6,10 @@ menu: nosotros
 tono: petroleo
 prioridad: 0.7
 -->
-<section class="pag-hero">
+<section class="pag-hero pag-hero-silueta">
   <canvas class="lienzo" aria-hidden="true"></canvas>
-  <img class="hero-foto" src="{{FOTO:equipo_mesa}}" alt="" aria-hidden="true">
   <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-silueta" aria-hidden="true">{{SILUETA:consultoria}}</div>
   <div class="wrap pag-hero-in">
     <p class="claqueta" aria-hidden="true">ESC. 01 · QUIÉNES SOMOS · TOMA 1</p>
     <p class="eyebrow scramble">Quiénes somos</p>
@@ -36,8 +36,7 @@ prioridad: 0.7
   </div>
 </section>
 
-<section class="seccion oscura con-fondo">
-  <img class="sec-fondo" src="{{FOTO:taller_aula}}" alt="" aria-hidden="true" loading="lazy">
+<section class="seccion oscura">
   <div class="wrap">
     <div class="sec-head">
       <p class="claqueta" aria-hidden="true">ESC. 02 · CÓMO TRABAJAMOS</p>
@@ -107,6 +106,21 @@ prioridad: 0.7
       </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="seccion" id="alcance">
+  <div class="wrap">
+    <div class="sec-head sec-head-fila">
+      <div>
+        <p class="claqueta" aria-hidden="true">ESC. 04 · ALCANCE</p>
+        <p class="eyebrow reveal">Dónde hemos trabajado</p>
+        <h2 class="titulo-split">De Zipaquirá a dos continentes.</h2>
+        <p class="reveal">Proyectos, equipos y aliados en América y Europa. Pasa el mouse o toca cada punto.</p>
+      </div>
+      <p class="filmo-cuenta reveal"><b data-cuenta="12">0</b> países</p>
+    </div>
+    {{MAPA}}
   </div>
 </section>
 

@@ -50,10 +50,10 @@
 </header>
 
 <main id="contenido">
-<section class="pag-hero">
+<section class="pag-hero pag-hero-silueta">
   <canvas class="lienzo" aria-hidden="true"></canvas>
-  <img class="hero-foto" src="https://images.unsplash.com/photo-1693157681543-8cb52afb1ef4?auto=format&fit=crop&w=1600&q=70" alt="" aria-hidden="true">
   <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-silueta" aria-hidden="true"><svg class="silueta silueta-es" viewBox="0 0 480 360" role="img" aria-label="Silueta de un actor en un escenario bajo un reflector" stroke="#B08950" stroke-opacity=".55" stroke-width="1.2"><defs><linearGradient id="sges" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A7F8E"/><stop offset="1" stop-color="#0D2730"/></linearGradient><linearGradient id="sles" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9D3AE" stop-opacity=".55"/><stop offset="1" stop-color="#B08950" stop-opacity="0"/></linearGradient><radialGradient id="spes"><stop offset="0" stop-color="#B08950" stop-opacity=".45"/><stop offset="1" stop-color="#B08950" stop-opacity="0"/></radialGradient></defs><path d="M0 0 h120 c-20 80 10 160 -10 330 h-110 z" fill="#5E1E22" stroke="none" opacity=".85"/><path d="M30 0 c10 90 -10 200 6 330 M70 0 c8 100 -8 200 6 330" stroke="#3A1214" stroke-width="6" stroke-opacity="1"/><path d="M480 0 h-120 c20 80 -10 160 10 330 h110 z" fill="#5E1E22" stroke="none" opacity=".85"/><path d="M450 0 c-10 90 10 200 -6 330 M410 0 c-8 100 8 200 -6 330" stroke="#3A1214" stroke-width="6" stroke-opacity="1"/><path d="M0 0 h480 v26 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 z" fill="#6E2328" stroke="none"/><polygon class="s-cono" points="220,0 260,0 330,326 150,326" fill="url(#sles)" stroke="none"/><ellipse cx="240" cy="330" rx="110" ry="16" fill="url(#spes)" stroke="none"/><g transform="translate(178 120) scale(1.05)" class="s-cuerpo "><circle cx="50" cy="20" r="15" fill="url(#sges)"/><path d="M32 42 C40 36 60 36 68 42 L92 8 C95 3 103 8 99 13 L72 58 L63 72 L62 118 L66 194 C66 199 56 199 56 194 L51 126 L49 126 L44 194 C44 199 34 199 34 194 L38 118 L37 72 L28 106 C26 111 19 109 20 104 Z" fill="url(#sges)"/></g></svg></div>
   <div class="wrap pag-hero-in">
     <p class="claqueta" aria-hidden="true">ESC. 01 · HISTORIA · TOMA 1</p>
     <p class="eyebrow scramble">Nuestra historia</p>
@@ -62,70 +62,109 @@
   </div>
 </section>
 
-<section class="seccion historia">
-  <div class="wrap historia-grid">
-    <div class="historia-rollo" aria-hidden="true"><i class="historia-avance"></i></div>
-    <ol class="linea-v">
-      <li class="hito reveal">
-        <figure class="hito-foto"><img src="https://images.unsplash.com/photo-1562329265-95a6d7a83440?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></figure>
-        <span class="hito-tc">Rollo 01</span>
-        <h2>La escena</h2>
-        <p>Todo comienza en el teatro y la música. Alejandro Melo, fundador de KUNA, lleva quince años como actor y otros tantos como músico. En 2018 se gradúa como Maestro en Arte Dramático de la Universidad Central. De ahí viene nuestra manera de trabajar: escuchar, ensayar y emocionar.</p>
+<section class="seccion historia-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="claqueta" aria-hidden="true">ESC. 02 · LÍNEA DE TIEMPO</p>
+      <p class="eyebrow reveal">Momento a momento</p>
+      <h2 class="titulo-split">Así se escribió la historia de KUNA.</h2>
+      <p class="reveal serp-ayuda">Pasa el mouse o toca cada punto para revelar ese momento.</p>
+    </div>
+    <div class="serpiente" data-serpiente>
+      <svg class="serp-svg" aria-hidden="true"><defs><linearGradient id="serp-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23535F"/><stop offset=".5" stop-color="#3E8C9C"/><stop offset="1" stop-color="#B08950"/></linearGradient></defs><path class="serp-base"/><path class="serp-trazo"/></svg>
+      <ol class="serp-hitos">
+      <li class="serp-hito" style="--i:0">
+        <button type="button" class="serp-btn" aria-expanded="false" aria-controls="momento-1">
+          <span class="serp-punto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v6a8 8 0 0 1-16 0z"/><path d="M8 10h.01M16 10h.01M9 14c1.5 1.2 4.5 1.2 6 0"/></svg></span>
+          <span class="serp-et"><small>Rollo 01</small><b>La escena</b></span>
+        </button>
+        <div class="serp-card" id="momento-1" role="region" aria-label="La escena">
+          <small>Rollo 01</small><h3>La escena</h3><p>Todo comienza en el teatro y la música. Alejandro Melo, fundador de KUNA, lleva quince años como actor y otros tantos como músico, y en 2018 se gradúa como Maestro en Arte Dramático de la Universidad Central. De ahí viene nuestra forma de trabajar: escuchar, ensayar y emocionar.</p>
+        </div>
       </li>
-      <li class="hito reveal">
-        <figure class="hito-foto"><img src="https://images.unsplash.com/photo-1619099619226-f96e319e3732?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></figure>
-        <span class="hito-tc">Rollo 02</span>
-        <h2>La cámara</h2>
-        <p>La escena se vuelve imagen en movimiento. Llegan ocho años haciendo cine y la formación en producción audiovisual, animación digital, efectos visuales y desarrollo de videojuegos. Ese recorrido lo lleva a ser jurado de los Premios India Catalina, de los Premios Bravo y de los festivales de teatro del SENA en Bogotá.</p>
+      <li class="serp-hito" style="--i:1">
+        <button type="button" class="serp-btn" aria-expanded="false" aria-controls="momento-2">
+          <span class="serp-punto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="14" height="11" rx="2"/><path d="M16 11l6-3v10l-6-3"/><circle cx="6" cy="4" r="2"/><circle cx="12" cy="4" r="2"/></svg></span>
+          <span class="serp-et"><small>Rollo 02</small><b>La cámara</b></span>
+        </button>
+        <div class="serp-card" id="momento-2" role="region" aria-label="La cámara">
+          <small>Rollo 02</small><h3>La cámara</h3><p>La escena se vuelve imagen en movimiento: ocho años haciendo cine y formación en producción audiovisual, animación digital, efectos visuales y videojuegos. Ese recorrido lo lleva a ser jurado de los Premios India Catalina, de los Premios Bravo y de los festivales de teatro del SENA en Bogotá.</p>
+        </div>
       </li>
-      <li class="hito reveal">
-        <figure class="hito-foto"><img src="https://images.unsplash.com/photo-1693157681543-8cb52afb1ef4?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></figure>
-        <span class="hito-tc">Rollo 03</span>
-        <h2>Nace KUNA</h2>
-        <p>En Zipaquirá, con la mirada puesta en el mundo, nace KUNA. Su símbolo es el oso andino: inteligencia, equilibrio y conexión con el territorio. Su promesa cabe en tres palabras: <em>Create the Future</em>.</p>
+      <li class="serp-hito" style="--i:2">
+        <button type="button" class="serp-btn" aria-expanded="false" aria-controls="momento-3">
+          <span class="serp-punto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M5 10c0-3 3-5 7-5s7 2 7 5c0 5-3 9-7 9s-7-4-7-9z"/><path d="M10 13h.01M14 13h.01M11 16h2"/></svg></span>
+          <span class="serp-et"><small>Rollo 03</small><b>Nace KUNA</b></span>
+        </button>
+        <div class="serp-card" id="momento-3" role="region" aria-label="Nace KUNA">
+          <small>Rollo 03</small><h3>Nace KUNA</h3><p>En Zipaquirá, con la mirada puesta en el mundo, nace KUNA. Su símbolo es el oso andino: inteligencia, equilibrio y conexión con el territorio. Su promesa cabe en tres palabras: Create the Future.</p>
+        </div>
       </li>
-      <li class="hito reveal">
-        <figure class="hito-foto"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></figure>
-        <span class="hito-tc">Rollo 04 · 2017–2019</span>
-        <h2>Las primeras producciones</h2>
-        <p>Empieza la filmografía: <em>Bloody Love</em> e <em>iPhone Blood</em> en 2017, <em>Imitador de Aves</em> en 2018 y el musical <em>Google Rock</em> en 2019. Cine, video y escena desde el primer día.</p>
+      <li class="serp-hito" style="--i:3">
+        <button type="button" class="serp-btn" aria-expanded="false" aria-controls="momento-4">
+          <span class="serp-punto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v11H3z"/><path d="M3 9l2-5 16 0-2 5M8 4l-2 5M13 4l-2 5M18 4l-2 5"/></svg></span>
+          <span class="serp-et"><small>2017 – 2019</small><b>Primeras producciones</b></span>
+        </button>
+        <div class="serp-card" id="momento-4" role="region" aria-label="Primeras producciones">
+          <small>2017 – 2019</small><h3>Primeras producciones</h3><p>Empieza la filmografía: Bloody Love e iPhone Blood en 2017, Imitador de Aves en 2018 y el musical Google Rock en 2019. Cine, video y escena desde el primer día.</p>
+        </div>
       </li>
-      <li class="hito reveal">
-        <figure class="hito-foto"><img src="https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></figure>
-        <span class="hito-tc">Rollo 05 · 2021</span>
-        <h2>El salto al largometraje</h2>
-        <p>Llega <em>Alba Laila</em>, nuestro largometraje, junto a <em>Futuro</em>. Proyectos más grandes, equipos más grandes y la confirmación de que el cine hecho desde la región tiene mucho que contar.</p>
+      <li class="serp-hito" style="--i:4">
+        <button type="button" class="serp-btn" aria-expanded="false" aria-controls="momento-5">
+          <span class="serp-punto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="17" r="1.6"/><circle cx="7" cy="12" r="1.6"/><circle cx="17" cy="12" r="1.6"/><path d="M12 21h9"/></svg></span>
+          <span class="serp-et"><small>2021</small><b>El salto al largometraje</b></span>
+        </button>
+        <div class="serp-card" id="momento-5" role="region" aria-label="El salto al largometraje">
+          <small>2021</small><h3>El salto al largometraje</h3><p>Llega Alba Laila, nuestro largometraje, junto a Futuro. Proyectos más grandes, equipos más grandes y la certeza de que el cine hecho desde la región tiene mucho que contar.</p>
+        </div>
       </li>
-      <li class="hito reveal">
-        <figure class="hito-foto"><img src="https://images.unsplash.com/photo-1672778993438-7f437ced4be6?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></figure>
-        <span class="hito-tc">Rollo 06 · 2024–2025</span>
-        <h2>Documentales y nuevas ficciones</h2>
-        <p>Los documentales <em>La Brújula Dorada</em> (2024) y <em>Semillas</em> (2025), y las producciones <em>La Araña</em> y <em>El Grito de las Gallinas</em> (2025). <a href="produccion.html#filmografia">Ver la filmografía completa</a>.</p>
+      <li class="serp-hito" style="--i:5">
+        <button type="button" class="serp-btn" aria-expanded="false" aria-controls="momento-6">
+          <span class="serp-punto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/><circle cx="17" cy="5" r="2"/></svg></span>
+          <span class="serp-et"><small>2024 – 2025</small><b>Documentales y ficciones</b></span>
+        </button>
+        <div class="serp-card" id="momento-6" role="region" aria-label="Documentales y ficciones">
+          <small>2024 – 2025</small><h3>Documentales y ficciones</h3><p>Los documentales La Brújula Dorada (2024) y Semillas (2025), y las producciones La Araña y El Grito de las Gallinas (2025).</p>
+        </div>
       </li>
-      <li class="hito reveal">
-        <figure class="hito-foto"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></figure>
-        <span class="hito-tc">Rollo 07</span>
-        <h2>Del set al código</h2>
-        <p>Las marcas no solo necesitan verse bien: necesitan responder, vender y organizarse. KUNA suma tecnología y lanza productos que hoy están en operación: el bot comercial Zipa Lo Tiene, el bot de servicios para la Asociación Colombiana de Actrices y Actores y FleetOS, una plataforma para el transporte de carga.</p>
+      <li class="serp-hito" style="--i:6">
+        <button type="button" class="serp-btn" aria-expanded="false" aria-controls="momento-7">
+          <span class="serp-punto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg></span>
+          <span class="serp-et"><small>Del set al código</small><b>Tecnología con propósito</b></span>
+        </button>
+        <div class="serp-card" id="momento-7" role="region" aria-label="Tecnología con propósito">
+          <small>Del set al código</small><h3>Tecnología con propósito</h3><p>KUNA suma tecnología y lanza productos que hoy funcionan: Zipa Lo Tiene, el bot de servicios para la ACA, FleetOS, KUERPO AI y Atajo IA.</p>
+        </div>
       </li>
-      <li class="hito reveal">
-        <figure class="hito-foto"><img src="https://images.unsplash.com/photo-1670028514318-0ac718c0590d?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></figure>
-        <span class="hito-tc">Rollo 08 · 2026</span>
-        <h2>Cine y eventos con sello propio</h2>
-        <p><em>Lo que guarda el monte</em> gana la convocatoria MINTIC Historias del Cambio 2026, con emisión en Telecafé. Se desarrolla <em>Corazones en Vertical</em>, una serie de 60 microdramas pensados para el celular, y KUNA acompaña los Premios Bravo 2026 con producción audiovisual y coordinación administrativa.</p>
+      <li class="serp-hito" style="--i:7">
+        <button type="button" class="serp-btn" aria-expanded="false" aria-controls="momento-8">
+          <span class="serp-punto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg></span>
+          <span class="serp-et"><small>2026</small><b>Cine y eventos con sello propio</b></span>
+        </button>
+        <div class="serp-card" id="momento-8" role="region" aria-label="Cine y eventos con sello propio">
+          <small>2026</small><h3>Cine y eventos con sello propio</h3><p>Lo que guarda el monte gana la convocatoria MINTIC Historias del Cambio 2026, con emisión en Telecafé; se escribe la serie Corazones en Vertical y acompañamos los Premios Bravo 2026.</p>
+        </div>
       </li>
-      <li class="hito reveal">
-        <figure class="hito-foto"><img src="https://images.unsplash.com/photo-1630487656049-6db93a53a7e9?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></figure>
-        <span class="hito-tc">Rollo 09 · Hoy</span>
-        <h2>Tres unidades de negocio</h2>
-        <p>KUNA se organiza en tres unidades: <a href="consultoria.html">consultoría organizacional</a>, <a href="produccion.html">producción audiovisual</a> y <a href="gestion.html">gestión e inteligencia artificial</a>. Un mismo equipo para comunicar, producir y operar mejor.</p>
+      <li class="serp-hito" style="--i:8">
+        <button type="button" class="serp-btn" aria-expanded="false" aria-controls="momento-9">
+          <span class="serp-punto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3"/><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M10.5 8.5l-3 6M13.5 8.5l3 6M9 17h6"/></svg></span>
+          <span class="serp-et"><small>Hoy</small><b>Tres unidades de negocio</b></span>
+        </button>
+        <div class="serp-card" id="momento-9" role="region" aria-label="Tres unidades de negocio">
+          <small>Hoy</small><h3>Tres unidades de negocio</h3><p>Consultoría organizacional, producción audiovisual y gestión e inteligencia artificial: un mismo equipo para comunicar, producir y operar mejor, en Colombia y otros países.</p>
+        </div>
       </li>
-      <li class="hito hito-fin reveal">
-        <span class="hito-tc">Continuará…</span>
-        <h2>El próximo capítulo lo escribimos contigo.</h2>
-        <a class="btn btn-gold magnet" href="contacto.html"><span>Hablemos</span></a>
-      </li>
-    </ol>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <canvas class="lienzo" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="claqueta" aria-hidden="true">CONTINUARÁ…</p>
+    <h2 class="cta-t titulo-split">El próximo capítulo lo escribimos contigo.</h2>
+    <div class="acc reveal"><a class="btn btn-gold btn-xl magnet" href="contacto.html"><span>Hablemos</span></a><a class="btn btn-linea btn-xl magnet" href="produccion.html#filmografia"><span>Ver la filmografía</span></a></div>
   </div>
 </section>
 </main>
@@ -152,7 +191,7 @@
       <p>Zipaquirá, Cundinamarca · Colombia</p>
     </div>
   </div>
-  <p class="wrap pie-legal">© <span id="anio">2026</span> KUNA · Create the Future · Fotografías de apoyo: Unsplash · Marcas y logos de clientes: propiedad de sus titulares</p>
+  <p class="wrap pie-legal">© <span id="anio">2026</span> KUNA · Create the Future · Marcas y logos de clientes: propiedad de sus titulares</p>
 </footer>
 
 <a class="wa-flotante magnet" href="https://wa.me/573222658287?text=Hola%20KUNA%2C%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">

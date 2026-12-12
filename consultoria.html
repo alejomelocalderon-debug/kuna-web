@@ -50,10 +50,10 @@
 </header>
 
 <main id="contenido">
-<section class="pag-hero">
+<section class="pag-hero pag-hero-silueta">
   <canvas class="lienzo" aria-hidden="true"></canvas>
-  <img class="hero-foto" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1600&q=70" alt="" aria-hidden="true">
   <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-silueta" aria-hidden="true"><svg class="silueta silueta-co" viewBox="0 0 480 360" role="img" aria-label="Silueta de un equipo conversando" stroke="#B08950" stroke-opacity=".55" stroke-width="1.2"><defs><linearGradient id="sgco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A7F8E"/><stop offset="1" stop-color="#0D2730"/></linearGradient><linearGradient id="slco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9D3AE" stop-opacity=".55"/><stop offset="1" stop-color="#B08950" stop-opacity="0"/></linearGradient><radialGradient id="spco"><stop offset="0" stop-color="#B08950" stop-opacity=".45"/><stop offset="1" stop-color="#B08950" stop-opacity="0"/></radialGradient></defs><polygon class="s-cono" points="210,0 270,0 360,330 120,330" fill="url(#slco)" stroke="none"/><ellipse cx="240" cy="332" rx="210" ry="18" fill="url(#spco)" stroke="none"/><g transform="translate(60 140) scale(0.98)" class="s-cuerpo "><circle cx="50" cy="20" r="15" fill="url(#sgco)"/><path d="M32 42 C40 36 60 36 68 42 L80 104 C81 109 74 111 72 106 L63 72 L62 118 L66 194 C66 199 56 199 56 194 L51 126 L49 126 L44 194 C44 199 34 199 34 194 L38 118 L37 72 L28 106 C26 111 19 109 20 104 Z" fill="url(#sgco)"/></g><g transform="translate(184 96) scale(1.2)" class="s-cuerpo "><circle cx="50" cy="20" r="15" fill="url(#sgco)"/><path d="M32 42 C40 36 60 36 68 42 L92 8 C95 3 103 8 99 13 L72 58 L63 72 L62 118 L66 194 C66 199 56 199 56 194 L51 126 L49 126 L44 194 C44 199 34 199 34 194 L38 118 L37 72 L28 106 C26 111 19 109 20 104 Z" fill="url(#sgco)"/></g><g transform="translate(330 146) scale(0.95)" class="s-cuerpo "><circle cx="50" cy="20" r="15" fill="url(#sgco)"/><path d="M32 42 C40 36 60 36 68 42 L80 104 C81 109 74 111 72 106 L63 72 L62 118 L66 194 C66 199 56 199 56 194 L51 126 L49 126 L44 194 C44 199 34 199 34 194 L38 118 L37 72 L28 106 C26 111 19 109 20 104 Z" fill="url(#sgco)"/></g><g class="s-flota "><path d="M48 70 h92 a12 12 0 0 1 12 12 v26 a12 12 0 0 1 -12 12 h-58 l-14 14 v-14 h-8 a12 12 0 0 1 -12 -12 v-26 a12 12 0 0 1 12 -12 z" fill="#0F2C35"/><path d="M54 88 h68 M54 102 h44" stroke="#B08950" stroke-opacity=".9" stroke-width="4" stroke-linecap="round"/></g><g class="s-flota s-flota-2"><path d="M330 48 h110 a12 12 0 0 1 12 12 v26 a12 12 0 0 1 -12 12 h-76 l-14 14 v-14 h-8 a12 12 0 0 1 -12 -12 v-26 a12 12 0 0 1 12 -12 z" fill="#0F2C35"/><path d="M336 66 h86 M336 80 h62" stroke="#B08950" stroke-opacity=".9" stroke-width="4" stroke-linecap="round"/></g></svg></div>
   <div class="wrap pag-hero-in">
     <p class="claqueta" aria-hidden="true">UNIDAD 01 · CONSULTORÍA · TOMA 1</p>
     <p class="eyebrow scramble">Consultoría organizacional</p>
@@ -72,7 +72,6 @@
     </div>
     <div class="lineas">
       <article class="linea tilt reveal" id="comunicacion">
-        <span class="linea-foto" aria-hidden="true"><img src="https://images.unsplash.com/photo-1630487656049-6db93a53a7e9?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"></span>
         <span class="linea-num">A</span>
         <h3>Comunicación corporativa</h3>
         <p>Que lo importante llegue claro, a tiempo y con emoción, hacia adentro y hacia afuera.</p>
@@ -87,7 +86,6 @@
         </ul>
       </article>
       <article class="linea tilt reveal" id="cultura">
-        <span class="linea-foto" aria-hidden="true"><img src="https://images.unsplash.com/photo-1758691736872-61a1f75fe2d5?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"></span>
         <span class="linea-num">B</span>
         <h3>Cultura organizacional</h3>
         <p>Pasar de los valores en la pared a comportamientos que se ven todos los días.</p>
@@ -101,7 +99,6 @@
         </ul>
       </article>
       <article class="linea tilt reveal" id="bienestar">
-        <span class="linea-foto" aria-hidden="true"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"></span>
         <span class="linea-num">C</span>
         <h3>Bienestar laboral</h3>
         <p>Programas que la gente quiere vivir, no actividades que toca cumplir.</p>
@@ -205,7 +202,7 @@
       <p>Zipaquirá, Cundinamarca · Colombia</p>
     </div>
   </div>
-  <p class="wrap pie-legal">© <span id="anio">2026</span> KUNA · Create the Future · Fotografías de apoyo: Unsplash · Marcas y logos de clientes: propiedad de sus titulares</p>
+  <p class="wrap pie-legal">© <span id="anio">2026</span> KUNA · Create the Future · Marcas y logos de clientes: propiedad de sus titulares</p>
 </footer>
 
 <a class="wa-flotante magnet" href="https://wa.me/573222658287?text=Hola%20KUNA%2C%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
