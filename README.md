@@ -1,16 +1,26 @@
-# KUNA — Sitio web e intranet del equipo
+# KUNA — sitio web e intranet
 
-Sitio público de KUNA (servicios, productos, portafolio, equipo y contacto) y una intranet de acceso exclusivo para el personal, publicada con GitHub Pages.
+Sitio público de KUNA (varias páginas, blog y SEO) e intranet del equipo, publicados con GitHub Pages:
+https://alejomelocalderon-debug.github.io/kuna-web/
 
-- **Sitio público:** `index.html`
-- **Intranet:** `intranet/` — ingreso, panel del colaborador y panel de gerencia.
+## Cómo se edita el sitio
 
-## Sitio público
+El sitio se genera con `python3 build.py` (sin librerías externas):
 
-Estética cinematográfica centrada en la producción audiovisual y el diseño: precarga con el oso, visor de cámara con código de tiempo en el inicio, marquesina, reel animado, línea de tiempo de edición que avanza con el scroll, portafolio filtrable con detalle, cotizador interactivo que arma el mensaje de WhatsApp, y animaciones respetuosas con quienes prefieren menos movimiento.
+- `fuente/paginas/*.html`: contenido de cada página (Inicio, Historia, Quiénes somos, Consultoría,
+  Producción, Gestión e IA, Contacto). Arriba de cada archivo van el título y la descripción para Google.
+- `fuente/blog/*.md`: artículos del blog en Markdown con su cabecera de datos.
+- `build.py`: plantilla común (menú, pie, metadatos, datos estructurados) y genera `index.html`,
+  las páginas, `blog/`, `sitemap.xml`, `feed.xml`, `robots.txt` y `llms.txt`.
+- `assets/css/sitio.css` y `assets/js/sitio.js`: diseño y efectos (obturador entre páginas, luces de
+  cine en WebGL, revelados, tira de película, cursor, línea de tiempo).
+- Para cambiar al dominio propio, edita `SITE_URL` en `build.py`, agrega el archivo `CNAME` y vuelve a generar.
+- El reel se activa pegando el enlace de YouTube o Vimeo en `REEL_URL` dentro de `assets/js/sitio.js`.
 
-- **Reel:** cuando tengas el video, pega el enlace de inserción de YouTube o Vimeo en `REEL_URL`, al inicio de `assets/js/sitio.js`.
-- **WhatsApp:** el número está en `WHATSAPP`, en el mismo archivo.
+## Crecimiento
+
+`crecimiento/AGENTE.md` y `crecimiento/plan-de-contenidos.md` guían la tarea programada que publica
+artículos y prepara textos para redes cada semana (`crecimiento/redes/`).
 
 ## Intranet
 

@@ -1,0 +1,59 @@
+<!--
+titulo: Contáctanos
+descripcion: Escríbele a KUNA por WhatsApp o correo. Cuéntanos tu proyecto de consultoría, producción audiovisual, gestión administrativa o inteligencia artificial y te respondemos con una propuesta.
+ruta: contacto.html
+menu: contacto
+tono: dorado
+prioridad: 0.8
+-->
+<section class="pag-hero pag-hero-corto">
+  <canvas class="lienzo" aria-hidden="true"></canvas>
+  <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap pag-hero-in">
+    <p class="claqueta" aria-hidden="true">ESC. 08 · CONTACTO · TOMA 1</p>
+    <p class="eyebrow scramble">Contáctanos</p>
+    <h1 class="titulo-split">Cuéntanos tu historia. Nosotros ponemos la acción.</h1>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="wrap contacto-grid">
+    <form class="contacto-form reveal" id="form-contacto" novalidate>
+      <fieldset>
+        <legend>¿Con qué unidad quieres hablar?</legend>
+        <div class="chips" role="radiogroup">
+          <label><input type="radio" name="unidad" value="consultoria"><span>Consultoría organizacional</span></label>
+          <label><input type="radio" name="unidad" value="produccion" checked><span>Producción audiovisual</span></label>
+          <label><input type="radio" name="unidad" value="gestion"><span>Gestión e IA</span></label>
+          <label><input type="radio" name="unidad" value="otro"><span>Otro tema</span></label>
+        </div>
+      </fieldset>
+      <div class="campos">
+        <label class="campo"><span>Nombre</span><input name="nombre" autocomplete="name" required></label>
+        <label class="campo"><span>Empresa u organización</span><input name="empresa" autocomplete="organization"></label>
+        <label class="campo"><span>Correo</span><input name="correo" type="email" autocomplete="email"></label>
+        <label class="campo"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel"></label>
+        <label class="campo campo-ancho"><span>¿Qué necesitas?</span><textarea name="mensaje" rows="5" required placeholder="Cuéntanos tu idea, fechas y presupuesto aproximado"></textarea></label>
+      </div>
+      <p class="form-aviso" id="form-aviso" role="status"></p>
+      <div class="acc">
+        <button type="submit" class="btn btn-gold btn-xl magnet" data-via="whatsapp"><span>Enviar por WhatsApp</span></button>
+        <button type="submit" class="btn btn-linea btn-xl magnet" data-via="correo"><span>Enviar por correo</span></button>
+      </div>
+    </form>
+    <aside class="contacto-datos">
+      <a class="dato tilt reveal" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener" data-cursor="Chat">
+        <small>WhatsApp</small><b>{{TELEFONO}}</b><span>Respuesta más rápida</span>
+      </a>
+      <a class="dato tilt reveal" href="mailto:{{CORREO}}" data-cursor="Email">
+        <small>Correo</small><b>{{CORREO}}</b><span>Propuestas y documentos</span>
+      </a>
+      <div class="dato reveal">
+        <small>Dónde estamos</small><b>Zipaquirá, Cundinamarca</b><span>Atendemos toda Colombia, presencial y virtual</span>
+      </div>
+      <a class="dato dato-intranet reveal" href="{{R}}intranet/">
+        <small>¿Eres del equipo?</small><b>Ingresa a la intranet</b><span>Proyectos, horas y evidencias</span>
+      </a>
+    </aside>
+  </div>
+</section>

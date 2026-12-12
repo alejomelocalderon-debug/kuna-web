@@ -1,0 +1,24 @@
+# Plan de contenidos del blog de KUNA
+
+Orden de prioridad: el agente toma el primer `pendiente`. Se alternan las tres unidades.
+
+| # | Tema / título tentativo | Unidad | Palabras clave objetivo | Estado |
+|---|---|---|---|---|
+| 1 | Cómo producir un videoclip en Colombia | produccion | producir videoclip Colombia, productora de videoclips | publicado 2026-12-11 |
+| 2 | Bienestar laboral con las artes: 8 ideas | consultoria | actividades de bienestar laboral, plan de bienestar | publicado 2026-12-10 |
+| 3 | Chatbot de WhatsApp con IA para negocios | gestion | chatbot WhatsApp con IA, chatbot para negocios | publicado 2026-12-09 |
+| 4 | Outsourcing administrativo y contable | gestion | outsourcing contable, apoyo contable pymes | publicado 2026-12-08 |
+| 5 | Productora audiovisual en Zipaquirá y Sabana Centro: qué hacemos y cómo cotizar | produccion | productora audiovisual Zipaquirá, video Sabana Centro | pendiente |
+| 6 | Plan de comunicación interna paso a paso (con plantilla) | consultoria | plan de comunicación interna, comunicación corporativa | pendiente |
+| 7 | Cómo automatizar procesos de una pyme con n8n e IA | gestion | automatización de procesos pymes, n8n Colombia | pendiente |
+| 8 | Video corporativo: tipos, duración y cómo planearlo | produccion | video corporativo empresa, video institucional | pendiente |
+| 9 | Cultura organizacional: cómo pasar de los valores en la pared a la práctica | consultoria | cultura organizacional ejemplos, valores corporativos | pendiente |
+| 10 | Flujo de caja para asociaciones y fundaciones: guía práctica | gestion | flujo de caja asociación, proyección de pagos | pendiente |
+| 11 | Microdramas verticales: el nuevo formato de ficción para TikTok y Reels | produccion | microdramas verticales, series verticales | pendiente |
+| 12 | Actividades de bienestar para cajas de compensación y empresas afiliadas | consultoria | bienestar cajas de compensación, actividades de integración | pendiente |
+| 13 | Cómo presentar un cortometraje a convocatorias en Colombia (MINTIC, FDC) | produccion | convocatorias cine Colombia, cortometraje convocatoria | pendiente |
+| 14 | Email marketing automatizado para asociaciones y gremios | gestion | email marketing automatizado, boletín para asociados | pendiente |
+| 15 | Teatro foro en empresas: qué es y para qué sirve | consultoria | teatro foro empresas, talleres de teatro corporativo | pendiente |
+| 16 | Cubrimiento audiovisual de eventos y premiaciones | produccion | cubrimiento de eventos video, video de eventos Bogotá | pendiente |
+| 17 | Siigo para asociaciones: buenas prácticas de causación y conciliación | gestion | Siigo causación, conciliación bancaria Siigo | pendiente |
+| 18 | Documental de marca: cómo contar la historia de tu empresa | produccion | documental de marca, video documental empresa | pendiente |
