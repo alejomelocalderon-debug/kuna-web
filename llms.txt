@@ -9,6 +9,7 @@ Contacto: WhatsApp +57 322 265 8287 · gerenciageneral@kunamedios.com
 - [Historia](https://alejomelocalderon-debug.github.io/kuna-web/historia.html)
 - [Quiénes somos](https://alejomelocalderon-debug.github.io/kuna-web/nosotros.html)
 - [Proyectos](https://alejomelocalderon-debug.github.io/kuna-web/proyectos.html)
+- [Propósito](https://alejomelocalderon-debug.github.io/kuna-web/proposito.html)
 - [Blog](https://alejomelocalderon-debug.github.io/kuna-web/blog/)
 - [Contáctanos](https://alejomelocalderon-debug.github.io/kuna-web/contacto.html)
 - [Consultoría organizacional](https://alejomelocalderon-debug.github.io/kuna-web/consultoria.html): Comunicación corporativa, cultura y bienestar laboral

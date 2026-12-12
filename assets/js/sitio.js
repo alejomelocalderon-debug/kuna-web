@@ -501,7 +501,7 @@ gl_FragColor=vec4(col,1.);}`;
   if (form) {
     const pedida = new URLSearchParams(location.search).get('unidad');
     if (pedida) { const r = form.querySelector(`input[name=unidad][value="${pedida}"]`); if (r) r.checked = true; }
-    const NOMBRES = { consultoria: 'Consultoría organizacional', produccion: 'Producción audiovisual', gestion: 'Gestión e inteligencia artificial', otro: 'Otro tema' };
+    const NOMBRES = { consultoria: 'Consultoría organizacional', produccion: 'Producción audiovisual', gestion: 'Gestión e inteligencia artificial', proposito: 'KUNA con Propósito', otro: 'Otro tema' };
     let via = 'whatsapp';
     $$('button[type=submit]', form).forEach((b) => b.addEventListener('click', () => (via = b.dataset.via)));
     form.addEventListener('submit', (e) => {

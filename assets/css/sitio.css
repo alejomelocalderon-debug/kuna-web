@@ -992,3 +992,26 @@ body.listo .hr-figura{opacity:1;clip-path:inset(0 0 0 0)}
   .mapa.enfocado .mapa-lienzo{aspect-ratio:4/5}
   .mapa.enfocado .mapa-mundo{position:absolute;inset:0;height:100%}
 }
+
+/* ---------- KUNA con Propósito ---------- */
+body[data-tono=proposito]{--t1:#5FA36B;--t2:#B08950;--t3:#0A151B}
+.hr-proposito{aspect-ratio:.66}
+.hr-proposito .hr-figura{filter:saturate(.9) contrast(1.06) drop-shadow(-3px -2px 0 rgba(176,137,80,.5)) drop-shadow(18px 30px 40px rgba(0,0,0,.55))}
+.hr-proposito .hr-figura{animation:mece 6s ease-in-out infinite alternate}
+@keyframes mece{from{rotate:-1.2deg}to{rotate:1.2deg}}
+body[data-pagina=proposito] .metodo{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){body[data-pagina=proposito] .metodo{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){body[data-pagina=proposito] .metodo{grid-template-columns:1fr}}
+.ods{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ods li{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--c) 16%,#0E1116);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:transform .3s,background .3s}
+.ods li:hover{transform:translateY(-4px);background:color-mix(in srgb,var(--c) 30%,#0E1116)}
+.ods b{font-size:34px;font-weight:800;line-height:1;color:var(--c);filter:brightness(1.35)}
+.ods span{font-size:13px;line-height:1.35;color:#d9dcdd}
+.sumate{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:980px){.sumate{grid-template-columns:1fr}}
+.sumate-i{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,color-mix(in srgb,var(--t1) 14%,transparent),transparent 70%);color:inherit;text-decoration:none;transition:border-color .3s}
+.sumate-i:hover{border-color:var(--k-dorado)}
+.sumate-i h3{margin:0;font-size:22px}
+.sumate-i p{margin:0;color:var(--k-gris,#9DA1A2)}
+.sumate-i em{margin-top:auto;font-style:normal;font-weight:600;color:#E9D3AE}
+@media (prefers-reduced-motion:reduce){.hr-proposito .hr-figura{animation:none}}

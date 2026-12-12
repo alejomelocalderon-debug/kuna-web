@@ -55,3 +55,5 @@ lo que KUNA hace, lleguen al sitio y escriban por WhatsApp o desde **Contáctano
   2019 Google Rock (musical), 2021 Alba Laila (largometraje), 2021 Futuro, 2024 La Brújula Dorada (documental),
   2025 Semillas (documental), 2025 La Araña, 2025 El Grito de las Gallinas. No inventes sinopsis de estas obras.
 - Alejandro Melo ha sido jurado de los Premios India Catalina, de los Premios Bravo y de los festivales de teatro del SENA en Bogotá.
+
+- Página KUNA con Propósito (proposito.html): responsabilidad social; cada proyecto destina una parte a fundaciones, medio ambiente y nuevos talentos. Enlazarla en artículos sobre impacto, comunidad o sostenibilidad. No inventar cifras de impacto.

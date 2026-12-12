@@ -42,6 +42,7 @@ MENU = [
     ("nosotros", "Quiénes somos", "nosotros.html"),
     ("unidades", "Unidades", None),
     ("proyectos", "Proyectos", "proyectos.html"),
+    ("proposito", "Propósito", "proposito.html"),
     ("blog", "Blog", "blog/"),
     ("contacto", "Contáctanos", "contacto.html"),
 ]
