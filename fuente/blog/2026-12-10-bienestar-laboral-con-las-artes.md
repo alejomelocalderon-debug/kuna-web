@@ -6,6 +6,7 @@ autor: Alejandro Melo
 categoria: Consultoría organizacional
 unidad: consultoria
 palabras_clave: bienestar laboral empresas, plan de bienestar, actividades de bienestar laboral, cajas de compensación, cultura organizacional
+imagen: teatro_siluetas
 slug: bienestar-laboral-con-las-artes
 ---
 Muchos planes de bienestar se quedan en la lista de chequeo: la torta del mes, la integración de fin de año y alguna pausa activa. Cumplen, pero no transforman. Las artes cambian esa ecuación porque involucran a las personas con el cuerpo, la voz y las emociones. Aquí van ocho ideas que hemos visto funcionar.

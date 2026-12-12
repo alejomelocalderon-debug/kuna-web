@@ -40,6 +40,7 @@ MENU = [
     ("historia", "Historia", "historia.html"),
     ("nosotros", "Quiénes somos", "nosotros.html"),
     ("unidades", "Unidades", None),
+    ("proyectos", "Proyectos", "proyectos.html"),
     ("blog", "Blog", "blog/"),
     ("contacto", "Contáctanos", "contacto.html"),
 ]
@@ -48,6 +49,34 @@ UNIDADES = [
     ("produccion", "02", "Producción audiovisual", "Cine, video, fotografía, diseño, animación, redes, teatro y eventos", "produccion.html"),
     ("gestion", "03", "Gestión e inteligencia artificial", "Apoyo administrativo y contable, automatización e IA", "gestion.html"),
 ]
+
+# Fotos libres de Unsplash (se cargan desde su CDN). Usar en páginas como {{FOTO:clave}} o {{FOTO:clave:800}}
+FOTOS = {
+    "cine_set": "1632187981988-40f3cbaeef5e", "camara_monitor": "1497015289639-54688650d173",
+    "camara_azul": "1612548403247-aa2873e9422d", "lente": "1619099619226-f96e319e3732",
+    "teatro_siluetas": "1503095396549-807759245b35", "teatro_escenario": "1562329265-95a6d7a83440",
+    "telon": "1514306191717-452ec28c7814", "foto_estudio": "1471341971476-ae15ff5dd4ea",
+    "diseno_paleta": "1561070791-2526d30994b5", "diseno_pantalla": "1626785774573-4b799315345d",
+    "evento_luces": "1670028514318-0ac718c0590d", "evento_azul": "1657208431551-cbf415b8ef26",
+    "taller_presenta": "1557804506-669a67965ba0", "taller_postits": "1758691736872-61a1f75fe2d5",
+    "taller_aula": "1524178232363-1fb2b075b655", "oficina_calculadora": "1762427354051-a9bdb181ae3b",
+    "oficina_documentos": "1772588627757-32365608b421", "datos_laptop": "1498050108023-c5249f4df085",
+    "datos_teclado": "1525547719571-a2d4ac8945e2", "claqueta": "1485846234645-a62644f84728",
+    "edicion": "1574717024653-61fd2cf4d44d", "redes": "1724862936518-ae7fcfc052c1",
+    "redes_manos": "1532356884227-66d7c0e9e4c2", "carretera": "1655478157959-3fcfc543c1a2",
+    "paramo": "1693157681543-8cb52afb1ef4", "montanas": "1672778993438-7f437ced4be6",
+    "estudio_musica": "1598488035139-bdbb2231ce04", "equipo_mesa": "1622675363311-3e1904dc1885",
+    "equipo_charla": "1630487656049-6db93a53a7e9",
+}
+FOTO_UNIDAD = {"consultoria": "taller_postits", "produccion": "cine_set", "gestion": "datos_laptop"}
+
+
+def foto(clave, ancho=1600):
+    return f"https://images.unsplash.com/photo-{FOTOS[clave]}?auto=format&fit=crop&w={ancho}&q=70"
+
+
+def poner_fotos(texto):
+    return re.sub(r"\{\{FOTO:([a-z_]+)(?::(\d+))?\}\}", lambda m: foto(m.group(1), int(m.group(2) or 1600)), texto)
 
 # ---------------------------------------------------------------------------
 # Utilidades
@@ -289,7 +318,7 @@ def pagina(*, cuerpo, titulo, descripcion, ruta, activo, r, tono="petroleo", jso
       <p>{CIUDAD}, {REGION} · Colombia</p>
     </div>
   </div>
-  <p class="wrap pie-legal">© <span id="anio">{dt.date.today().year}</span> KUNA · {ESLOGAN}</p>
+  <p class="wrap pie-legal">© <span id="anio">{dt.date.today().year}</span> KUNA · {ESLOGAN} · Fotografías de apoyo: Unsplash · Marcas y logos de clientes: propiedad de sus titulares</p>
 </footer>
 
 <a class="wa-flotante magnet" href="https://wa.me/{WHATSAPP}?text={'Hola%20KUNA%2C%20quiero%20hablar%20de%20un%20proyecto'}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
@@ -329,7 +358,9 @@ UNIDAD_INFO = {u[0]: u for u in UNIDADES}
 def tarjeta_articulo(a, r):
     u = UNIDAD_INFO.get(a.get("unidad", ""), None)
     etiqueta = esc(a.get("categoria", u[2] if u else "Blog"))
+    img = foto(a.get("imagen") or FOTO_UNIDAD.get(a.get("unidad", ""), "cine_set"), 800)
     return (f'<a class="post-card tilt reveal" href="{r}blog/{a["slug"]}.html" data-cursor="Leer" data-unidad="{a.get("unidad", "")}">'
+            f'<span class="post-img"><img src="{img}" alt="" loading="lazy"></span>'
             f'<span class="post-meta"><i>{etiqueta}</i><time datetime="{a["fecha"]}">{fecha_larga(a["fecha"])}</time></span>'
             f'<strong>{esc(a["titulo"])}</strong><span class="post-res">{esc(a["descripcion"])}</span>'
             f'<span class="post-mas">{a["minutos"]} min de lectura <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>')
@@ -345,6 +376,7 @@ def pagina_articulo(a, todos):
 <article class="articulo">
   <header class="art-hero">
     <canvas class="lienzo" aria-hidden="true"></canvas>
+    <img class="hero-foto" src="{foto(a.get("imagen") or FOTO_UNIDAD.get(a.get("unidad", ""), "cine_set"))}" alt="" aria-hidden="true">
     <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="wrap art-hero-in">
       <nav class="migas" aria-label="Ruta"><a href="{r}index.html">Inicio</a><span>/</span><a href="{r}blog/">Blog</a><span>/</span><span>{esc(a.get("categoria", "Artículo"))}</span></nav>
@@ -371,7 +403,7 @@ def pagina_articulo(a, todos):
           "datePublished": a["fecha"], "dateModified": a.get("actualizado", a["fecha"]),
           "inLanguage": "es-CO", "author": {"@type": "Person", "name": a.get("autor", "Equipo KUNA")},
           "publisher": {"@id": SITE_URL + "/#kuna"}, "mainEntityOfPage": f"{SITE_URL}/blog/{a['slug']}.html",
-          "image": SITE_URL + "/assets/img/og-kuna.png",
+          "image": foto(a.get("imagen") or FOTO_UNIDAD.get(a.get("unidad", ""), "cine_set"), 1200),
           "keywords": a.get("palabras_clave", "")}
     migas = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE_URL + "/"},
@@ -390,6 +422,7 @@ def pagina_blog(arts):
     cuerpo = f"""
 <section class="pag-hero">
   <canvas class="lienzo" aria-hidden="true"></canvas>
+  <img class="hero-foto" src="{foto("redes")}" alt="" aria-hidden="true">
   <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap pag-hero-in">
     <p class="claqueta" aria-hidden="true">ESC. 07 · BLOG · TOMA 1</p>
@@ -429,7 +462,7 @@ def construir():
         ruta = datos.get("ruta", nombre)
         r = "../" * ruta.count("/")
         ultimos = "".join(tarjeta_articulo(a, r) for a in arts[: int(datos.get("posts", 3))])
-        cuerpo = cuerpo.replace("{{R}}", r).replace("{{BLOG_ULTIMOS}}", ultimos)
+        cuerpo = poner_fotos(cuerpo.replace("{{R}}", r).replace("{{BLOG_ULTIMOS}}", ultimos))
         cuerpo = re.sub(r"<!--WEB_ALEJANDRO-->(.*?)<!--/WEB_ALEJANDRO-->", (lambda m: m.group(1).replace("{{WEB_ALEJANDRO}}", WEB_ALEJANDRO)) if WEB_ALEJANDRO else "", cuerpo, flags=re.S)
         cuerpo = cuerpo.replace("{{WHATSAPP}}", WHATSAPP).replace("{{CORREO}}", CORREO).replace("{{TELEFONO}}", TELEFONO)
         jsonld = None

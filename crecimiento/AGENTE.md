@@ -15,7 +15,9 @@ lo que KUNA hace, lleguen al sitio y escriban por WhatsApp o desde **Contáctano
    qué publican los competidores. No copies texto de nadie.
 3. Escribe un artículo nuevo en `fuente/blog/AAAA-MM-DD-slug.md` con la misma cabecera que los artículos
    existentes (`titulo`, `descripcion` de 140–160 caracteres, `fecha`, `autor`, `categoria`, `unidad`,
-   `palabras_clave`, `slug`). Entre 900 y 1.400 palabras, en español de Colombia, con subtítulos `##`,
+   `palabras_clave`, `imagen`, `slug`). En `imagen` usa una clave del diccionario `FOTOS` de `build.py`
+   (por ejemplo `cine_set`, `taller_postits`, `datos_laptop`); si ninguna encaja, agrega una foto nueva de Unsplash
+   (solo el identificador `photo-…`) al diccionario. Entre 900 y 1.400 palabras, en español de Colombia, con subtítulos `##`,
    listas, una sección de preguntas frecuentes y un llamado a la acción con enlace a
    `../contacto.html?unidad=<unidad>` y a la página de la unidad.
 4. Reglas de contenido:
@@ -46,6 +48,9 @@ lo que KUNA hace, lleguen al sitio y escriban por WhatsApp o desde **Contáctano
   emisión en Telecafé), Corazones en Vertical (60 microdramas verticales), Premios Bravo 2026
   (entrevistas, backstage y coordinación administrativa), Zipa Lo Tiene (chatbot con IA), bot de
   servicios de la Asociación Colombiana de Actores, FleetOS (gestión de flotas de carga), identidad de marca KUNA.
+- Proyectos y clientes (página Proyectos): Premios Bravo, Asociación Colombiana de Actores (ACA), Solvexa, Brinsa,
+  FleetOS (app de control y legalización de viajes de conductores de carga y pasajeros), KUERPO AI (plan mensual de
+  bienestar con IA), Atajo IA (kit de IA para restaurantes) y Zipa Lo Tiene.
 - Filmografía (año, título, formato si se conoce): 2017 Bloody Love, 2017 iPhone Blood, 2018 Imitador de Aves,
   2019 Google Rock (musical), 2021 Alba Laila (largometraje), 2021 Futuro, 2024 La Brújula Dorada (documental),
   2025 Semillas (documental), 2025 La Araña, 2025 El Grito de las Gallinas. No inventes sinopsis de estas obras.

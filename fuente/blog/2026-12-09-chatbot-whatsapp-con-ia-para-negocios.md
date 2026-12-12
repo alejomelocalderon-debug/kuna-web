@@ -6,6 +6,7 @@ autor: Equipo KUNA
 categoria: Inteligencia artificial
 unidad: gestion
 palabras_clave: chatbot WhatsApp con IA, chatbot para negocios Colombia, automatización WhatsApp, inteligencia artificial para pymes
+imagen: redes
 slug: chatbot-de-whatsapp-con-inteligencia-artificial
 ---
 En Colombia los clientes escriben por WhatsApp antes que por cualquier otro canal. El problema es que responder a tiempo, a cualquier hora y con la información correcta exige personas dedicadas. Un chatbot con inteligencia artificial resuelve buena parte de eso sin perder el tono humano.

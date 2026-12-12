@@ -6,6 +6,7 @@ autor: Alejandro Melo
 categoria: Producción audiovisual
 unidad: produccion
 palabras_clave: producir videoclip Colombia, productora de videoclips, videoclip Bogotá, videoclip Zipaquirá
+imagen: evento_azul
 slug: como-producir-un-videoclip-en-colombia
 ---
 Un videoclip ya no es un lujo: es la carta de presentación de una canción. Es lo que la gente comparte, lo que el algoritmo empuja y lo que un programador de festival revisa antes de escucharte. Esta guía resume cómo trabajamos un videoclip en KUNA, de la idea al estreno, para que llegues preparado a tu próxima producción.

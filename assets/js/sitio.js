@@ -320,18 +320,30 @@ gl_FragColor=vec4(col,1.);}`;
   const raiz = ($('link[rel=icon]').getAttribute('href') || '').replace('assets/img/favicon.png', '');
   $$('[data-reel]').forEach((b) => b.addEventListener('click', () => {
     if (REEL_URL) modal(`<div class="modal-media"><iframe src="${REEL_URL}" title="Reel de KUNA" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`);
-    else modal(`<div class="modal-media"><div class="fotos">${['tableta', 'taza', 'reloj', 'buzo'].map((f) => `<img src="${raiz}assets/img/portafolio/${f}.jpg" alt="">`).join('')}</div></div>
-      <div class="modal-txt"><h3>Te mostramos el reel completo</h3><p>Escríbenos y te compartimos nuestro reel y casos según el tipo de proyecto que tienes en mente.</p>
+    else modal(`<div class="modal-media"><video src="${raiz}assets/video/kuna-reel.mp4" autoplay muted loop playsinline controls style="width:100%;display:block"></video></div>
+      <div class="modal-txt"><h3>Esto es KUNA en movimiento</h3><p>Escríbenos y te compartimos el reel completo y casos según el tipo de proyecto que tienes en mente.</p>
       <div class="acc"><a class="btn btn-gold" href="${wa('Hola KUNA, quiero ver su reel.')}" target="_blank" rel="noopener"><span>Pedir el reel por WhatsApp</span></a></div></div>`);
   }));
 
-  /* ---------- Filtros (blog, servicios, filmografía) ---------- */
+  /* ---------- Detalle de proyectos ---------- */
+  $$('.proy').forEach((pr) => {
+    const b = $('button.proy-btn', pr), det = $('.proy-detalle', pr);
+    if (!b || !det) return;
+    b.addEventListener('click', () => {
+      const vis = $('.proy-visual', pr).cloneNode(true);
+      $$('video', vis).forEach((v) => { v.muted = true; v.autoplay = true; });
+      modal(`<div class="modal-media">${vis.outerHTML}</div><div class="modal-txt"><p class="eyebrow">${$('.proy-cat', pr).textContent}</p><h3>${$('.proy-t', pr).textContent}</h3>${det.innerHTML}</div>`);
+      $$('.modal video').forEach((v) => v.play && v.play().catch(() => {}));
+    });
+  });
+
+  /* ---------- Filtros (blog, servicios, filmografía, proyectos) ---------- */
   $$('.filtros:not(.org-filtros)').forEach((g) => {
     const destino = g.dataset.filtroGrupo;
     $$('button', g).forEach((f) => f.addEventListener('click', () => {
       $$('button', g).forEach((x) => x.classList.toggle('on', x === f));
       const items = destino ? $$('[data-cat]', $(destino)) : $$('.posts-lista .post-card');
-      items.forEach((p) => p.classList.toggle('fuera', f.dataset.f !== 'todo' && (destino ? p.dataset.cat : p.dataset.unidad) !== f.dataset.f));
+      items.forEach((p) => p.classList.toggle('fuera', f.dataset.f !== 'todo' && !((destino ? (p.dataset.cats || p.dataset.cat) : p.dataset.unidad) || '').split(' ').includes(f.dataset.f)));
     }));
   });
 

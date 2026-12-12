@@ -1,0 +1,183 @@
+<!--
+titulo: Proyectos y clientes de KUNA
+descripcion: Proyectos de KUNA en producción audiovisual, consultoría organizacional y tecnología: Premios Bravo, Asociación Colombiana de Actores, Solvexa, Brinsa, FleetOS, KUERPO AI, Atajo IA y Zipa Lo Tiene.
+ruta: proyectos.html
+menu: proyectos
+tono: dorado
+prioridad: 0.9
+-->
+<section class="pag-hero">
+  <canvas class="lienzo" aria-hidden="true"></canvas>
+  <img class="hero-foto" src="{{FOTO:lente}}" alt="" aria-hidden="true">
+  <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap pag-hero-in">
+    <p class="claqueta" aria-hidden="true">ESC. 01 · PROYECTOS · TOMA 1</p>
+    <p class="eyebrow scramble">Proyectos</p>
+    <h1 class="titulo-split">Marcas, instituciones y productos que confían en KUNA.</h1>
+    <p class="lead">Una muestra del trabajo que hemos hecho en nuestras tres unidades de negocio. Toca un proyecto para ver el detalle.</p>
+  </div>
+</section>
+
+<div class="marquee marquee-marcas" aria-label="Clientes y proyectos">
+  <div class="marquee-pista">
+    <span>Premios Bravo</span><i>✦</i><span>ACA</span><i>✦</i><span>Solvexa</span><i>✦</i><span>Brinsa</span><i>✦</i><span>FleetOS</span><i>✦</i><span>KUERPO AI</span><i>✦</i><span>Atajo IA</span><i>✦</i><span>Zipa Lo Tiene</span><i>✦</i>
+    <span>Premios Bravo</span><i>✦</i><span>ACA</span><i>✦</i><span>Solvexa</span><i>✦</i><span>Brinsa</span><i>✦</i><span>FleetOS</span><i>✦</i><span>KUERPO AI</span><i>✦</i><span>Atajo IA</span><i>✦</i><span>Zipa Lo Tiene</span><i>✦</i>
+  </div>
+</div>
+
+<section class="seccion">
+  <div class="wrap">
+    <div class="filtros reveal" role="group" aria-label="Filtrar proyectos" data-filtro-grupo=".proys">
+      <button type="button" class="on" data-f="todo">Todos</button><button type="button" data-f="produccion">Producción audiovisual</button><button type="button" data-f="consultoria">Consultoría</button><button type="button" data-f="gestion">Gestión e IA</button>
+    </div>
+    <div class="proys">
+
+      <article class="proy proy-ancho reveal" data-cat="gestion" data-cats="gestion">
+        <button type="button" class="proy-btn" data-cursor="Ver" aria-label="Ver el proyecto FleetOS">
+          <span class="proy-visual pv-fleet">
+            <video src="{{R}}assets/video/fleetos.mp4" poster="{{R}}assets/img/proyectos/fleetos-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+          </span>
+          <span class="proy-info"><span class="proy-cat">Gestión e IA · App</span><span class="proy-t">FleetOS</span><span class="proy-d">App de control y legalización de viajes para conductores de carga y de pasajeros.</span></span>
+        </button>
+        <div class="proy-detalle" hidden>
+          <p>FleetOS es una aplicación para controlar y legalizar los viajes de conductores de transporte de carga y de pasajeros. Cada viaje se sigue desde el celular: anticipos, soportes de peajes y combustible, cumplidos de entrega y el cierre del viaje, todo en un mismo lugar y listo para contabilidad.</p>
+          <ul class="proy-tags"><li>Desarrollo de software</li><li>Automatización</li><li>Transporte y logística</li></ul>
+        </div>
+      </article>
+
+      <article class="proy reveal" data-cat="produccion" data-cats="produccion">
+        <button type="button" class="proy-btn" data-cursor="Ver" aria-label="Ver el proyecto Premios Bravo">
+          <span class="proy-visual pv-bravo">
+            <img class="pv-foto" src="https://premiosbravo.com.co/wp-content/uploads/2026/06/Afiche-web-Premios-Bravo-01-01.jpg.jpeg" alt="" loading="lazy">
+            <img class="pv-logo" src="https://premiosbravo.com.co/wp-content/uploads/2025/06/logo-bravo-blanco-amarillo.png.webp" alt="Premios Bravo" loading="lazy">
+          </span>
+          <span class="proy-info"><span class="proy-cat">Producción audiovisual · Eventos</span><span class="proy-t">Premios Bravo</span><span class="proy-d">Entrevistas, backstage y coordinación administrativa de la edición 2026.</span></span>
+        </button>
+        <div class="proy-detalle" hidden>
+          <p>Los Premios Bravo reconocen a las y los artistas de las artes vivas y el audiovisual en Colombia. Para la edición 2026 produjimos las entrevistas a las maestras y maestros homenajeados y el backstage de la ceremonia, y llevamos la coordinación administrativa de la temporada.</p>
+          <ul class="proy-tags"><li>Producción audiovisual</li><li>Producción de eventos</li><li>Gestión administrativa</li></ul>
+          <a class="btn btn-linea" href="https://premiosbravo.com.co/" target="_blank" rel="noopener"><span>Visitar premiosbravo.com.co</span></a>
+        </div>
+      </article>
+
+      <article class="proy reveal" data-cat="gestion" data-cats="gestion consultoria">
+        <button type="button" class="proy-btn" data-cursor="Ver" aria-label="Ver el proyecto Asociación Colombiana de Actores">
+          <span class="proy-visual pv-aca">
+            <img class="pv-foto" src="{{FOTO:teatro_escenario:900}}" alt="" loading="lazy">
+            <img class="pv-logo" src="https://actoresaca.com/wp-content/uploads/2025/06/logo-aca-BLANCO.png" alt="ACA, Asociación Colombiana de Actores" loading="lazy">
+          </span>
+          <span class="proy-info"><span class="proy-cat">Gestión e IA · Gremio</span><span class="proy-t">Asociación Colombiana de Actores</span><span class="proy-d">Apoyo administrativo, boletines automatizados y bot de servicios por WhatsApp.</span></span>
+        </button>
+        <div class="proy-detalle" hidden>
+          <p>Acompañamos a la ACA, el sindicato que defiende y promueve los intereses de actrices y actores en Colombia, con apoyo administrativo y contable, boletines por correo automatizados para su base de asociados y un bot de WhatsApp que atiende sus consultas.</p>
+          <ul class="proy-tags"><li>Apoyo administrativo</li><li>Email marketing</li><li>Chatbot con IA</li></ul>
+          <a class="btn btn-linea" href="https://actoresaca.com/" target="_blank" rel="noopener"><span>Visitar actoresaca.com</span></a>
+        </div>
+      </article>
+
+      <article class="proy reveal" data-cat="consultoria" data-cats="consultoria">
+        <button type="button" class="proy-btn" data-cursor="Ver" aria-label="Ver el proyecto Solvexa">
+          <span class="proy-visual pv-solvexa">
+            <img class="pv-foto" src="https://solvexalogistica.com.co/images/solvexa-share.jpg" alt="" loading="lazy">
+            <img class="pv-logo" src="https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg" alt="Solvexa" loading="lazy">
+          </span>
+          <span class="proy-info"><span class="proy-cat">Consultoría · Cultura y bienestar</span><span class="proy-t">Solvexa</span><span class="proy-d">Bienestar, cultura organizacional, clima laboral y comunicación interna.</span></span>
+        </button>
+        <div class="proy-detalle" hidden>
+          <p>Para Solvexa, empresa de transporte y logística especializada, trabajamos el plan de bienestar, el modelo de cultura organizacional, encuestas de clima, aplicaciones internas para los colaboradores y eventos como el Día del Conductor.</p>
+          <ul class="proy-tags"><li>Bienestar laboral</li><li>Cultura organizacional</li><li>Comunicación interna</li><li>Eventos</li></ul>
+          <a class="btn btn-linea" href="https://solvexalogistica.com.co/" target="_blank" rel="noopener"><span>Visitar solvexalogistica.com.co</span></a>
+        </div>
+      </article>
+
+      <article class="proy reveal" data-cat="consultoria" data-cats="consultoria">
+        <button type="button" class="proy-btn" data-cursor="Ver" aria-label="Ver el proyecto Brinsa">
+          <span class="proy-visual pv-brinsa">
+            <img class="pv-foto" src="https://www.brinsa.com.co/sites/default/files/2026-08/og-brinsa-1200x630.jpg" alt="" loading="lazy">
+            <span class="pv-logo-caja"><img class="pv-logo" src="https://www.brinsa.com.co/sites/default/files/Brinsa_Full-color_127%20x%2040%20p%C3%ADxeles_1.png" alt="Brinsa" loading="lazy"></span>
+          </span>
+          <span class="proy-info"><span class="proy-cat">Consultoría · Grupo empresarial</span><span class="proy-t">Brinsa</span><span class="proy-d">Comunicación y cultura organizacional para el grupo, casa matriz de Solvexa.</span></span>
+        </button>
+        <div class="proy-detalle" hidden>
+          <p>Brinsa es la empresa líder de la química de la sal en Colombia y casa matriz de Solvexa. Con el grupo hemos trabajado proyectos de comunicación y cultura organizacional.</p>
+          <ul class="proy-tags"><li>Comunicación corporativa</li><li>Cultura organizacional</li></ul>
+          <a class="btn btn-linea" href="https://www.brinsa.com.co/" target="_blank" rel="noopener"><span>Visitar brinsa.com.co</span></a>
+        </div>
+      </article>
+
+      <article class="proy reveal" data-cat="gestion" data-cats="gestion">
+        <button type="button" class="proy-btn" data-cursor="Ver" aria-label="Ver el proyecto KUERPO AI">
+          <span class="proy-visual pv-kuerpo">
+            <img class="pv-captura" src="{{R}}assets/img/proyectos/kuerpo.jpg" alt="" loading="lazy">
+            <img class="pv-movil" src="{{R}}assets/img/proyectos/kuerpo-movil.jpg" alt="" loading="lazy">
+          </span>
+          <span class="proy-info"><span class="proy-cat">Gestión e IA · Plataforma</span><span class="proy-t">KUERPO AI</span><span class="proy-d">Plan mensual de bienestar con inteligencia artificial y rachas diarias.</span></span>
+        </button>
+        <div class="proy-detalle" hidden>
+          <p>KUERPO es una plataforma de bienestar que arma un plan mensual de alimentación, entrenamiento, hábitos y bienestar emocional a partir de las respuestas de cada persona. Incluye registro con pago, entrevista inicial, panel personal con rachas diarias y un plan nuevo cada mes generado de forma automática.</p>
+          <ul class="proy-tags"><li>Desarrollo web</li><li>Inteligencia artificial</li><li>Pagos y correos automáticos</li></ul>
+          <a class="btn btn-linea" href="https://alejomelocalderon-debug.github.io/kuerpo/" target="_blank" rel="noopener"><span>Visitar KUERPO</span></a>
+        </div>
+      </article>
+
+      <article class="proy reveal" data-cat="gestion" data-cats="gestion">
+        <button type="button" class="proy-btn" data-cursor="Ver" aria-label="Ver el proyecto Atajo IA">
+          <span class="proy-visual pv-atajo">
+            <img class="pv-captura" src="{{R}}assets/img/proyectos/atajo.jpg" alt="" loading="lazy">
+          </span>
+          <span class="proy-info"><span class="proy-cat">Gestión e IA · Producto digital</span><span class="proy-t">Atajo IA</span><span class="proy-d">Kit de inteligencia artificial para restaurantes.</span></span>
+        </button>
+        <div class="proy-detalle" hidden>
+          <p>Atajo IA es un kit de inteligencia artificial para restaurantes: un manual de 17 módulos con 109 prompts listos y 5 automatizaciones paso a paso para vender más, responder WhatsApp al instante, cuidar la reputación y controlar costos, acompañado de un blog de guías prácticas.</p>
+          <ul class="proy-tags"><li>Producto digital</li><li>Inteligencia artificial</li><li>Contenidos SEO</li></ul>
+          <a class="btn btn-linea" href="https://alejomelocalderon-debug.github.io/kits-ia/index.html" target="_blank" rel="noopener"><span>Visitar Atajo IA</span></a>
+        </div>
+      </article>
+
+      <article class="proy proy-ancho reveal" data-cat="gestion" data-cats="gestion produccion">
+        <button type="button" class="proy-btn" data-cursor="Ver" aria-label="Ver el proyecto Zipa Lo Tiene">
+          <span class="proy-visual pv-zipa">
+            <img class="pv-foto" src="{{R}}assets/img/proyectos/zipa.jpg" alt="" loading="lazy">
+            <span class="pv-sello">Zipa Lo Tiene</span>
+          </span>
+          <span class="proy-info"><span class="proy-cat">Gestión e IA · Chatbot y lanzamiento</span><span class="proy-t">Zipa Lo Tiene</span><span class="proy-d">Vitrina comercial digital de Zipaquirá con asistente de WhatsApp con IA.</span></span>
+        </button>
+        <div class="proy-detalle" hidden>
+          <p>Zipa Lo Tiene es una vitrina comercial digital para encontrar más fácil productos, servicios y negocios de Zipaquirá. Desarrollamos y operamos su asistente de WhatsApp con inteligencia artificial, que entiende lo que la persona busca, encuentra coincidencias por sinónimos y recomienda las opciones más relevantes.</p>
+          <ul class="proy-tags"><li>Chatbot con IA</li><li>Automatización n8n</li><li>Lanzamiento</li></ul>
+          <a class="btn btn-linea" href="https://www.instagram.com/p/DeK2ww_IGCd/" target="_blank" rel="noopener"><span>Ver el lanzamiento en Instagram</span></a>
+        </div>
+      </article>
+
+      <article class="proy reveal" data-cat="produccion" data-cats="produccion">
+        <a class="proy-btn" href="{{R}}produccion.html#filmografia" data-cursor="Ver">
+          <span class="proy-visual pv-cine">
+            <img class="pv-foto" src="{{FOTO:paramo:900}}" alt="" loading="lazy">
+            <span class="pv-sello">Lo que guarda<br>el monte</span>
+          </span>
+          <span class="proy-info"><span class="proy-cat">Producción audiovisual · Cortometraje</span><span class="proy-t">Lo que guarda el monte</span><span class="proy-d">Ganador MINTIC Historias del Cambio 2026, con emisión en Telecafé.</span></span>
+        </a>
+      </article>
+
+      <article class="proy reveal" data-cat="produccion" data-cats="produccion">
+        <a class="proy-btn" href="{{R}}produccion.html#filmografia" data-cursor="Ver">
+          <span class="proy-visual pv-cine">
+            <img class="pv-foto" src="{{FOTO:cine_set:900}}" alt="" loading="lazy">
+            <span class="pv-sello">13 producciones<br>desde 2017</span>
+          </span>
+          <span class="proy-info"><span class="proy-cat">Producción audiovisual · Filmografía</span><span class="proy-t">Cine, documental y escena</span><span class="proy-d">Alba Laila, La Brújula Dorada, Semillas, Google Rock y más.</span></span>
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <canvas class="lienzo" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 class="cta-t titulo-split">Tu proyecto puede ser el siguiente.</h2>
+    <p class="lead reveal">Cuéntanos qué tienes en mente y armamos la propuesta.</p>
+    <div class="acc reveal"><a class="btn btn-gold btn-xl magnet" href="{{R}}contacto.html"><span>Hablemos</span></a></div>
+  </div>
+</section>

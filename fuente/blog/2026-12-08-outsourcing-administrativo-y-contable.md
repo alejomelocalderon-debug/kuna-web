@@ -6,6 +6,7 @@ autor: Equipo KUNA
 categoria: Gestión administrativa
 unidad: gestion
 palabras_clave: outsourcing contable, outsourcing administrativo, apoyo contable pymes, asistente contable Siigo, flujo de caja
+imagen: oficina_calculadora
 slug: outsourcing-administrativo-y-contable
 ---
 Las asociaciones, fundaciones y pequeñas empresas suelen tener el mismo dilema: necesitan orden administrativo y contable todos los días, pero no tienen el volumen ni el presupuesto para un equipo completo. El outsourcing es una respuesta: un aliado externo que hace ese trabajo con procesos, indicadores y soportes.

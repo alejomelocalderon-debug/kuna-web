@@ -16,6 +16,7 @@ clase: es-inicio
 
 <section class="hero" id="inicio">
   <canvas class="lienzo" aria-hidden="true"></canvas>
+  <img class="hero-foto" src="{{FOTO:cine_set}}" alt="" aria-hidden="true">
   <div class="letterbox" aria-hidden="true"><i></i><i></i></div>
   <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hud" aria-hidden="true">
@@ -58,6 +59,7 @@ clase: es-inicio
     <div class="unidades-grid">
       <a class="unidad tilt reveal" href="{{R}}consultoria.html" data-cursor="Entrar" data-unidad="consultoria">
         <span class="unidad-perf" aria-hidden="true"></span>
+        <span class="unidad-foto" aria-hidden="true"><img src="{{FOTO:taller_postits:900}}" alt="" loading="lazy"></span>
         <span class="unidad-num">01</span>
         <span class="unidad-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="16" r="7"/><circle cx="33" cy="20" r="5"/><path d="M5 40c1-8 6-12 12-12s11 4 12 12M28 38c1-5 4-8 8-8 4 0 7 3 8 8"/></svg></span>
         <span class="unidad-t">Consultoría organizacional</span>
@@ -67,6 +69,7 @@ clase: es-inicio
       </a>
       <a class="unidad unidad-estrella tilt reveal" href="{{R}}produccion.html" data-cursor="Play" data-unidad="produccion">
         <span class="unidad-perf" aria-hidden="true"></span>
+        <span class="unidad-foto" aria-hidden="true"><img src="{{FOTO:cine_set:900}}" alt="" loading="lazy"></span>
         <span class="unidad-num">02</span>
         <span class="unidad-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="14" width="28" height="22" rx="3"/><path d="M32 22l12-6v18l-12-6"/><circle cx="12" cy="9" r="4"/><circle cx="24" cy="9" r="4"/></svg></span>
         <span class="unidad-t">Producción audiovisual</span>
@@ -76,6 +79,7 @@ clase: es-inicio
       </a>
       <a class="unidad tilt reveal" href="{{R}}gestion.html" data-cursor="Entrar" data-unidad="gestion">
         <span class="unidad-perf" aria-hidden="true"></span>
+        <span class="unidad-foto" aria-hidden="true"><img src="{{FOTO:datos_laptop:900}}" alt="" loading="lazy"></span>
         <span class="unidad-num">03</span>
         <span class="unidad-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="6"/><path d="M14 30l6-7 5 4 9-11M14 36h20"/><circle cx="34" cy="16" r="2"/></svg></span>
         <span class="unidad-t">Gestión e inteligencia artificial</span>
@@ -97,7 +101,7 @@ clase: es-inicio
     </div>
     <button type="button" class="reel-frame reveal" data-reel data-cursor="Play" aria-label="Ver el reel de KUNA">
       <span class="reel-perf arriba" aria-hidden="true"></span>
-      <span class="reel-img" aria-hidden="true"><img src="{{R}}assets/img/portafolio/tableta.jpg" alt="" loading="lazy"></span>
+      <span class="reel-img" aria-hidden="true"><video src="{{R}}assets/video/kuna-reel.mp4" poster="{{R}}assets/img/proyectos/kuna-reel-poster.jpg" autoplay muted loop playsinline></video></span>
       <span class="reel-scan" aria-hidden="true"></span>
       <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
       <span class="reel-tc" aria-hidden="true" data-timecode>00:00:00:00</span>
@@ -123,31 +127,31 @@ clase: es-inicio
     <div class="tira" tabindex="0" aria-label="Proyectos, desliza para ver más">
       <div class="tira-pista">
         <a class="frame" href="{{R}}produccion.html#proyectos" data-cursor="Ver">
-          <span class="frame-visual fv-monte" aria-hidden="true"><b>Lo que guarda<br>el monte</b></span>
+          <span class="frame-visual fv-monte" aria-hidden="true"><img class="fv-img" src="{{FOTO:paramo:900}}" alt="" loading="lazy"><b>Lo que guarda<br>el monte</b></span>
           <span class="frame-cat">Producción · Cortometraje</span>
           <span class="frame-t">Lo que guarda el monte</span>
           <span class="frame-d">Cortometraje ganador de la convocatoria MINTIC Historias del Cambio 2026, con emisión en Telecafé.</span>
         </a>
         <a class="frame" href="{{R}}produccion.html#filmografia" data-cursor="Ver">
-          <span class="frame-visual fo-5" aria-hidden="true"><b>Alba<br>Laila</b></span>
+          <span class="frame-visual fo-5" aria-hidden="true"><img class="fv-img" src="{{FOTO:cine_set:900}}" alt="" loading="lazy"><b>Alba<br>Laila</b></span>
           <span class="frame-cat">Producción · Largometraje · 2021</span>
           <span class="frame-t">Alba Laila</span>
           <span class="frame-d">Nuestro largometraje de 2021, parte de una filmografía que empezó en 2017.</span>
         </a>
         <a class="frame" href="{{R}}produccion.html#filmografia" data-cursor="Ver">
-          <span class="frame-visual fo-8" aria-hidden="true"><b>Semillas</b></span>
+          <span class="frame-visual fo-8" aria-hidden="true"><img class="fv-img" src="{{FOTO:montanas:900}}" alt="" loading="lazy"><b>Semillas</b></span>
           <span class="frame-cat">Producción · Documental · 2025</span>
           <span class="frame-t">Semillas</span>
           <span class="frame-d">Documental de 2025, después de La Brújula Dorada (2024).</span>
         </a>
         <a class="frame" href="{{R}}produccion.html#proyectos" data-cursor="Ver">
-          <span class="frame-visual fv-vertical" aria-hidden="true"><b>Corazones<br>en Vertical</b></span>
+          <span class="frame-visual fv-vertical" aria-hidden="true"><img class="fv-img" src="{{FOTO:redes_manos:900}}" alt="" loading="lazy"><b>Corazones<br>en Vertical</b></span>
           <span class="frame-cat">Producción · Serie vertical</span>
           <span class="frame-t">Corazones en Vertical</span>
           <span class="frame-d">Serie de microdramas verticales: 60 episodios y tres historias pensadas para el celular.</span>
         </a>
         <a class="frame" href="{{R}}produccion.html#proyectos" data-cursor="Ver">
-          <span class="frame-visual fv-bravo" aria-hidden="true"><b>Premios<br>Bravo 2026</b></span>
+          <span class="frame-visual fv-bravo" aria-hidden="true"><img class="fv-img" src="https://premiosbravo.com.co/wp-content/uploads/2026/06/Afiche-web-Premios-Bravo-01-01.jpg.jpeg" alt="" loading="lazy"><b>Premios<br>Bravo 2026</b></span>
           <span class="frame-cat">Producción · Eventos</span>
           <span class="frame-t">Premios Bravo 2026</span>
           <span class="frame-d">Entrevistas a las maestras y maestros homenajeados, backstage de la ceremonia y coordinación administrativa.</span>
@@ -159,19 +163,19 @@ clase: es-inicio
           <span class="frame-d">Logosímbolo del oso andino, paleta, tipografía, motivo de inspiración indígena y manual de marca.</span>
         </a>
         <a class="frame" href="{{R}}gestion.html#casos" data-cursor="Ver">
-          <span class="frame-visual fv-zipa" aria-hidden="true"><b>Zipa<br>Lo Tiene</b></span>
+          <span class="frame-visual fv-zipa" aria-hidden="true"><img class="fv-img" src="{{R}}assets/img/proyectos/zipa.jpg" alt="" loading="lazy"><b>Zipa<br>Lo Tiene</b></span>
           <span class="frame-cat">IA · Chatbot de WhatsApp</span>
           <span class="frame-t">Bot comercial Zipa Lo Tiene</span>
           <span class="frame-d">Asistente con inteligencia artificial que conecta a las personas con los negocios de Zipaquirá.</span>
         </a>
         <a class="frame" href="{{R}}gestion.html#casos" data-cursor="Ver">
-          <span class="frame-visual fv-aca" aria-hidden="true"><b>ACA</b></span>
+          <span class="frame-visual fv-aca" aria-hidden="true"><img class="fv-img" src="{{FOTO:teatro_escenario:900}}" alt="" loading="lazy"><b>ACA</b></span>
           <span class="frame-cat">Gestión · IA</span>
           <span class="frame-t">Asociación Colombiana de Actores</span>
           <span class="frame-d">Apoyo administrativo, boletines por correo y un bot de servicios por WhatsApp para sus asociados.</span>
         </a>
         <a class="frame" href="{{R}}gestion.html#casos" data-cursor="Ver">
-          <span class="frame-visual fv-fleet" aria-hidden="true"><b>FleetOS</b></span>
+          <span class="frame-visual fv-fleet" aria-hidden="true"><img class="fv-img" src="{{R}}assets/img/proyectos/fleetos-poster.jpg" alt="" loading="lazy"><b>FleetOS</b></span>
           <span class="frame-cat">Tecnología · Plataforma</span>
           <span class="frame-t">FleetOS</span>
           <span class="frame-d">Plataforma de gestión de flotas para el transporte de carga en Colombia.</span>
@@ -206,6 +210,7 @@ clase: es-inicio
 
 <section class="cta-final">
   <canvas class="lienzo" aria-hidden="true"></canvas>
+  <img class="hero-foto" src="{{FOTO:evento_luces}}" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="claqueta" aria-hidden="true">ESC. 07 · ¡ACCIÓN!</p>
     <h2 class="cta-t titulo-split">¿Rodamos tu próxima historia?</h2>

@@ -40,6 +40,7 @@
     <a href="historia.html">Historia</a>
     <a href="nosotros.html">Quiénes somos</a>
     <div class="nav-grupo"><button type="button" class="nav-desplegar" aria-expanded="false">Unidades <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><div class="nav-sub"><a href="consultoria.html" class="sub"><i>01</i><span><b>Consultoría organizacional</b><small>Comunicación corporativa, cultura y bienestar laboral</small></span></a><a href="produccion.html" class="sub"><i>02</i><span><b>Producción audiovisual</b><small>Cine, video, fotografía, diseño, animación, redes, teatro y eventos</small></span></a><a href="gestion.html" class="sub"><i>03</i><span><b>Gestión e inteligencia artificial</b><small>Apoyo administrativo y contable, automatización e IA</small></span></a></div></div>
+    <a href="proyectos.html">Proyectos</a>
     <a href="blog/">Blog</a>
     <a href="contacto.html">Contáctanos</a>
     <a href="intranet/" class="nav-intranet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Intranet</a>
@@ -57,6 +58,7 @@
 
 <section class="hero" id="inicio">
   <canvas class="lienzo" aria-hidden="true"></canvas>
+  <img class="hero-foto" src="https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&fit=crop&w=1600&q=70" alt="" aria-hidden="true">
   <div class="letterbox" aria-hidden="true"><i></i><i></i></div>
   <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hud" aria-hidden="true">
@@ -99,6 +101,7 @@
     <div class="unidades-grid">
       <a class="unidad tilt reveal" href="consultoria.html" data-cursor="Entrar" data-unidad="consultoria">
         <span class="unidad-perf" aria-hidden="true"></span>
+        <span class="unidad-foto" aria-hidden="true"><img src="https://images.unsplash.com/photo-1758691736872-61a1f75fe2d5?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></span>
         <span class="unidad-num">01</span>
         <span class="unidad-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="16" r="7"/><circle cx="33" cy="20" r="5"/><path d="M5 40c1-8 6-12 12-12s11 4 12 12M28 38c1-5 4-8 8-8 4 0 7 3 8 8"/></svg></span>
         <span class="unidad-t">Consultoría organizacional</span>
@@ -108,6 +111,7 @@
       </a>
       <a class="unidad unidad-estrella tilt reveal" href="produccion.html" data-cursor="Play" data-unidad="produccion">
         <span class="unidad-perf" aria-hidden="true"></span>
+        <span class="unidad-foto" aria-hidden="true"><img src="https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></span>
         <span class="unidad-num">02</span>
         <span class="unidad-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="14" width="28" height="22" rx="3"/><path d="M32 22l12-6v18l-12-6"/><circle cx="12" cy="9" r="4"/><circle cx="24" cy="9" r="4"/></svg></span>
         <span class="unidad-t">Producción audiovisual</span>
@@ -117,6 +121,7 @@
       </a>
       <a class="unidad tilt reveal" href="gestion.html" data-cursor="Entrar" data-unidad="gestion">
         <span class="unidad-perf" aria-hidden="true"></span>
+        <span class="unidad-foto" aria-hidden="true"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></span>
         <span class="unidad-num">03</span>
         <span class="unidad-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="6"/><path d="M14 30l6-7 5 4 9-11M14 36h20"/><circle cx="34" cy="16" r="2"/></svg></span>
         <span class="unidad-t">Gestión e inteligencia artificial</span>
@@ -138,7 +143,7 @@
     </div>
     <button type="button" class="reel-frame reveal" data-reel data-cursor="Play" aria-label="Ver el reel de KUNA">
       <span class="reel-perf arriba" aria-hidden="true"></span>
-      <span class="reel-img" aria-hidden="true"><img src="assets/img/portafolio/tableta.jpg" alt="" loading="lazy"></span>
+      <span class="reel-img" aria-hidden="true"><video src="assets/video/kuna-reel.mp4" poster="assets/img/proyectos/kuna-reel-poster.jpg" autoplay muted loop playsinline></video></span>
       <span class="reel-scan" aria-hidden="true"></span>
       <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
       <span class="reel-tc" aria-hidden="true" data-timecode>00:00:00:00</span>
@@ -164,31 +169,31 @@
     <div class="tira" tabindex="0" aria-label="Proyectos, desliza para ver más">
       <div class="tira-pista">
         <a class="frame" href="produccion.html#proyectos" data-cursor="Ver">
-          <span class="frame-visual fv-monte" aria-hidden="true"><b>Lo que guarda<br>el monte</b></span>
+          <span class="frame-visual fv-monte" aria-hidden="true"><img class="fv-img" src="https://images.unsplash.com/photo-1693157681543-8cb52afb1ef4?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><b>Lo que guarda<br>el monte</b></span>
           <span class="frame-cat">Producción · Cortometraje</span>
           <span class="frame-t">Lo que guarda el monte</span>
           <span class="frame-d">Cortometraje ganador de la convocatoria MINTIC Historias del Cambio 2026, con emisión en Telecafé.</span>
         </a>
         <a class="frame" href="produccion.html#filmografia" data-cursor="Ver">
-          <span class="frame-visual fo-5" aria-hidden="true"><b>Alba<br>Laila</b></span>
+          <span class="frame-visual fo-5" aria-hidden="true"><img class="fv-img" src="https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><b>Alba<br>Laila</b></span>
           <span class="frame-cat">Producción · Largometraje · 2021</span>
           <span class="frame-t">Alba Laila</span>
           <span class="frame-d">Nuestro largometraje de 2021, parte de una filmografía que empezó en 2017.</span>
         </a>
         <a class="frame" href="produccion.html#filmografia" data-cursor="Ver">
-          <span class="frame-visual fo-8" aria-hidden="true"><b>Semillas</b></span>
+          <span class="frame-visual fo-8" aria-hidden="true"><img class="fv-img" src="https://images.unsplash.com/photo-1672778993438-7f437ced4be6?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><b>Semillas</b></span>
           <span class="frame-cat">Producción · Documental · 2025</span>
           <span class="frame-t">Semillas</span>
           <span class="frame-d">Documental de 2025, después de La Brújula Dorada (2024).</span>
         </a>
         <a class="frame" href="produccion.html#proyectos" data-cursor="Ver">
-          <span class="frame-visual fv-vertical" aria-hidden="true"><b>Corazones<br>en Vertical</b></span>
+          <span class="frame-visual fv-vertical" aria-hidden="true"><img class="fv-img" src="https://images.unsplash.com/photo-1532356884227-66d7c0e9e4c2?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><b>Corazones<br>en Vertical</b></span>
           <span class="frame-cat">Producción · Serie vertical</span>
           <span class="frame-t">Corazones en Vertical</span>
           <span class="frame-d">Serie de microdramas verticales: 60 episodios y tres historias pensadas para el celular.</span>
         </a>
         <a class="frame" href="produccion.html#proyectos" data-cursor="Ver">
-          <span class="frame-visual fv-bravo" aria-hidden="true"><b>Premios<br>Bravo 2026</b></span>
+          <span class="frame-visual fv-bravo" aria-hidden="true"><img class="fv-img" src="https://premiosbravo.com.co/wp-content/uploads/2026/06/Afiche-web-Premios-Bravo-01-01.jpg.jpeg" alt="" loading="lazy"><b>Premios<br>Bravo 2026</b></span>
           <span class="frame-cat">Producción · Eventos</span>
           <span class="frame-t">Premios Bravo 2026</span>
           <span class="frame-d">Entrevistas a las maestras y maestros homenajeados, backstage de la ceremonia y coordinación administrativa.</span>
@@ -200,19 +205,19 @@
           <span class="frame-d">Logosímbolo del oso andino, paleta, tipografía, motivo de inspiración indígena y manual de marca.</span>
         </a>
         <a class="frame" href="gestion.html#casos" data-cursor="Ver">
-          <span class="frame-visual fv-zipa" aria-hidden="true"><b>Zipa<br>Lo Tiene</b></span>
+          <span class="frame-visual fv-zipa" aria-hidden="true"><img class="fv-img" src="assets/img/proyectos/zipa.jpg" alt="" loading="lazy"><b>Zipa<br>Lo Tiene</b></span>
           <span class="frame-cat">IA · Chatbot de WhatsApp</span>
           <span class="frame-t">Bot comercial Zipa Lo Tiene</span>
           <span class="frame-d">Asistente con inteligencia artificial que conecta a las personas con los negocios de Zipaquirá.</span>
         </a>
         <a class="frame" href="gestion.html#casos" data-cursor="Ver">
-          <span class="frame-visual fv-aca" aria-hidden="true"><b>ACA</b></span>
+          <span class="frame-visual fv-aca" aria-hidden="true"><img class="fv-img" src="https://images.unsplash.com/photo-1562329265-95a6d7a83440?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><b>ACA</b></span>
           <span class="frame-cat">Gestión · IA</span>
           <span class="frame-t">Asociación Colombiana de Actores</span>
           <span class="frame-d">Apoyo administrativo, boletines por correo y un bot de servicios por WhatsApp para sus asociados.</span>
         </a>
         <a class="frame" href="gestion.html#casos" data-cursor="Ver">
-          <span class="frame-visual fv-fleet" aria-hidden="true"><b>FleetOS</b></span>
+          <span class="frame-visual fv-fleet" aria-hidden="true"><img class="fv-img" src="assets/img/proyectos/fleetos-poster.jpg" alt="" loading="lazy"><b>FleetOS</b></span>
           <span class="frame-cat">Tecnología · Plataforma</span>
           <span class="frame-t">FleetOS</span>
           <span class="frame-d">Plataforma de gestión de flotas para el transporte de carga en Colombia.</span>
@@ -241,12 +246,13 @@
       </div>
       <a class="btn btn-linea magnet" href="blog/"><span>Ver todo el blog</span></a>
     </div>
-    <div class="posts"><a class="post-card tilt reveal" href="blog/productora-audiovisual-zipaquira-sabana-centro.html" data-cursor="Leer" data-unidad="produccion"><span class="post-meta"><i>Producción audiovisual</i><time datetime="2026-12-12">12 de diciembre de 2026</time></span><strong>Productora audiovisual en Zipaquirá y Sabana Centro: qué hacemos y cómo cotizar</strong><span class="post-res">Qué hace una productora audiovisual en Zipaquirá y Sabana Centro, qué servicios ofrece KUNA y qué información preparar para cotizar tu video sin sorpresas.</span><span class="post-mas">6 min de lectura <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="post-card tilt reveal" href="blog/como-producir-un-videoclip-en-colombia.html" data-cursor="Leer" data-unidad="produccion"><span class="post-meta"><i>Producción audiovisual</i><time datetime="2026-12-11">11 de diciembre de 2026</time></span><strong>Cómo producir un videoclip en Colombia: guía paso a paso para artistas</strong><span class="post-res">Qué necesitas para producir un videoclip profesional en Colombia: concepto, presupuesto, equipo, rodaje, postproducción y estreno en redes. Guía práctica de KUNA.</span><span class="post-mas">3 min de lectura <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="post-card tilt reveal" href="blog/bienestar-laboral-con-las-artes.html" data-cursor="Leer" data-unidad="consultoria"><span class="post-meta"><i>Consultoría organizacional</i><time datetime="2026-12-10">10 de diciembre de 2026</time></span><strong>Bienestar laboral con las artes: 8 ideas para empresas y cajas de compensación</strong><span class="post-res">Ideas prácticas para un plan de bienestar laboral que la gente quiera vivir: talleres de teatro, música, narrativa y experiencias culturales para empresas en Colombia.</span><span class="post-mas">2 min de lectura <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="posts"><a class="post-card tilt reveal" href="blog/productora-audiovisual-zipaquira-sabana-centro.html" data-cursor="Leer" data-unidad="produccion"><span class="post-img"><img src="https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"></span><span class="post-meta"><i>Producción audiovisual</i><time datetime="2026-12-12">12 de diciembre de 2026</time></span><strong>Productora audiovisual en Zipaquirá y Sabana Centro: qué hacemos y cómo cotizar</strong><span class="post-res">Qué hace una productora audiovisual en Zipaquirá y Sabana Centro, qué servicios ofrece KUNA y qué información preparar para cotizar tu video sin sorpresas.</span><span class="post-mas">6 min de lectura <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="post-card tilt reveal" href="blog/como-producir-un-videoclip-en-colombia.html" data-cursor="Leer" data-unidad="produccion"><span class="post-img"><img src="https://images.unsplash.com/photo-1657208431551-cbf415b8ef26?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"></span><span class="post-meta"><i>Producción audiovisual</i><time datetime="2026-12-11">11 de diciembre de 2026</time></span><strong>Cómo producir un videoclip en Colombia: guía paso a paso para artistas</strong><span class="post-res">Qué necesitas para producir un videoclip profesional en Colombia: concepto, presupuesto, equipo, rodaje, postproducción y estreno en redes. Guía práctica de KUNA.</span><span class="post-mas">3 min de lectura <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="post-card tilt reveal" href="blog/bienestar-laboral-con-las-artes.html" data-cursor="Leer" data-unidad="consultoria"><span class="post-img"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"></span><span class="post-meta"><i>Consultoría organizacional</i><time datetime="2026-12-10">10 de diciembre de 2026</time></span><strong>Bienestar laboral con las artes: 8 ideas para empresas y cajas de compensación</strong><span class="post-res">Ideas prácticas para un plan de bienestar laboral que la gente quiera vivir: talleres de teatro, música, narrativa y experiencias culturales para empresas en Colombia.</span><span class="post-mas">2 min de lectura <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
 </section>
 
 <section class="cta-final">
   <canvas class="lienzo" aria-hidden="true"></canvas>
+  <img class="hero-foto" src="https://images.unsplash.com/photo-1670028514318-0ac718c0590d?auto=format&fit=crop&w=1600&q=70" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="claqueta" aria-hidden="true">ESC. 07 · ¡ACCIÓN!</p>
     <h2 class="cta-t titulo-split">¿Rodamos tu próxima historia?</h2>
@@ -281,7 +287,7 @@
       <p>Zipaquirá, Cundinamarca · Colombia</p>
     </div>
   </div>
-  <p class="wrap pie-legal">© <span id="anio">2026</span> KUNA · Create the Future</p>
+  <p class="wrap pie-legal">© <span id="anio">2026</span> KUNA · Create the Future · Fotografías de apoyo: Unsplash · Marcas y logos de clientes: propiedad de sus titulares</p>
 </footer>
 
 <a class="wa-flotante magnet" href="https://wa.me/573222658287?text=Hola%20KUNA%2C%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
