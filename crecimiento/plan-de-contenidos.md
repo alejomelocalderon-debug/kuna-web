@@ -8,7 +8,7 @@ Orden de prioridad: el agente toma el primer `pendiente`. Se alternan las tres u
 | 2 | Bienestar laboral con las artes: 8 ideas | consultoria | actividades de bienestar laboral, plan de bienestar | publicado 2026-12-10 |
 | 3 | Chatbot de WhatsApp con IA para negocios | gestion | chatbot WhatsApp con IA, chatbot para negocios | publicado 2026-12-09 |
 | 4 | Outsourcing administrativo y contable | gestion | outsourcing contable, apoyo contable pymes | publicado 2026-12-08 |
-| 5 | Productora audiovisual en Zipaquirá y Sabana Centro: qué hacemos y cómo cotizar | produccion | productora audiovisual Zipaquirá, video Sabana Centro | pendiente |
+| 5 | Productora audiovisual en Zipaquirá y Sabana Centro: qué hacemos y cómo cotizar | produccion | productora audiovisual Zipaquirá, video Sabana Centro | publicado 2026-12-12 |
 | 6 | Plan de comunicación interna paso a paso (con plantilla) | consultoria | plan de comunicación interna, comunicación corporativa | pendiente |
 | 7 | Cómo automatizar procesos de una pyme con n8n e IA | gestion | automatización de procesos pymes, n8n Colombia | pendiente |
 | 8 | Video corporativo: tipos, duración y cómo planearlo | produccion | video corporativo empresa, video institucional | pendiente |
@@ -24,3 +24,5 @@ Orden de prioridad: el agente toma el primer `pendiente`. Se alternan las tres u
 | 18 | Documental de marca: cómo contar la historia de tu empresa | produccion | documental de marca, video documental empresa | pendiente |
 | 19 | Producción de teatro y eventos artísticos: cómo planear una temporada o un festival | produccion | producción de teatro, producción de eventos culturales | pendiente |
 | 20 | Fotografía para marcas y eventos: qué pedirle a tu fotógrafo | produccion | fotografía de producto, fotografía de eventos Bogotá | pendiente |
+| 21 | Video para redes sociales de empresas en Sabana Centro: cuántas piezas al mes y cómo grabarlas en una jornada | produccion | contenido para redes empresas, videos para redes Chía Cajicá | pendiente |
+| 22 | Permisos para grabar en Bogotá y Cundinamarca: guía práctica del PUFA y locaciones | produccion | permiso filmación Bogotá PUFA, permiso grabar Catedral de Sal | pendiente |

@@ -64,4 +64,6 @@ Un videoclip sin plan de lanzamiento se pierde. Programa el estreno, prepara tea
 
 Porque una productora integra dirección, cámara, edición, color, animación y diseño bajo un mismo techo, y eso se nota en el resultado y en los tiempos. En KUNA venimos del arte dramático, la música y el cine, así que entendemos al artista y a la canción antes que a la cámara.
 
+Si quieres saber cómo cotizar con una productora cerca de ti, lee [Productora audiovisual en Zipaquirá y Sabana Centro: qué hacemos y cómo cotizar](productora-audiovisual-zipaquira-sabana-centro.html).
+
 Si estás pensando en tu próximo videoclip, [escríbenos](../contacto.html?unidad=produccion) y armamos juntos la propuesta.
