@@ -22,3 +22,5 @@ Orden de prioridad: el agente toma el primer `pendiente`. Se alternan las tres u
 | 16 | Cubrimiento audiovisual de eventos y premiaciones | produccion | cubrimiento de eventos video, video de eventos Bogotá | pendiente |
 | 17 | Siigo para asociaciones: buenas prácticas de causación y conciliación | gestion | Siigo causación, conciliación bancaria Siigo | pendiente |
 | 18 | Documental de marca: cómo contar la historia de tu empresa | produccion | documental de marca, video documental empresa | pendiente |
+| 19 | Producción de teatro y eventos artísticos: cómo planear una temporada o un festival | produccion | producción de teatro, producción de eventos culturales | pendiente |
+| 20 | Fotografía para marcas y eventos: qué pedirle a tu fotógrafo | produccion | fotografía de producto, fotografía de eventos Bogotá | pendiente |

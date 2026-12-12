@@ -39,10 +39,14 @@ lo que KUNA hace, lleguen al sitio y escriban por WhatsApp o desde **Contáctano
 - Sitio: https://alejomelocalderon-debug.github.io/kuna-web/
 - WhatsApp: +57 322 265 8287 · Correo: gerenciageneral@kunamedios.com · Zipaquirá, Cundinamarca
 - Unidades: `consultoria` (comunicación corporativa, cultura organizacional, bienestar laboral),
-  `produccion` (videoclips, largometrajes, cortometrajes, documentales, series verticales, video corporativo,
-  eventos, animación, diseño), `gestion` (apoyo administrativo y contable, Siigo, flujo de caja,
+  `produccion` (cine, documental, videoclips, series verticales, video corporativo, fotografía, diseño gráfico,
+  animación, contenido para redes, community management, producción de eventos, producción de teatro y eventos artísticos), `gestion` (apoyo administrativo y contable, Siigo, flujo de caja,
   automatización, chatbots de WhatsApp con IA, plataformas a la medida).
 - Casos que sí se pueden mencionar: Lo que guarda el monte (ganador MINTIC Historias del Cambio 2026,
   emisión en Telecafé), Corazones en Vertical (60 microdramas verticales), Premios Bravo 2026
   (entrevistas, backstage y coordinación administrativa), Zipa Lo Tiene (chatbot con IA), bot de
   servicios de la Asociación Colombiana de Actores, FleetOS (gestión de flotas de carga), identidad de marca KUNA.
+- Filmografía (año, título, formato si se conoce): 2017 Bloody Love, 2017 iPhone Blood, 2018 Imitador de Aves,
+  2019 Google Rock (musical), 2021 Alba Laila (largometraje), 2021 Futuro, 2024 La Brújula Dorada (documental),
+  2025 Semillas (documental), 2025 La Araña, 2025 El Grito de las Gallinas. No inventes sinopsis de estas obras.
+- Alejandro Melo ha sido jurado de los Premios India Catalina, de los Premios Bravo y de los festivales de teatro del SENA en Bogotá.

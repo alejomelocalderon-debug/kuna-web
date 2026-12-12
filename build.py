@@ -31,6 +31,8 @@ WHATSAPP = "573222658287"
 TELEFONO = "+57 322 265 8287"
 CORREO = "gerenciageneral@kunamedios.com"
 CIUDAD = "Zipaquirá"
+# Página personal de Alejandro Melo: pega aquí la dirección cuando esté publicada
+WEB_ALEJANDRO = ""
 REGION = "Cundinamarca"
 
 MENU = [
@@ -43,7 +45,7 @@ MENU = [
 ]
 UNIDADES = [
     ("consultoria", "01", "Consultoría organizacional", "Comunicación corporativa, cultura y bienestar laboral", "consultoria.html"),
-    ("produccion", "02", "Producción audiovisual", "Videoclips, cine, documental, series y contenido de marca", "produccion.html"),
+    ("produccion", "02", "Producción audiovisual", "Cine, video, fotografía, diseño, animación, redes, teatro y eventos", "produccion.html"),
     ("gestion", "03", "Gestión e inteligencia artificial", "Apoyo administrativo y contable, automatización e IA", "gestion.html"),
 ]
 
@@ -428,6 +430,7 @@ def construir():
         r = "../" * ruta.count("/")
         ultimos = "".join(tarjeta_articulo(a, r) for a in arts[: int(datos.get("posts", 3))])
         cuerpo = cuerpo.replace("{{R}}", r).replace("{{BLOG_ULTIMOS}}", ultimos)
+        cuerpo = re.sub(r"<!--WEB_ALEJANDRO-->(.*?)<!--/WEB_ALEJANDRO-->", (lambda m: m.group(1).replace("{{WEB_ALEJANDRO}}", WEB_ALEJANDRO)) if WEB_ALEJANDRO else "", cuerpo, flags=re.S)
         cuerpo = cuerpo.replace("{{WHATSAPP}}", WHATSAPP).replace("{{CORREO}}", CORREO).replace("{{TELEFONO}}", TELEFONO)
         jsonld = None
         if datos.get("servicio"):

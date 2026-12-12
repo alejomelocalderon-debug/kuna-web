@@ -11,7 +11,7 @@ Contacto: WhatsApp +57 322 265 8287 · gerenciageneral@kunamedios.com
 - [Blog](https://alejomelocalderon-debug.github.io/kuna-web/blog/)
 - [Contáctanos](https://alejomelocalderon-debug.github.io/kuna-web/contacto.html)
 - [Consultoría organizacional](https://alejomelocalderon-debug.github.io/kuna-web/consultoria.html): Comunicación corporativa, cultura y bienestar laboral
-- [Producción audiovisual](https://alejomelocalderon-debug.github.io/kuna-web/produccion.html): Videoclips, cine, documental, series y contenido de marca
+- [Producción audiovisual](https://alejomelocalderon-debug.github.io/kuna-web/produccion.html): Cine, video, fotografía, diseño, animación, redes, teatro y eventos
 - [Gestión e inteligencia artificial](https://alejomelocalderon-debug.github.io/kuna-web/gestion.html): Apoyo administrativo y contable, automatización e IA
 
 ## Blog

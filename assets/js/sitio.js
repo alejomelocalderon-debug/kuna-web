@@ -223,7 +223,7 @@ gl_FragColor=vec4(col,1.);}`;
       (function sube(t) { const p = Math.min(1, (t - t1) / 1600); c.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(sube); })(t1);
     });
   }), { threshold: .14, rootMargin: '0px 0px -6% 0px' });
-  $$('.reveal, .titulo-split, .scramble, .cifras').forEach((el) => {
+  $$('.reveal, .titulo-split, .scramble, .cifras, .filmo-cuenta').forEach((el) => {
     if (el.closest('.hero, .pag-hero, .art-hero')) return;
     io.observe(el);
   });
@@ -325,11 +325,45 @@ gl_FragColor=vec4(col,1.);}`;
       <div class="acc"><a class="btn btn-gold" href="${wa('Hola KUNA, quiero ver su reel.')}" target="_blank" rel="noopener"><span>Pedir el reel por WhatsApp</span></a></div></div>`);
   }));
 
-  /* ---------- Filtros del blog ---------- */
-  $$('.filtros button').forEach((f) => f.addEventListener('click', () => {
-    $$('.filtros button').forEach((x) => x.classList.toggle('on', x === f));
-    $$('.posts-lista .post-card').forEach((p) => p.classList.toggle('fuera', f.dataset.f !== 'todo' && p.dataset.unidad !== f.dataset.f));
-  }));
+  /* ---------- Filtros (blog, servicios, filmografía) ---------- */
+  $$('.filtros:not(.org-filtros)').forEach((g) => {
+    const destino = g.dataset.filtroGrupo;
+    $$('button', g).forEach((f) => f.addEventListener('click', () => {
+      $$('button', g).forEach((x) => x.classList.toggle('on', x === f));
+      const items = destino ? $$('[data-cat]', $(destino)) : $$('.posts-lista .post-card');
+      items.forEach((p) => p.classList.toggle('fuera', f.dataset.f !== 'todo' && (destino ? p.dataset.cat : p.dataset.unidad) !== f.dataset.f));
+    }));
+  });
+
+  /* ---------- Organigrama ---------- */
+  const organi = $('.organi');
+  if (organi) {
+    const ramas = $$('.org-rama', organi);
+    const movil = () => innerWidth <= 1080;
+    function prepararOrg() {
+      organi.classList.toggle('colapsable', movil());
+      ramas.forEach((r, i) => {
+        const abierta = !movil() || i === 0 || r.classList.contains('abierta');
+        r.classList.toggle('abierta', abierta);
+        $('.org-area', r).setAttribute('aria-expanded', abierta);
+      });
+    }
+    prepararOrg(); addEventListener('resize', prepararOrg);
+    ramas.forEach((r) => $('.org-area', r).addEventListener('click', () => {
+      if (!movil()) { r.classList.toggle('resaltada'); return; }
+      const o = r.classList.toggle('abierta'); $('.org-area', r).setAttribute('aria-expanded', o);
+    }));
+    $$('.org-filtros button').forEach((b) => b.addEventListener('click', () => {
+      $$('.org-filtros button').forEach((x) => x.classList.toggle('on', x === b));
+      const u = b.dataset.u;
+      ramas.forEach((r) => {
+        const si = u === 'todo' || r.dataset.unidades.split(' ').includes(u);
+        r.classList.toggle('atenuada', !si);
+        r.classList.toggle('resaltada', si && u !== 'todo');
+        if (si && movil() && u !== 'todo') { r.classList.add('abierta'); $('.org-area', r).setAttribute('aria-expanded', 'true'); }
+      });
+    }));
+  }
 
   /* ---------- Formulario de contacto ---------- */
   const form = $('#form-contacto');
