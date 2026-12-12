@@ -47,8 +47,8 @@ lo que KUNA hace, lleguen al sitio y escriban por WhatsApp o desde **Contáctano
 - Casos que sí se pueden mencionar: Lo que guarda el monte (ganador MINTIC Historias del Cambio 2026,
   emisión en Telecafé), Corazones en Vertical (60 microdramas verticales), Premios Bravo 2026
   (entrevistas, backstage y coordinación administrativa), Zipa Lo Tiene (chatbot con IA), bot de
-  servicios de la Asociación Colombiana de Actores, FleetOS (gestión de flotas de carga), identidad de marca KUNA.
-- Proyectos y clientes (página Proyectos): Premios Bravo, Asociación Colombiana de Actores (ACA), Solvexa, Brinsa,
+  servicios de la Asociación Colombiana de Actrices y Actores, FleetOS (gestión de flotas de carga), identidad de marca KUNA.
+- Proyectos y clientes (página Proyectos): Premios Bravo, Asociación Colombiana de Actrices y Actores (ACA), Solvexa, Brinsa,
   FleetOS (app de control y legalización de viajes de conductores de carga y pasajeros), KUERPO AI (plan mensual de
   bienestar con IA), Atajo IA (kit de IA para restaurantes) y Zipa Lo Tiene.
 - Filmografía (año, título, formato si se conoce): 2017 Bloody Love, 2017 iPhone Blood, 2018 Imitador de Aves,

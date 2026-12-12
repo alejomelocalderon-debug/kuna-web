@@ -760,3 +760,9 @@ body.listo .hero-foto{transform:scale(1)}
 .proy-tags li{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2)}
 .modal-media .proy-visual{aspect-ratio:16/8}
 .modal-txt .eyebrow{margin-bottom:10px}
+.pv-bravo .pv-foto{filter:grayscale(1) brightness(.35)}
+.pv-brinsa{background:radial-gradient(70% 80% at 30% 20%,#2E7DE0,transparent 60%),radial-gradient(70% 80% at 80% 90%,#F28C1B,transparent 55%),#0E4DA4}
+.pv-brinsa::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 22px)}
+.fv-logo{position:relative;z-index:1;max-width:62%;max-height:46%;object-fit:contain;filter:drop-shadow(0 8px 26px rgba(0,0,0,.5))}
+.fv-bravo{background:#0b0b0b}
+.fv-bravo .fv-img{mix-blend-mode:normal;filter:grayscale(1) brightness(.4);opacity:1}
