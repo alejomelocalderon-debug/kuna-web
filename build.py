@@ -18,7 +18,6 @@ import math
 import os
 import re
 
-from siluetas import SILUETAS
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 FUENTE = os.path.join(RAIZ, "fuente")
@@ -86,20 +85,42 @@ def mapa_html():
             mx, my = (sede["x"] + m["x"]) / 2, (sede["y"] + m["y"]) / 2
             dist = math.dist((sede["x"], sede["y"]), (m["x"], m["y"]))
             arcos.append(f'<path class="mapa-arco" style="--i:{i}" d="M{sede["x"]} {sede["y"]} Q{mx:.1f} {my - dist * .35:.1f} {m["x"]} {m["y"]}"/>')
-        etiqueta = esc(m["n"] + (f' · {m["d"]}' if m["d"] else ""))
-        ancho = 14 + len(etiqueta) * 6.4
-        lado = -1 if m["x"] > 560 else 1
-        tx = m["x"] + (10 if lado > 0 else -10 - ancho)
+        etiqueta = m["n"] + (" · ver ciudades" if i == 0 else "")
+        ancho = 14 + len(etiqueta) * 6.2
+        tx = m["x"] + (9 if m["x"] < 760 else -9 - ancho)
+        extra = ' mapa-sede mapa-col" role="button" aria-label="Colombia: ver nuestras ciudades' if i == 0 else f'" role="img" aria-label="{esc(m["n"])}'
         marcas.append(
-            f'<g class="mapa-marca{" mapa-sede" if i == 0 else ""}" data-pais="{esc(m["n"])}" tabindex="0" role="img" aria-label="{etiqueta}" style="--i:{i}">'
-            f'<circle class="mapa-onda" cx="{m["x"]}" cy="{m["y"]}" r="6"/><circle class="mapa-punto" cx="{m["x"]}" cy="{m["y"]}" r="{6 if i == 0 else 4.5}"/>'
-            f'<g class="mapa-tt"><rect x="{tx:.1f}" y="{m["y"] - 13}" width="{ancho:.1f}" height="24" rx="12"/>'
-            f'<text x="{tx + 9:.1f}" y="{m["y"] + 3.5}">{etiqueta}</text></g></g>')
-    chips = "".join(f'<li><button type="button" data-pais="{esc(m["n"])}">{esc(m["n"])}</button></li>' for m in d["marcas"])
-    return (f'<div class="mapa reveal"><svg class="mapa-svg" viewBox="236 34 596 516" role="group" aria-label="Mapa de países donde KUNA ha trabajado">'
+            f'<g class="mapa-marca{extra}" data-pais="{esc(m["n"])}" tabindex="0" style="--i:{i}">'
+            f'<circle class="mapa-onda" cx="{m["x"]}" cy="{m["y"]}" r="5"/><circle class="mapa-punto" cx="{m["x"]}" cy="{m["y"]}" r="{5.5 if i == 0 else 4}"/>'
+            f'<g class="mapa-tt"><rect x="{tx:.1f}" y="{m["y"] - 12}" width="{ancho:.1f}" height="22" rx="11"/>'
+            f'<text x="{tx + 8:.1f}" y="{m["y"] + 3.5}">{esc(etiqueta)}</text></g></g>')
+    x0, y0, w, h = d["caja"]
+    u = d["paso"]
+    desv = {"Zipaquirá": -1.6, "Bogotá": .6}
+    izquierda = {"Bogotá"}
+    ciudades = []
+    for k, c in enumerate(d["ciudades"]):
+        dy = desv.get(c["n"], 0) * u
+        sede_c = k == 0
+        ciudades.append(
+            f'<g class="ciudad{" ciudad-sede" if sede_c else ""}" data-ciudad="{esc(c["n"])}" style="--i:{k}" tabindex="0" role="img" aria-label="{esc(c["n"])}">'
+            f'<circle class="ciudad-onda" cx="{c["x"]}" cy="{c["y"]}" r="{u * .9:.2f}"/>'
+            f'<circle class="ciudad-punto" cx="{c["x"]}" cy="{c["y"]}" r="{u * (1.15 if sede_c else .9):.2f}" stroke-width="{u * .35:.2f}"/>'
+            f'<text x="{c["x"] + (-u * 1.8 if c["n"] in izquierda else u * 1.8):.2f}" y="{c["y"] + dy + u * .75:.2f}" font-size="{u * 2.15:.2f}"{' text-anchor="end"' if c["n"] in izquierda else ""}>{esc(c["n"])}{" · sede" if sede_c else ""}</text></g>')
+    chips = "".join(f'<li><button type="button" data-pais="{esc(m["n"])}"{" class=\"chip-col\"" if i == 0 else ""}>{esc(m["n"])}{" →" if i == 0 else ""}</button></li>' for i, m in enumerate(d["marcas"]))
+    chips_c = "".join(f'<li><button type="button" data-ciudad="{esc(c["n"])}">{esc(c["n"])}</button></li>' for c in d["ciudades"])
+    return (f'<div class="mapa reveal" data-mapa data-caja="{x0:.3f} {y0:.3f} {w:.3f} {h:.3f}">'
+            f'<div class="mapa-lienzo">'
+            f'<svg class="mapa-svg mapa-mundo" viewBox="0 0 {d["W"]} {d["H"]}" role="group" aria-label="Mapa de países donde KUNA ha trabajado">'
             f'<path class="mapa-gris" d="{d["gris"]}"/><path class="mapa-oro" d="{d["oro"]}"/>'
             f'<g class="mapa-arcos">{"".join(arcos)}</g>{"".join(marcas)}</svg>'
-            f'<ul class="mapa-lista" aria-label="Países">{chips}</ul></div>')
+            f'<svg class="mapa-svg mapa-zoom" viewBox="{x0:.3f} {y0:.3f} {w:.3f} {h:.3f}" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Ciudades de Colombia donde operamos" style="--u:{u:.3f}">'
+            f'<path class="zoom-gris" stroke-width="{u * .62:.3f}" d="{d["zgris"]}"/><path class="zoom-col" stroke-width="{u * .66:.3f}" d="{d["zcol"]}"/>'
+            f'{"".join(ciudades)}</svg>'
+            f'<button type="button" class="mapa-volver"><span>← Ver el mundo</span></button>'
+            f'<p class="mapa-pista"><b></b>Toca Colombia para ver nuestras ciudades</p></div>'
+            f'<div class="mapa-lado"><ul class="mapa-lista" aria-label="Países">{chips}</ul>'
+            f'<div class="mapa-colombia"><p class="mapa-col-t">Operamos en Colombia</p><ul class="mapa-lista mapa-ciudades" aria-label="Ciudades">{chips_c}</ul></div></div></div>')
 
 
 def poner_fotos(texto):
@@ -487,7 +508,6 @@ def construir():
         r = "../" * ruta.count("/")
         ultimos = "".join(tarjeta_articulo(a, r) for a in arts[: int(datos.get("posts", 3))])
         cuerpo = poner_fotos(cuerpo.replace("{{R}}", r).replace("{{BLOG_ULTIMOS}}", ultimos))
-        cuerpo = re.sub(r"\{\{SILUETA:([a-z]+)\}\}", lambda m: SILUETAS[m.group(1)], cuerpo)
         if "{{MAPA}}" in cuerpo:
             cuerpo = cuerpo.replace("{{MAPA}}", mapa_html())
         cuerpo = re.sub(r"<!--WEB_ALEJANDRO-->(.*?)<!--/WEB_ALEJANDRO-->", (lambda m: m.group(1).replace("{{WEB_ALEJANDRO}}", WEB_ALEJANDRO)) if WEB_ALEJANDRO else "", cuerpo, flags=re.S)

@@ -325,86 +325,123 @@ gl_FragColor=vec4(col,1.);}`;
       <div class="acc"><a class="btn btn-gold" href="${wa('Hola KUNA, quiero ver su reel.')}" target="_blank" rel="noopener"><span>Pedir el reel por WhatsApp</span></a></div></div>`);
   }));
 
-  /* ---------- Línea de tiempo en serpiente ---------- */
-  const serp = $('[data-serpiente]');
-  if (serp) {
-    const hitos = $$('.serp-hito', serp), base = $('.serp-base', serp), trazo = $('.serp-trazo', serp);
-    let largo = 0, puntos = [];
-    function trazar() {
-      const W = serp.clientWidth, n = hitos.length;
-      const cols = W >= 980 ? 3 : W >= 640 ? 2 : 1;
-      const alto = cols === 1 ? 190 : 250, margen = cols === 1 ? 0 : Math.min(130, W * .12);
-      puntos = hitos.map((h, i) => {
-        const fila = Math.floor(i / cols), c = i % cols, col = fila % 2 ? cols - 1 - c : c;
-        const x = cols === 1 ? W * (i % 2 ? .72 : .28) : margen + col * (W - 2 * margen) / (cols - 1);
-        return { x, y: 70 + fila * alto, fila };
-      });
-      const filas = puntos[n - 1].fila + 1;
-      serp.style.height = `${70 + (filas - 1) * alto + 190}px`;
-      let d = `M${puntos[0].x - (cols === 1 ? 0 : 60)} ${puntos[0].y - (cols === 1 ? 60 : 0)} L${puntos[0].x} ${puntos[0].y}`;
-      for (let i = 1; i < n; i++) {
-        const a = puntos[i - 1], b = puntos[i];
-        if (cols === 1) d += ` C${a.x} ${a.y + alto * .55} ${b.x} ${b.y - alto * .55} ${b.x} ${b.y}`;
-        else if (a.fila === b.fila) { const mx = (a.x + b.x) / 2, s = i % 2 ? -1 : 1; d += ` C${mx} ${a.y + 70 * s} ${mx} ${b.y - 70 * s} ${b.x} ${b.y}`; }
-        else { const lado = a.x > W / 2 ? 1 : -1, r = Math.min(alto * .62, margen + 40); d += ` C${a.x + lado * r} ${a.y} ${b.x + lado * r} ${b.y} ${b.x} ${b.y}`; }
-      }
-      const u = puntos[n - 1]; d += cols === 1 ? ` L${u.x} ${u.y + 70}` : ` L${u.x + (u.fila % 2 ? -60 : 60)} ${u.y}`;
-      base.setAttribute('d', d); trazo.setAttribute('d', d);
-      largo = trazo.getTotalLength();
-      trazo.style.strokeDasharray = largo;
-      // posición de cada hito sobre el trazo (para encenderlos cuando la línea pase)
-      const muestras = 400; const dist = puntos.map(() => 0);
-      puntos.forEach((p, i) => {
-        let mejor = 1e9;
-        for (let k = 0; k <= muestras; k++) { const q = trazo.getPointAtLength(largo * k / muestras); const e = (q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (e < mejor) { mejor = e; dist[i] = k / muestras; } }
-      });
-      hitos.forEach((h, i) => {
-        h.style.transform = `translate(${puntos[i].x}px, ${puntos[i].y}px)`;
-        h.dataset.p = dist[i];
-        const card = $('.serp-card', h);
-        const ancho = Math.min(340, W - 8);
-        const izq = Math.max(-puntos[i].x + 4, Math.min(-ancho / 2, W - puntos[i].x - ancho - 4));
-        card.style.setProperty('--cx', `${izq}px`); card.style.width = `${ancho}px`;
-        card.classList.toggle('arriba', cols > 1 && puntos[i].fila === puntos[n - 1].fila && puntos[n - 1].fila > 0);
-      });
-      avanzar();
+  /* ---------- Proyector: la historia en una cinta ---------- */
+  const proy = $('[data-proyector]');
+  if (proy) {
+    const datos = $$('.pr-datos li', proy), cuadros = $$('.cuadro', proy), pista = $('.cinta-pista', proy), cinta = $('.cinta', proy);
+    const pant = $('.pantalla', proy), carretes = $$('.carrete svg', proy);
+    const n = datos.length; let actual = -1;
+    const grande = () => innerWidth > 980 && !reducido;
+    function mostrar(i, corte = true) {
+      if (i === actual) return; actual = i;
+      const d = datos[i];
+      cuadros.forEach((c, k) => c.classList.toggle('activo', k === i));
+      const poner = () => {
+        $('.pn-tc', pant).textContent = d.dataset.tc;
+        $('.pn-t', pant).textContent = d.dataset.t;
+        $('.pn-p', pant).textContent = $('p', d).textContent;
+        $('.pn-icono', pant).innerHTML = $('svg', d).outerHTML;
+        $('.pn-marca', pant).textContent = String(i + 1).padStart(2, '0');
+        $('.pn-contador b', pant).textContent = String(i + 1).padStart(2, '0');
+      };
+      if (!corte || reducido) { poner(); return; }
+      $('.pn-cuenta b', pant).textContent = String(3 - (i % 3));
+      pant.classList.remove('corte'); void pant.offsetWidth; pant.classList.add('corte');
+      setTimeout(poner, 200);
     }
-    function avanzar() {
-      const r = serp.getBoundingClientRect();
-      let p = reducido ? 1 : Math.min(1, Math.max(0, (innerHeight * .75 - r.top) / (r.height * .85)));
-      trazo.style.strokeDashoffset = largo * (1 - p);
-      hitos.forEach((h) => h.classList.toggle('llego', p + .001 >= +h.dataset.p));
+    function alScrollProy() {
+      if (!grande()) return;
+      const r = proy.getBoundingClientRect(), total = proy.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / total));
+      const x = p * (n - 1);
+      const c0 = cuadros[0], w = c0.offsetWidth;
+      pista.style.transform = `translate3d(${cinta.clientWidth / 2 - w / 2 - x * w}px,0,0)`;
+      carretes.forEach((c, k) => c.style.setProperty('--giro', `${(k ? -1 : 1) * p * 1440}deg`));
+      mostrar(Math.round(x));
     }
-    const cerrarTodos = (salvo) => hitos.forEach((h) => { if (h !== salvo) { h.classList.remove('abierto'); $('.serp-btn', h).setAttribute('aria-expanded', 'false'); } });
-    hitos.forEach((h) => {
-      const b = $('.serp-btn', h);
-      b.addEventListener('click', (e) => { e.stopPropagation(); const o = fino ? true : !h.classList.contains('abierto'); cerrarTodos(h); h.classList.toggle('abierto', o); b.setAttribute('aria-expanded', o); });
-      if (fino) {
-        h.addEventListener('mouseenter', () => { cerrarTodos(h); h.classList.add('abierto'); b.setAttribute('aria-expanded', 'true'); });
-        h.addEventListener('mouseleave', () => { h.classList.remove('abierto'); b.setAttribute('aria-expanded', 'false'); });
-      }
+    function alDeslizar() {
+      if (grande()) return;
+      const centro = cinta.scrollLeft + cinta.clientWidth / 2;
+      let mejor = 0, dist = 1e9;
+      cuadros.forEach((c, k) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - centro); if (d < dist) { dist = d; mejor = k; } });
+      mostrar(mejor);
+    }
+    cuadros.forEach((c, k) => c.addEventListener('click', () => {
+      if (grande()) {
+        const total = proy.offsetHeight - innerHeight;
+        scrollTo({ top: proy.offsetTop + total * k / (n - 1) + 2, behavior: 'smooth' });
+      } else { c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); mostrar(k); }
+    }));
+    cinta.addEventListener('scroll', () => requestAnimationFrame(alDeslizar), { passive: true });
+    cinta.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const k = Math.max(0, Math.min(n - 1, actual + (e.key === 'ArrowRight' ? 1 : -1))); cuadros[k].click(); }
     });
-    document.addEventListener('click', (e) => { if (!e.target.closest('.serp-hito')) cerrarTodos(); });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarTodos(); });
-    trazar(); addEventListener('resize', trazar); addEventListener('scroll', () => requestAnimationFrame(avanzar), { passive: true });
+    addEventListener('scroll', () => requestAnimationFrame(alScrollProy), { passive: true });
+    addEventListener('resize', () => { if (!grande()) pista.style.transform = ''; alScrollProy(); alDeslizar(); });
+    mostrar(0, false); alScrollProy();
+  }
+
+  /* ---------- Profundidad 3D de los recortes ---------- */
+  const capas = $$('.hero-recorte [data-d]');
+  if (capas.length && fino && !reducido) {
+    let tx = 0, ty = 0, cx2 = 0, cy2 = 0;
+    addEventListener('mousemove', (e) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+    (function mover() {
+      cx2 += (tx - cx2) * .08; cy2 += (ty - cy2) * .08;
+      const sc = Math.min(scrollY, 800) * .12;
+      capas.forEach((c) => { const d = +c.dataset.d; c.style.transform = `translate3d(${cx2 * d}px, ${cy2 * d * .6 + (d > 30 ? -sc * .2 : sc * .15)}px, 0) rotateY(${cx2 * (d > 30 ? 6 : 0)}deg)`; });
+      requestAnimationFrame(mover);
+    })();
   }
 
   /* ---------- Mapa ---------- */
-  const mapa = $('.mapa');
+  const mapa = $('[data-mapa]');
   if (mapa) {
-    const marcas = $$('.mapa-marca', mapa), sede = $('.mapa-sede', mapa);
+    const mundo = $('.mapa-mundo', mapa), marcas = $$('.mapa-marca', mapa), sede = $('.mapa-sede', mapa);
+    const ciudades = $$('.ciudad', mapa);
+    const base = mundo.getAttribute('viewBox').split(' ').map(Number);
+    const caja = mapa.dataset.caja.split(' ').map(Number);
+    let anim = 0, enfocado = false;
     const activar = (pais) => {
       marcas.forEach((m) => m.classList.toggle('activo', m.dataset.pais === pais));
-      $$('.mapa-lista button', mapa).forEach((b) => b.classList.toggle('activo', b.dataset.pais === pais));
+      $$('.mapa-lista button[data-pais]', mapa).forEach((b) => b.classList.toggle('activo', b.dataset.pais === pais));
       if (sede) sede.classList.toggle('callado', !!pais && pais !== sede.dataset.pais);
     };
-    $$('.mapa-lista button', mapa).forEach((b) => {
+    const activarCiudad = (c) => {
+      ciudades.forEach((x) => x.classList.toggle('activo', x.dataset.ciudad === c));
+      $$('.mapa-ciudades button', mapa).forEach((b) => b.classList.toggle('activo', b.dataset.ciudad === c));
+    };
+    function viaje(hacia) {
+      if (enfocado === hacia) return;
+      enfocado = hacia; cancelAnimationFrame(anim);
+      const de = mundo.getAttribute('viewBox').split(' ').map(Number), a = hacia ? caja : base;
+      const t0 = performance.now(), dur = reducido ? 1 : 1200;
+      if (hacia) mapa.classList.add('enfocado');
+      (function paso(t) {
+        const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        mundo.setAttribute('viewBox', de.map((v, i) => (v + (a[i] - v) * e).toFixed(3)).join(' '));
+        mundo.style.opacity = hacia ? String(Math.max(0, 1 - Math.max(0, k - .45) / .45)) : String(Math.min(1, .15 + k));
+        if (k < 1) anim = requestAnimationFrame(paso);
+        else if (!hacia) { mundo.style.opacity = ''; }
+      })(t0);
+      if (!hacia) mapa.classList.remove('enfocado');
+    }
+    $$('.mapa-lista button[data-pais]', mapa).forEach((b) => {
       b.addEventListener('mouseenter', () => activar(b.dataset.pais));
       b.addEventListener('focus', () => activar(b.dataset.pais));
-      b.addEventListener('click', () => activar(b.dataset.pais));
+      b.addEventListener('click', () => { activar(b.dataset.pais); if (b.dataset.pais === 'Colombia') viaje(true); });
     });
-    marcas.forEach((m) => { m.addEventListener('mouseenter', () => activar(m.dataset.pais)); m.addEventListener('focus', () => activar(m.dataset.pais)); m.addEventListener('click', () => activar(m.dataset.pais)); });
+    marcas.forEach((m) => {
+      m.addEventListener('mouseenter', () => activar(m.dataset.pais));
+      m.addEventListener('focus', () => activar(m.dataset.pais));
+      m.addEventListener('click', () => { activar(m.dataset.pais); if (m.classList.contains('mapa-col')) viaje(true); });
+      m.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && m.classList.contains('mapa-col')) { e.preventDefault(); viaje(true); } });
+    });
+    $$('.mapa-ciudades button', mapa).forEach((b) => { b.addEventListener('mouseenter', () => activarCiudad(b.dataset.ciudad)); b.addEventListener('click', () => activarCiudad(b.dataset.ciudad)); });
+    ciudades.forEach((c) => { c.addEventListener('mouseenter', () => activarCiudad(c.dataset.ciudad)); c.addEventListener('click', () => activarCiudad(c.dataset.ciudad)); });
+    $('.mapa-volver', mapa).addEventListener('click', () => { activarCiudad(null); viaje(false); });
     mapa.addEventListener('mouseleave', () => activar(null));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && enfocado) viaje(false); });
   }
 
   /* ---------- Detalle de proyectos ---------- */

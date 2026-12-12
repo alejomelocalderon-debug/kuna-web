@@ -9,12 +9,17 @@ tipos: Largometrajes, Cortometrajes, Documentales, Videoclips, Series verticales
 faq: si
 prioridad: 0.9
 -->
-<section class="pag-hero pag-hero-silueta pag-hero-cine">
+<section class="pag-hero pag-hero-recorte pag-hero-cine">
   <canvas class="lienzo" aria-hidden="true"></canvas>
   <div class="letterbox" aria-hidden="true"><i></i><i></i></div>
   <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hud" aria-hidden="true"><span class="rec"><b></b>REC</span><span class="hud-tc" data-timecode>00:00:00:00</span><span class="hud-der">2.39:1 · 24 FPS</span></div>
-  <div class="hero-silueta" aria-hidden="true">{{SILUETA:produccion}}</div>
+  <div class="hero-recorte hr-produccion" aria-hidden="true">
+    <span class="hr-halo" data-d="10"></span>
+    <span class="hr-texto" data-d="-18">ACCIÓN</span>
+    <span class="hr-anillo" data-d="22"></span>
+    <img class="hr-figura" data-d="34" src="{{R}}assets/img/recortes/produccion.webp" alt="" width="700" height="760" fetchpriority="high">
+  </div>
   <div class="wrap pag-hero-in">
     <p class="claqueta" aria-hidden="true">UNIDAD 02 · PRODUCCIÓN · TOMA 1</p>
     <p class="eyebrow scramble">Producción audiovisual</p>
