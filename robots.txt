@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /intranet/
 
-Sitemap: https://alejomelocalderon-debug.github.io/kuna-web/sitemap.xml
+Sitemap: https://kunamedios.com/sitemap.xml

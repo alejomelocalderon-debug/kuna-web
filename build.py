@@ -25,7 +25,7 @@ FUENTE = os.path.join(RAIZ, "fuente")
 # ---------------------------------------------------------------------------
 # Datos del sitio (cambiar SITE_URL cuando se conecte el dominio propio)
 # ---------------------------------------------------------------------------
-SITE_URL = "https://alejomelocalderon-debug.github.io/kuna-web"
+SITE_URL = "https://kunamedios.com"
 NOMBRE = "KUNA"
 ESLOGAN = "Create the Future"
 WHATSAPP = "573222658287"
