@@ -45,6 +45,6 @@ Un plan de bienestar también se mide: participación, satisfacción, percepció
 
 ## ¿Cómo empezar?
 
-Haz un diagnóstico corto: qué le preocupa a tu gente, qué actividades funcionan y cuáles no, y qué presupuesto real hay. Con eso se arma un plan anual con pocas actividades bien hechas en lugar de muchas que nadie recuerda.
+Haz un diagnóstico corto: qué le preocupa a tu gente, qué actividades funcionan y cuáles no, y qué presupuesto real hay. Con eso se arma un plan anual con pocas actividades bien hechas en lugar de muchas que nadie recuerda. Si además quieres ordenar cómo se comunican estas actividades, te sirve nuestra guía [Plan de comunicación interna paso a paso](plan-de-comunicacion-interna-paso-a-paso.html).
 
 En KUNA diseñamos e implementamos programas de bienestar, cultura y comunicación interna para empresas, cajas de compensación y asociaciones, con un equipo que combina artes escénicas, trabajo social y seguridad y salud en el trabajo. [Hablemos de tu equipo](../contacto.html?unidad=consultoria).

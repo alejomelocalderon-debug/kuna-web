@@ -9,7 +9,7 @@ Orden de prioridad: el agente toma el primer `pendiente`. Se alternan las tres u
 | 3 | Chatbot de WhatsApp con IA para negocios | gestion | chatbot WhatsApp con IA, chatbot para negocios | publicado 2026-12-09 |
 | 4 | Outsourcing administrativo y contable | gestion | outsourcing contable, apoyo contable pymes | publicado 2026-12-08 |
 | 5 | Productora audiovisual en Zipaquirá y Sabana Centro: qué hacemos y cómo cotizar | produccion | productora audiovisual Zipaquirá, video Sabana Centro | publicado 2026-12-12 |
-| 6 | Plan de comunicación interna paso a paso (con plantilla) | consultoria | plan de comunicación interna, comunicación corporativa | pendiente |
+| 6 | Plan de comunicación interna paso a paso (con plantilla) | consultoria | plan de comunicación interna, comunicación corporativa | publicado 2026-12-15 |
 | 7 | Cómo automatizar procesos de una pyme con n8n e IA | gestion | automatización de procesos pymes, n8n Colombia | pendiente |
 | 8 | Video corporativo: tipos, duración y cómo planearlo | produccion | video corporativo empresa, video institucional | pendiente |
 | 9 | Cultura organizacional: cómo pasar de los valores en la pared a la práctica | consultoria | cultura organizacional ejemplos, valores corporativos | pendiente |
@@ -26,3 +26,5 @@ Orden de prioridad: el agente toma el primer `pendiente`. Se alternan las tres u
 | 20 | Fotografía para marcas y eventos: qué pedirle a tu fotógrafo | produccion | fotografía de producto, fotografía de eventos Bogotá | pendiente |
 | 21 | Video para redes sociales de empresas en Sabana Centro: cuántas piezas al mes y cómo grabarlas en una jornada | produccion | contenido para redes empresas, videos para redes Chía Cajicá | pendiente |
 | 22 | Permisos para grabar en Bogotá y Cundinamarca: guía práctica del PUFA y locaciones | produccion | permiso filmación Bogotá PUFA, permiso grabar Catedral de Sal | pendiente |
+| 23 | Cómo comunicar un cambio organizacional sin generar rumores (reestructuración, nuevo sistema, fusión) | consultoria | comunicación del cambio organizacional, gestión del cambio comunicación | pendiente |
+| 24 | Inducción de personal creativa: cómo diseñar una inducción experiencial | consultoria | inducción de personal ideas, programa de inducción empresa | pendiente |
