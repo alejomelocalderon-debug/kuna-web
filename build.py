@@ -503,7 +503,7 @@ def clientes_html():
     cl = leer_proyectos().get("clientes", [])
     def item(c):
         if isinstance(c, dict) and c.get("logo"):
-            return f'<li class="cl-logo"><img src="{c["logo"]}" alt="{esc(c["nombre"])}" loading="lazy" title="{esc(c["nombre"])}"></li>'
+            return f'<li class="cl-logo"><img src="{c["logo"]}" alt="{esc(c["nombre"])}" title="{esc(c["nombre"])}"></li>'
         nombre = c["nombre"] if isinstance(c, dict) else c
         return f'<li class="cl-txt">{esc(nombre)}</li>'
     fila = "".join(item(c) for c in cl)
