@@ -501,7 +501,12 @@ def proyectos_html(unidad, r):
 
 def clientes_html():
     cl = leer_proyectos().get("clientes", [])
-    fila = "".join(f"<li>{esc(c)}</li>" for c in cl)
+    def item(c):
+        if isinstance(c, dict) and c.get("logo"):
+            return f'<li class="cl-logo"><img src="{c["logo"]}" alt="{esc(c["nombre"])}" loading="lazy" title="{esc(c["nombre"])}"></li>'
+        nombre = c["nombre"] if isinstance(c, dict) else c
+        return f'<li class="cl-txt">{esc(nombre)}</li>'
+    fila = "".join(item(c) for c in cl)
     return f'<div class="clientes" aria-label="Clientes y aliados"><ul>{fila}</ul><ul aria-hidden="true">{fila}</ul></div>'
 
 def leer_articulos():
@@ -562,6 +567,14 @@ def pagina_articulo(a, todos):
     recorte = u[0] if u[0] in ("consultoria", "produccion", "gestion") else "produccion"
     texto_fig = {"consultoria": "CULTURA", "produccion": "ACCIÓN", "gestion": "DATOS"}[recorte]
     url = f"{SITE_URL}/blog/{a['slug']}.html"
+    ARTE = ["escena", "claqueta", "camarografo", "microfono", "telefono", "equipo", "lector", "proposito", "consultoria", "gestion", "produccion", "alejo-set"]
+    partes = re.split(r'(?=<h2 id="[^"]*" class="nl-sec">)', a["html"])
+    html_esc = partes[0]
+    for n, parte in enumerate(partes[1:]):
+        fig = ARTE[(a["edicion"] * 3 + n) % len(ARTE)]
+        lado = "izq" if n % 2 == 0 else "der"
+        html_esc += (f'<section class="nl-esc nl-esc-{lado}"><figure class="nl-arte reveal" data-remolino aria-hidden="true">'
+                     f'<img src="{r}assets/img/recortes/{fig}.webp" alt="" loading="lazy"></figure><div class="nl-esc-txt">{parte}</div></section>')
     cuerpo = f"""
 <div class="nl-progreso" aria-hidden="true"><i></i></div>
 <article class="articulo es-newsletter">
@@ -579,7 +592,7 @@ def pagina_articulo(a, todos):
   </header>
   <nav class="wrap nl-sumario reveal" aria-label="En esta edición"><p>En esta edición</p><ol>{indice}</ol></nav>
   <div class="wrap art-grid nl-grid">
-    <div class="art-cuerpo prosa">{a["html"]}
+    <div class="art-cuerpo prosa">{html_esc}
       <div class="nl-compartir"><span>Comparte esta edición</span>
         <a href="https://wa.me/?text={quote(a['titulo'] + ' ' + url)}" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(url)}" target="_blank" rel="noopener">LinkedIn</a>

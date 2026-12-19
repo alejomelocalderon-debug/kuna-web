@@ -1,51 +1,428 @@
 {
-  "_nota": "Proyectos de KUNA por unidad. Para que un video se vea al pasar el cursor, pega en 'youtube' el enlace del video (youtu.be/... o youtube.com/watch?v=...). 'destacado': true lo pone más grande.",
-  "proyectos": [
-    {"unidad": "consultoria", "categoria": "Comunicación corporativa", "titulo": "Universidad Kilómetro 0", "cliente": "Solvexa", "desc": "Universidad corporativa diseñada para Solvexa: formación, cultura y comunicación para los equipos de una empresa de transporte y logística.", "img": "https://solvexalogistica.com.co/images/homepage/servicio-transporte-quimicos-solvexa.jpg", "logo": "https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg", "destacado": true, "youtube": ""},
-    {"unidad": "consultoria", "categoria": "Cultura organizacional", "titulo": "Solverso", "cliente": "Solvexa", "desc": "Programa de innovación de Solvexa: un espacio para que los colaboradores propongan y desarrollen ideas que mejoran la operación.", "logo": "https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg", "fondo": "fo-3", "youtube": ""},
-    {"unidad": "consultoria", "categoria": "Comunicación corporativa", "titulo": "Kilómetros que Inspiran", "cliente": "Solvexa", "desc": "Programa de comunicación corporativa de Solvexa que cuenta las historias de su gente en la ruta.", "logo": "https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg", "fondo": "fo-7", "youtube": ""},
-    {"unidad": "consultoria", "categoria": "Bienestar laboral", "titulo": "Bienestar en Marcha", "cliente": "Solvexa", "desc": "Programa de bienestar laboral para los colaboradores de Solvexa.", "logo": "https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg", "fondo": "fo-9", "youtube": ""},
-    {"unidad": "consultoria", "categoria": "Comunicación corporativa", "titulo": "Logro de metas financieras", "cliente": "Brinsa", "desc": "Comunicación corporativa para acompañar y celebrar el logro de las metas financieras de Brinsa.", "logo": "https://www.brinsa.com.co/sites/default/files/Brinsa_Full-color_127%20x%2040%20p%C3%ADxeles_1.png", "fondo": "fo-brinsa", "youtube": ""},
-    {"unidad": "consultoria", "categoria": "Deportes", "titulo": "Comunicaciones Olympus", "cliente": "Olympus, fútbol americano", "desc": "Programa de comunicaciones del equipo Olympus de fútbol americano.", "fondo": "fo-11", "youtube": ""},
-    {"unidad": "consultoria", "categoria": "Deportes", "titulo": "Liga de Cundinamarca de Fútbol Americano", "cliente": "Liga de Cundinamarca de Fútbol Americano", "desc": "Programa de comunicaciones de la Liga de Cundinamarca de Fútbol Americano.", "fondo": "fo-12", "youtube": ""},
-
-    {"unidad": "produccion", "categoria": "Cortometraje", "titulo": "Lo que guarda el monte", "cliente": "MinTIC · Historias del Cambio", "desc": "Cortometraje ganador de la convocatoria Historias del Cambio del Ministerio TIC. Uno de los proyectos más importantes de KUNA.", "fondo": "fv-monte", "destacado": true, "youtube": ""},
-    {"unidad": "produccion", "categoria": "Corporativo y comercial", "titulo": "Video corporativo Decathlon", "cliente": "Decathlon", "desc": "Video de comunicación corporativa para la marca deportiva Decathlon.", "fondo": "fo-decathlon", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Corporativo y comercial", "titulo": "Comercial San Loreto", "cliente": "San Loreto", "desc": "Comercial para San Loreto.", "fondo": "fo-2", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Corporativo y comercial", "titulo": "Video de los 30 años", "cliente": "", "desc": "Video conmemorativo de los 30 años de la organización.", "fondo": "fo-4", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Corporativo y comercial", "titulo": "Programa de prepensionados", "cliente": "", "desc": "Video del programa de prepensionados.", "fondo": "fo-6", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Fotografía", "titulo": "Sesión de fotos corporativas", "cliente": "", "desc": "Sesión de fotografía corporativa: retratos y equipos de trabajo.", "fondo": "fo-8", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Eventos", "titulo": "Premios Bravo", "cliente": "Premios Bravo", "desc": "Entrevistas a las maestras y maestros homenajeados, backstage de la ceremonia y coordinación administrativa de la edición 2026.", "logo": "https://premiosbravo.com.co/wp-content/uploads/2025/06/logo-bravo-blanco-amarillo.png.webp", "fondo": "fo-bravo", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Animación", "titulo": "Selva de Cemento", "cliente": "", "desc": "Teaser animado.", "fondo": "fo-10", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Animación", "titulo": "Emothionarium", "cliente": "", "desc": "Cortometraje animado.", "fondo": "fo-13", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Cortometraje", "titulo": "Blurry Love", "anio": "2017", "desc": "Cortometraje.", "fondo": "fo-1", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Cortometraje", "titulo": "iPhone Blood", "anio": "2017", "desc": "Cortometraje.", "fondo": "fo-2", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Cortometraje", "titulo": "The Witch", "anio": "2018", "desc": "Cortometraje.", "fondo": "fo-3", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Cortometraje", "titulo": "Imitador de Aves", "anio": "2018", "desc": "Cortometraje.", "fondo": "fo-4", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Cortometraje", "titulo": "Futuro", "anio": "2021", "desc": "Cortometraje.", "fondo": "fo-5", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Cortometraje", "titulo": "Metamorfosis", "anio": "2021", "desc": "Cortometraje.", "fondo": "fo-6", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Cortometraje", "titulo": "La Araña", "anio": "2024", "desc": "Cortometraje.", "fondo": "fo-7", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Cortometraje", "titulo": "El Grito de las Gallinas", "anio": "2025", "desc": "Cortometraje.", "fondo": "fo-8", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Documental", "titulo": "Colombia Soñada", "anio": "2021", "desc": "Documental.", "fondo": "fo-9", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Documental", "titulo": "La Brújula Dorada", "anio": "2021", "desc": "Documental.", "fondo": "fo-10", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Documental", "titulo": "Selva de Basura", "anio": "2021", "desc": "Documental.", "fondo": "fo-11", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Documental", "titulo": "Guardianes del Neusa", "desc": "Documental.", "fondo": "fo-12", "destacado": true, "youtube": ""},
-    {"unidad": "produccion", "categoria": "Documental", "titulo": "Semillas del Páramo", "desc": "Documental.", "fondo": "fo-13", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Largometraje", "titulo": "Alba Layla", "anio": "2021", "desc": "Largometraje.", "fondo": "fo-1", "destacado": true, "youtube": ""},
-    {"unidad": "produccion", "categoria": "Largometraje", "titulo": "Juego de Niños", "desc": "Largometraje.", "fondo": "fo-5", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Series y TV", "titulo": "Juegos Celestiales", "desc": "Serie.", "fondo": "fo-3", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Series y TV", "titulo": "Generación 44", "desc": "Serie.", "fondo": "fo-9", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Series y TV", "titulo": "Siempre Fuerte", "desc": "Serie.", "fondo": "fo-11", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Series y TV", "titulo": "Best Friends", "desc": "Serie.", "fondo": "fo-6", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Videoclips y musicales", "titulo": "10-15 Saturday Night", "desc": "Videoclip.", "fondo": "fo-2", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Videoclips y musicales", "titulo": "We Will Rock You", "desc": "Tráiler del musical.", "fondo": "fo-7", "youtube": ""},
-    {"unidad": "produccion", "categoria": "Videoclips y musicales", "titulo": "Google Rock", "anio": "2019", "desc": "Musical.", "fondo": "fo-4", "youtube": ""},
-
-    {"unidad": "gestion", "categoria": "Apps y software", "titulo": "FleetOS", "cliente": "Transporte de carga y pasajeros", "desc": "App para controlar y legalizar los viajes de conductores de carga y de pasajeros: anticipos, soportes de peajes y combustible, cumplidos de entrega y cierre del viaje desde el celular.", "video": "assets/video/fleetos.mp4", "img": "assets/img/proyectos/fleetos-poster.jpg", "destacado": true},
-    {"unidad": "gestion", "categoria": "Inteligencia artificial", "titulo": "Zipa Lo Tiene", "cliente": "Zipa Lo Tiene", "desc": "Asistente de WhatsApp con inteligencia artificial para la vitrina comercial de Zipaquirá: entiende lo que la persona busca y la conecta con los negocios.", "img": "assets/img/proyectos/zipa.jpg"},
-    {"unidad": "gestion", "categoria": "Inteligencia artificial", "titulo": "KUERPO AI", "cliente": "Producto propio", "desc": "Plataforma de bienestar que arma un plan mensual de alimentación, entrenamiento, hábitos y bienestar emocional a partir de las respuestas de cada persona.", "img": "assets/img/proyectos/kuerpo.jpg"},
-    {"unidad": "gestion", "categoria": "Inteligencia artificial", "titulo": "Atajo IA", "cliente": "Producto propio", "desc": "Kit de inteligencia artificial para restaurantes: manual con prompts listos y automatizaciones paso a paso.", "img": "assets/img/proyectos/atajo.jpg"},
-    {"unidad": "gestion", "categoria": "Apoyo administrativo", "titulo": "Asociación Colombiana de Actrices y Actores", "cliente": "ACA", "desc": "Apoyo administrativo y contable, boletines por correo automatizados para su base de asociados y un bot de WhatsApp que atiende sus consultas.", "logo": "https://actoresaca.com/wp-content/uploads/2025/06/logo-aca-BLANCO.png", "fondo": "fo-aca"}
-  ],
-  "clientes": ["Solvexa", "Brinsa", "Decathlon", "ACA", "Premios Bravo", "ECO · Sindicato de guionistas", "Colegio Colombo Hispano", "Gimnasio Steve Jobs", "San Loreto", "Olympus", "Liga de Cundinamarca de Fútbol Americano", "MinTIC"]
+ "_nota": "Proyectos de KUNA por unidad. Para que un video se vea al pasar el cursor, pega en 'youtube' el enlace del video (youtu.be/... o youtube.com/watch?v=...). 'destacado': true lo pone más grande.",
+ "proyectos": [
+  {
+   "unidad": "consultoria",
+   "categoria": "Comunicación corporativa",
+   "titulo": "Universidad Kilómetro 0",
+   "cliente": "Solvexa",
+   "desc": "Universidad corporativa diseñada para Solvexa: formación, cultura y comunicación para los equipos de una empresa de transporte y logística.",
+   "img": "https://solvexalogistica.com.co/images/homepage/servicio-transporte-quimicos-solvexa.jpg",
+   "logo": "https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg",
+   "destacado": true,
+   "youtube": ""
+  },
+  {
+   "unidad": "consultoria",
+   "categoria": "Cultura organizacional",
+   "titulo": "Solverso",
+   "cliente": "Solvexa",
+   "desc": "Programa de innovación de Solvexa: un espacio para que los colaboradores propongan y desarrollen ideas que mejoran la operación.",
+   "logo": "https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg",
+   "fondo": "fo-3",
+   "youtube": ""
+  },
+  {
+   "unidad": "consultoria",
+   "categoria": "Comunicación corporativa",
+   "titulo": "Kilómetros que Inspiran",
+   "cliente": "Solvexa",
+   "desc": "Programa de comunicación corporativa de Solvexa que cuenta las historias de su gente en la ruta.",
+   "logo": "https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg",
+   "fondo": "fo-7",
+   "youtube": ""
+  },
+  {
+   "unidad": "consultoria",
+   "categoria": "Bienestar laboral",
+   "titulo": "Bienestar en Marcha",
+   "cliente": "Solvexa",
+   "desc": "Programa de bienestar laboral para los colaboradores de Solvexa.",
+   "logo": "https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg",
+   "fondo": "fo-9",
+   "youtube": ""
+  },
+  {
+   "unidad": "consultoria",
+   "categoria": "Comunicación corporativa",
+   "titulo": "Logro de metas financieras",
+   "cliente": "Brinsa",
+   "desc": "Comunicación corporativa para acompañar y celebrar el logro de las metas financieras de Brinsa.",
+   "logo": "https://www.brinsa.com.co/sites/default/files/Brinsa_Full-color_127%20x%2040%20p%C3%ADxeles_1.png",
+   "fondo": "fo-brinsa",
+   "youtube": ""
+  },
+  {
+   "unidad": "consultoria",
+   "categoria": "Deportes",
+   "titulo": "Comunicaciones Olympus",
+   "cliente": "Olympus, fútbol americano",
+   "desc": "Programa de comunicaciones del equipo Olympus de fútbol americano.",
+   "fondo": "fo-11",
+   "youtube": ""
+  },
+  {
+   "unidad": "consultoria",
+   "categoria": "Deportes",
+   "titulo": "Liga de Cundinamarca de Fútbol Americano",
+   "cliente": "Liga de Cundinamarca de Fútbol Americano",
+   "desc": "Programa de comunicaciones de la Liga de Cundinamarca de Fútbol Americano.",
+   "fondo": "fo-12",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Cortometraje",
+   "titulo": "Lo que guarda el monte",
+   "cliente": "MinTIC · Historias del Cambio",
+   "desc": "Cortometraje ganador de la convocatoria Historias del Cambio del Ministerio TIC. Uno de los proyectos más importantes de KUNA.",
+   "fondo": "fv-monte",
+   "destacado": true,
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Corporativo y comercial",
+   "titulo": "Video corporativo Decathlon",
+   "cliente": "Decathlon",
+   "desc": "Video de comunicación corporativa para la marca deportiva Decathlon.",
+   "fondo": "fo-decathlon",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Corporativo y comercial",
+   "titulo": "Comercial San Loreto",
+   "cliente": "San Loreto",
+   "desc": "Comercial para San Loreto.",
+   "fondo": "fo-2",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Corporativo y comercial",
+   "titulo": "Video de los 30 años",
+   "cliente": "",
+   "desc": "Video conmemorativo de los 30 años de la organización.",
+   "fondo": "fo-4",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Corporativo y comercial",
+   "titulo": "Programa de prepensionados",
+   "cliente": "",
+   "desc": "Video del programa de prepensionados.",
+   "fondo": "fo-6",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Fotografía",
+   "titulo": "Sesión de fotos corporativas",
+   "cliente": "",
+   "desc": "Sesión de fotografía corporativa: retratos y equipos de trabajo.",
+   "fondo": "fo-8",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Eventos",
+   "titulo": "Premios Bravo",
+   "cliente": "Premios Bravo",
+   "desc": "Entrevistas a las maestras y maestros homenajeados, backstage de la ceremonia y coordinación administrativa de la edición 2026.",
+   "logo": "https://premiosbravo.com.co/wp-content/uploads/2025/06/logo-bravo-blanco-amarillo.png.webp",
+   "fondo": "fo-bravo",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Animación",
+   "titulo": "Selva de Cemento",
+   "cliente": "",
+   "desc": "Teaser animado.",
+   "fondo": "fo-10",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Animación",
+   "titulo": "Emothionarium",
+   "cliente": "",
+   "desc": "Cortometraje animado.",
+   "fondo": "fo-13",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Cortometraje",
+   "titulo": "Blurry Love",
+   "anio": "2017",
+   "desc": "Cortometraje.",
+   "fondo": "fo-1",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Cortometraje",
+   "titulo": "iPhone Blood",
+   "anio": "2017",
+   "desc": "Cortometraje.",
+   "fondo": "fo-2",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Cortometraje",
+   "titulo": "The Witch",
+   "anio": "2018",
+   "desc": "Cortometraje.",
+   "fondo": "fo-3",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Cortometraje",
+   "titulo": "Imitador de Aves",
+   "anio": "2018",
+   "desc": "Cortometraje.",
+   "fondo": "fo-4",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Cortometraje",
+   "titulo": "Futuro",
+   "anio": "2021",
+   "desc": "Cortometraje.",
+   "fondo": "fo-5",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Cortometraje",
+   "titulo": "Metamorfosis",
+   "anio": "2021",
+   "desc": "Cortometraje.",
+   "fondo": "fo-6",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Cortometraje",
+   "titulo": "La Araña",
+   "anio": "2024",
+   "desc": "Cortometraje.",
+   "fondo": "fo-7",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Cortometraje",
+   "titulo": "El Grito de las Gallinas",
+   "anio": "2025",
+   "desc": "Cortometraje.",
+   "fondo": "fo-8",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Documental",
+   "titulo": "Colombia Soñada",
+   "anio": "2021",
+   "desc": "Documental.",
+   "fondo": "fo-9",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Documental",
+   "titulo": "La Brújula Dorada",
+   "anio": "2021",
+   "desc": "Documental.",
+   "fondo": "fo-10",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Documental",
+   "titulo": "Selva de Basura",
+   "anio": "2021",
+   "desc": "Documental.",
+   "fondo": "fo-11",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Documental",
+   "titulo": "Guardianes del Neusa",
+   "desc": "Documental.",
+   "fondo": "fo-12",
+   "destacado": true,
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Documental",
+   "titulo": "Semillas del Páramo",
+   "desc": "Documental.",
+   "fondo": "fo-13",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Largometraje",
+   "titulo": "Alba Layla",
+   "anio": "2021",
+   "desc": "Largometraje.",
+   "fondo": "fo-1",
+   "destacado": true,
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Largometraje",
+   "titulo": "Juego de Niños",
+   "desc": "Largometraje.",
+   "fondo": "fo-5",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Series y TV",
+   "titulo": "Juegos Celestiales",
+   "desc": "Serie.",
+   "fondo": "fo-3",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Series y TV",
+   "titulo": "Generación 44",
+   "desc": "Serie.",
+   "fondo": "fo-9",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Series y TV",
+   "titulo": "Siempre Fuerte",
+   "desc": "Serie.",
+   "fondo": "fo-11",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Series y TV",
+   "titulo": "Best Friends",
+   "desc": "Serie.",
+   "fondo": "fo-6",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Videoclips y musicales",
+   "titulo": "10-15 Saturday Night",
+   "desc": "Videoclip.",
+   "fondo": "fo-2",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Videoclips y musicales",
+   "titulo": "We Will Rock You",
+   "desc": "Tráiler del musical.",
+   "fondo": "fo-7",
+   "youtube": ""
+  },
+  {
+   "unidad": "gestion",
+   "categoria": "Apps y software",
+   "titulo": "FleetOS",
+   "cliente": "Transporte de carga y pasajeros",
+   "desc": "App para controlar y legalizar los viajes de conductores de carga y de pasajeros: anticipos, soportes de peajes y combustible, cumplidos de entrega y cierre del viaje desde el celular.",
+   "video": "assets/video/fleetos.mp4",
+   "img": "assets/img/proyectos/fleetos-poster.jpg",
+   "destacado": true
+  },
+  {
+   "unidad": "gestion",
+   "categoria": "Inteligencia artificial",
+   "titulo": "Zipa Lo Tiene",
+   "cliente": "Zipa Lo Tiene",
+   "desc": "Asistente de WhatsApp con inteligencia artificial para la vitrina comercial de Zipaquirá: entiende lo que la persona busca y la conecta con los negocios.",
+   "img": "assets/img/proyectos/zipa.jpg"
+  },
+  {
+   "unidad": "gestion",
+   "categoria": "Inteligencia artificial",
+   "titulo": "KUERPO AI",
+   "cliente": "Producto propio",
+   "desc": "Plataforma de bienestar que arma un plan mensual de alimentación, entrenamiento, hábitos y bienestar emocional a partir de las respuestas de cada persona.",
+   "img": "assets/img/proyectos/kuerpo.jpg"
+  },
+  {
+   "unidad": "gestion",
+   "categoria": "Inteligencia artificial",
+   "titulo": "Atajo IA",
+   "cliente": "Producto propio",
+   "desc": "Kit de inteligencia artificial para restaurantes: manual con prompts listos y automatizaciones paso a paso.",
+   "img": "assets/img/proyectos/atajo.jpg"
+  },
+  {
+   "unidad": "gestion",
+   "categoria": "Apoyo administrativo",
+   "titulo": "Asociación Colombiana de Actrices y Actores",
+   "cliente": "ACA",
+   "desc": "Apoyo administrativo y contable, boletines por correo automatizados para su base de asociados y un bot de WhatsApp que atiende sus consultas.",
+   "logo": "https://actoresaca.com/wp-content/uploads/2025/06/logo-aca-BLANCO.png",
+   "fondo": "fo-aca"
+  }
+ ],
+ "clientes": [
+  {
+   "nombre": "Solvexa",
+   "logo": "https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg"
+  },
+  {
+   "nombre": "Brinsa",
+   "logo": "https://www.brinsa.com.co/sites/default/files/Brinsa_Full-color_127%20x%2040%20p%C3%ADxeles_1.png"
+  },
+  {
+   "nombre": "Decathlon",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Decathlon_-_logo_%28France%2C_2024%29.svg"
+  },
+  {
+   "nombre": "Asociación Colombiana de Actrices y Actores",
+   "logo": "https://actoresaca.com/wp-content/uploads/2025/06/logo-aca-BLANCO.png"
+  },
+  {
+   "nombre": "Premios Bravo",
+   "logo": "https://premiosbravo.com.co/wp-content/uploads/2025/06/logo-bravo-blanco-amarillo.png.webp"
+  },
+  {
+   "nombre": "ECO · Sindicato de guionistas",
+   "logo": ""
+  },
+  {
+   "nombre": "Colegio Colombo Hispano",
+   "logo": ""
+  },
+  {
+   "nombre": "Gimnasio Steve Jobs",
+   "logo": ""
+  },
+  {
+   "nombre": "San Loreto",
+   "logo": ""
+  },
+  {
+   "nombre": "Olympus",
+   "logo": ""
+  },
+  {
+   "nombre": "Liga de Cundinamarca de Fútbol Americano",
+   "logo": ""
+  }
+ ]
 }

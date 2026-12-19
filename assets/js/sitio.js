@@ -498,6 +498,31 @@ gl_FragColor=vec4(col,1.);}`;
     const mover = () => flotas.forEach((f) => { const r = f.parentNode.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; f.style.setProperty('--fy', (p * 90).toFixed(1) + 'px'); });
     addEventListener('scroll', mover, { passive: true }); mover();
   }
+
+  /* ---------- Capa audiovisual ---------- */
+  // Filtro "térmico" (mapa de color de marca) para recortes artísticos
+  if (!document.getElementById('termico')) {
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="termico" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.04 0.14 0.69 0.91 1"/><feFuncG type="table" tableValues="0.08 0.33 0.54 0.83 0.98"/><feFuncB type="table" tableValues="0.11 0.37 0.31 0.68 0.9"/></feComponentTransfer></filter></svg>`);
+  }
+  // Remolinos de trazo animado
+  const remolino = (k) => {
+    const r = (n, a) => { let d = ''; for (let i = 0; i <= 64; i++) { const t = i / 64 * Math.PI * 2, w = n + Math.sin(t * 3 + k + a) * 9 + Math.cos(t * 5 + a) * 5; d += (i ? 'L' : 'M') + (100 + Math.cos(t) * w * 1.25).toFixed(1) + ' ' + (110 + Math.sin(t) * w).toFixed(1); } return d + 'Z'; };
+    return `<svg class="remolino" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g><path d="${r(78, 0)}" style="--l:640"/><path d="${r(62, 1.7)}" style="--l:520"/><path d="${r(46, 3.1)}" style="--l:400"/></g></svg>`;
+  };
+  $$('[data-remolino], .unidad-figura, .hero-recorte').forEach((el, k) => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { el.insertAdjacentHTML('afterbegin', remolino(k)); io.disconnect(); } }), { threshold: .2 });
+    io.observe(el);
+  });
+  // Onda al hacer clic en botones
+  document.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.btn, .filtros button, .pc-btn'); if (!b) return;
+    const r = b.getBoundingClientRect(), o = document.createElement('span'), t = Math.max(r.width, r.height);
+    o.className = 'onda'; o.style.cssText = `width:${t}px;height:${t}px;left:${e.clientX - r.left - t / 2}px;top:${e.clientY - r.top - t / 2}px`;
+    if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+    b.style.overflow = 'hidden'; b.appendChild(o); setTimeout(() => o.remove(), 700);
+  });
+  // Punto REC en las claquetas de cada escena
+  $$('.claqueta').forEach((c) => { if (!c.querySelector('.rec-punto')) c.insertAdjacentHTML('afterbegin', '<span class="rec-punto" aria-hidden="true"></span>'); });
   /* ---------- Organigrama ---------- */
   const organi = $('.organi');
   if (organi) {

@@ -9,62 +9,38 @@ palabras_clave: outsourcing contable, outsourcing administrativo, apoyo contable
 imagen: oficina_calculadora
 slug: outsourcing-administrativo-y-contable
 ---
-Las asociaciones, fundaciones y pequeñas empresas suelen tener el mismo dilema: necesitan orden administrativo y contable todos los días, pero no tienen el volumen ni el presupuesto para un equipo completo. El outsourcing es una respuesta: un aliado externo que hace ese trabajo con procesos, indicadores y soportes.
+Orden todos los días, sin montar un equipo completo. Eso es el outsourcing administrativo y contable.
 
-::: claves Lo que debes saber
-- El outsourcing administrativo y contable le da orden diario a organizaciones que no justifican un equipo completo.
-- Cubre gestión documental, contabilidad operativa, tesorería, gobierno corporativo y convenios.
-- El contador sigue firmando; el servicio le entrega la información ordenada y a tiempo.
-- Se mide con indicadores: oportunidad, calidad, respuesta y soportes.
+::: claves En 30 segundos
+- Un aliado externo lleva tu administración y contabilidad con procesos y soportes.
+- Tu contador sigue firmando; recibe todo ordenado y a tiempo.
+- Se mide con cuatro indicadores claros.
 :::
 
-::: cifras
-5 | frentes de trabajo que cubre el servicio
-5 | señales de que tu organización lo necesita
-4 | indicadores para medir el servicio
+## Qué incluye
+
+::: pasos
+**Documentos:** correspondencia, actas, contratos y archivo digital.
+**Contabilidad:** causación, conciliaciones y retenciones en Siigo.
+**Tesorería:** pagos programados, flujo de caja y cartera.
+**Juntas:** agenda, actas e informes de gestión.
 :::
 
-## ¿Qué incluye?
+## Cuándo conviene
 
-Un servicio de apoyo administrativo y contable puede cubrir:
-
-- **Gestión documental:** correspondencia, actas, contratos, cartas, certificaciones y archivo digital.
-- **Contabilidad operativa:** causación, conciliaciones bancarias y retenciones en el software contable, por ejemplo Siigo.
-- **Tesorería:** proyección y programación de pagos, flujo de caja y control de cartera.
-- **Gobierno:** agenda y actas de juntas directivas y asambleas, informes de gestión.
-- **Convenios y proyectos:** legalización, informes de ejecución y relación con aliados.
-
-El contador sigue siendo quien firma y presenta. El servicio le entrega la información ordenada y a tiempo.
+Cuando las tareas llegan tarde, los errores se repiten, todo depende de una sola persona o el volumen no justifica una nómina completa.
 
 ::: cita Equipo KUNA
-El contador sigue siendo quien firma y presenta. Nuestro trabajo es que le llegue todo ordenado y a tiempo.
+Si no se puede medir, no se puede mejorar.
 :::
 
-## ¿Cuándo conviene?
+## Cómo se mide
 
-1. Cuando las tareas administrativas se acumulan y llegan tarde.
-2. Cuando hay errores repetidos por falta de procesos.
-3. Cuando depende todo de una sola persona y no hay respaldo.
-4. Cuando el volumen no justifica una nómina completa.
-5. Cuando necesitas trazabilidad para tu junta directiva o tus asociados.
-
-## Cómo medir el servicio
-
-Un buen outsourcing se mide con indicadores claros, no con impresiones. Proponemos medir:
-
-- **Oportunidad:** entregables a tiempo frente a la fecha pactada.
-- **Calidad:** documentos devueltos por errores.
-- **Respuesta:** tiempo de respuesta a solicitudes.
-- **Soportes:** porcentaje de tareas con evidencia aprobada.
-
-Con una bitácora y un tablero mensual, la organización sabe exactamente qué se hizo, cuándo y con qué soporte.
+::: cifras
+4 | indicadores: oportunidad, calidad, respuesta y soportes
+1 | tablero mensual para tu junta
+:::
 
 ::: tip Tip KUNA
-Pide desde el primer mes un tablero con los cuatro indicadores. Si no se puede medir, no se puede mejorar ni justificar ante la junta.
+Suma automatización: recordatorios, reportes y bots que ahorran horas cada semana.
 :::
-
-## El valor de sumar automatización
-
-Cuando el proceso está ordenado se puede automatizar: recordatorios de pagos, conciliaciones con plantillas, boletines a asociados o un bot que responda consultas frecuentes. Así el equipo dedica su tiempo a lo que requiere criterio.
-
-En KUNA combinamos apoyo administrativo y contable con automatización e inteligencia artificial. [Conversemos sobre tu organización](../contacto.html?unidad=gestion).
