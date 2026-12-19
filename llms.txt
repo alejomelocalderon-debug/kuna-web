@@ -8,7 +8,6 @@ Contacto: WhatsApp +57 322 265 8287 · gerenciageneral@kunamedios.com
 - [Inicio](https://kunamedios.com/index.html)
 - [Historia](https://kunamedios.com/historia.html)
 - [Quiénes somos](https://kunamedios.com/nosotros.html)
-- [Proyectos](https://kunamedios.com/proyectos.html)
 - [Propósito](https://kunamedios.com/proposito.html)
 - [Blog](https://kunamedios.com/blog/)
 - [Contáctanos](https://kunamedios.com/contacto.html)

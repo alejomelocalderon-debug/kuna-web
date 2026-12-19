@@ -466,6 +466,29 @@ gl_FragColor=vec4(col,1.);}`;
     }));
   });
 
+
+  /* ---------- Proyectos con video al pasar el cursor ---------- */
+  const ytUrl = (id, sonido) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${sonido ? 0 : 1}&controls=${sonido ? 1 : 0}&loop=1&playlist=${id}&modestbranding=1&rel=0&playsinline=1`;
+  $$('.pcard').forEach((c) => {
+    const vis = $('.pc-visual', c), yt = c.dataset.yt, vid = c.dataset.video;
+    let t;
+    const entra = () => {
+      c.classList.add('obturando');
+      t = setTimeout(() => {
+        if (yt && !$('iframe', vis)) vis.insertAdjacentHTML('beforeend', `<iframe class="pc-prev" src="${ytUrl(yt, false)}" title="" tabindex="-1" allow="autoplay; encrypted-media" aria-hidden="true"></iframe>`);
+        if (vid && !$('video', vis)) vis.insertAdjacentHTML('beforeend', `<video class="pc-prev" src="${vid}" autoplay muted loop playsinline aria-hidden="true"></video>`);
+      }, 220);
+    };
+    const sale = () => { clearTimeout(t); c.classList.remove('obturando'); $$('.pc-prev', vis).forEach((x) => x.remove()); };
+    if (matchMedia('(hover: hover)').matches) { c.addEventListener('mouseenter', entra); c.addEventListener('mouseleave', sale); }
+    $('.pc-btn', c).addEventListener('click', () => {
+      sale();
+      const media = yt ? `<div class="modal-media"><iframe src="${ytUrl(yt, true)}" title="${$('.pc-t', c).textContent}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>`
+        : vid ? `<div class="modal-media"><video src="${vid}" autoplay controls playsinline style="width:100%;display:block"></video></div>`
+        : `<div class="modal-media modal-poster">${vis.outerHTML}<span class="modal-pronto">Video próximamente</span></div>`;
+      modal(`${media}<div class="modal-txt"><p class="eyebrow">${$('.pc-cat', c).textContent}</p><h3>${$('.pc-t', c).textContent}</h3>${$('.pc-cli', c) ? `<p class="modal-cli">${$('.pc-cli', c).textContent}</p>` : ''}${$('.pc-detalle', c).innerHTML}</div>`);
+    });
+  });
   /* ---------- Organigrama ---------- */
   const organi = $('.organi');
   if (organi) {

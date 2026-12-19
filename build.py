@@ -42,7 +42,6 @@ MENU = [
     ("historia", "Historia", "historia.html"),
     ("nosotros", "Quiénes somos", "nosotros.html"),
     ("unidades", "Unidades", None),
-    ("proyectos", "Proyectos", "proyectos.html"),
     ("proposito", "Propósito", "proposito.html"),
     ("blog", "Blog", "blog/"),
     ("contacto", "Contáctanos", "contacto.html"),
@@ -444,6 +443,67 @@ def pagina(*, cuerpo, titulo, descripcion, ruta, activo, r, tono="petroleo", jso
 # Blog
 # ---------------------------------------------------------------------------
 
+
+# ---------------------------------------------------------------------------
+# Proyectos por unidad (fuente/proyectos.json)
+# ---------------------------------------------------------------------------
+
+def leer_proyectos():
+    ruta = os.path.join(FUENTE, "proyectos.json")
+    return json.loads(leer(ruta)) if os.path.exists(ruta) else {"proyectos": [], "clientes": []}
+
+
+def id_youtube(url):
+    m = re.search(r"(?:youtu\.be/|v=|embed/|shorts/)([\w-]{11})", url or "")
+    return m.group(1) if m else ""
+
+
+def proyectos_html(unidad, r):
+    datos = [p for p in leer_proyectos()["proyectos"] if p["unidad"] == unidad]
+    if not datos:
+        return ""
+    cats = []
+    for p in datos:
+        if p["categoria"] not in cats:
+            cats.append(p["categoria"])
+    filtros = '<button type="button" class="on" data-f="todo">Todos</button>' + "".join(
+        f'<button type="button" data-f="{slugify(c)}">{esc(c)}</button>' for c in cats) if len(cats) > 1 else ""
+    tarjetas = []
+    for i, p in enumerate(datos):
+        yt = id_youtube(p.get("youtube"))
+        img = p.get("img", "")
+        if img and not img.startswith("http"):
+            img = r + img
+        if yt and not img:
+            img = f"https://i.ytimg.com/vi/{yt}/hqdefault.jpg"
+        visual = f'<img class="pc-img" src="{img}" alt="" loading="lazy">' if img else ""
+        if p.get("logo"):
+            visual += f'<img class="pc-logo" src="{p["logo"]}" alt="{esc(p.get("cliente") or p["titulo"])}" loading="lazy">'
+        sin_img = not img and not p.get("logo")
+        if sin_img:
+            visual += (f'<span class="pc-poster-k">KUNA presenta</span><span class="pc-poster-t">{esc(p["titulo"])}</span>'
+                       f'<span class="pc-poster-a">{esc(p.get("anio") or p["categoria"])}</span>')
+        video = f' data-video="{r}{p["video"]}"' if p.get("video") else ""
+        meta = " · ".join(x for x in [p.get("categoria"), p.get("anio", "")] if x)
+        cli = f'<span class="pc-cli">{esc(p["cliente"])}</span>' if p.get("cliente") else ""
+        marca = '<span class="pc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' if (yt or p.get("video")) else ""
+        tarjetas.append(
+            f'<article class="pcard reveal{" pc-dest" if p.get("destacado") else ""}{" pc-poster" if sin_img else ""}" data-cat="{slugify(p["categoria"])}" data-yt="{yt}"{video} style="--i:{i % 6}">'
+            f'<button type="button" class="pc-btn" data-cursor="{"Ver" if (yt or p.get("video")) else "Leer"}" aria-label="Ver {esc(p["titulo"])}">'
+            f'<span class="pc-visual {p.get("fondo", "fo-5")}">{visual}<span class="pc-obt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>{marca}</span>'
+            f'<span class="pc-info"><span class="pc-cat">{esc(meta)}</span><span class="pc-t">{esc(p["titulo"])}</span>'
+            f'{cli}</span></button>'
+            f'<div class="pc-detalle" hidden><p>{esc(p["desc"])}</p></div></article>')
+    return (f'<div class="filtros reveal" role="group" aria-label="Filtrar proyectos" data-filtro-grupo="#pc-{unidad}">{filtros}</div>'
+            f'<div class="pcards" id="pc-{unidad}">{"".join(tarjetas)}</div>'
+            '<p class="pc-nota reveal">Pasa el cursor sobre un proyecto con ▶ para ver un adelanto; haz clic para verlo con sonido.</p>')
+
+
+def clientes_html():
+    cl = leer_proyectos().get("clientes", [])
+    fila = "".join(f"<li>{esc(c)}</li>" for c in cl)
+    return f'<div class="clientes" aria-label="Clientes y aliados"><ul>{fila}</ul><ul aria-hidden="true">{fila}</ul></div>'
+
 def leer_articulos():
     carpeta = os.path.join(FUENTE, "blog")
     arts = []
@@ -647,6 +707,9 @@ def construir():
         r = "../" * ruta.count("/")
         ultimos = "".join(tarjeta_articulo(a, r) for a in arts[: int(datos.get("posts", 3))])
         cuerpo = poner_fotos(cuerpo.replace("{{R}}", r).replace("{{BLOG_ULTIMOS}}", ultimos))
+        cuerpo = re.sub(r"\{\{PROYECTOS:(\w+)\}\}", lambda m: proyectos_html(m.group(1), r), cuerpo)
+        if "{{CLIENTES}}" in cuerpo:
+            cuerpo = cuerpo.replace("{{CLIENTES}}", clientes_html())
         if "{{MAPA}}" in cuerpo:
             cuerpo = cuerpo.replace("{{MAPA}}", mapa_html())
         cuerpo = re.sub(r"<!--WEB_ALEJANDRO-->(.*?)<!--/WEB_ALEJANDRO-->", (lambda m: m.group(1).replace("{{WEB_ALEJANDRO}}", WEB_ALEJANDRO)) if WEB_ALEJANDRO else "", cuerpo, flags=re.S)
