@@ -8,6 +8,10 @@
 
   $('hoy').textContent = new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
   $('cargo-lat').textContent = yo.cargo || '';
+  if (window.KUNA_PANEL) {
+    const misP = (await DB.proyectos()).length, misE = (await DB.entregables({ pid: yo.id })).length;
+    KUNA_PANEL(yo, $('area-panel'), [['Proyectos a cargo', misP], ['Entregables', misE]]);
+  }
   $('j-franja').textContent = yo.franja ? 'Tu franja: ' + yo.franja : '';
   $('liq-mes').textContent = new Date().toLocaleDateString('es-CO', { month: 'long', year: 'numeric' });
 

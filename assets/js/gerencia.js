@@ -18,6 +18,10 @@
       DB.perfiles(), DB.proyectos(), DB.entregables({}), DB.evidencias({}), DB.jornadas(null, desde, hasta), DB.jornadas(null, l, finS), DB.evaluaciones(mes), DB.seguimientos(null, 10)
     ]);
     D = { perfiles, proyectos, entregables, evidencias, jorSem, segs, mes };
+    if (window.KUNA_PANEL && !$('area-panel').dataset.listo) {
+      $('area-panel').dataset.listo = '1';
+      KUNA_PANEL(yo, $('area-panel'), [['Proyectos activos', proyectos.filter((p) => p.estado !== 'entregado').length], ['Evidencias por revisar', evidencias.filter((e) => e.estado === 'pendiente').length], ['Personas en el equipo', perfiles.filter((p) => p.rol !== 'gerencia').length]]);
+    }
     const equipo = perfiles.filter((p) => p.rol === 'colaborador');
     filas = equipo.map((p) => {
       const ents = entregables.filter((e) => e.persona_id === p.id && e.vence >= K.iso(desde) && e.vence < K.iso(hasta));
