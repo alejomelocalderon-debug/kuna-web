@@ -16,6 +16,7 @@ import html
 import json
 import math
 import os
+from urllib.parse import quote
 import re
 
 
@@ -189,13 +190,57 @@ def md_linea(t):
     return t
 
 
+def bloque_html(tipo, arg, lineas):
+    """Bloques visuales tipo newsletter: ::: cifras / grafico / claves / cita / pasos / tip"""
+    filas = [l.strip() for l in lineas if l.strip()]
+    if tipo == "cifras":
+        items = "".join(f'<div class="nl-cifra reveal"><b>{esc(v.strip())}</b><span>{md_linea(t.strip())}</span></div>'
+                        for v, _, t in (f.partition("|") for f in filas))
+        return f'<div class="nl-cifras">{items}</div>'
+    if tipo == "grafico":
+        datos = []
+        for f in filas:
+            partes = [x.strip() for x in f.split("|")]
+            try:
+                datos.append((partes[0], float(partes[1].replace(",", ".")), partes[2] if len(partes) > 2 else ""))
+            except (IndexError, ValueError):
+                continue
+        mx = max([d[1] for d in datos] or [1])
+        barras = "".join(f'<li style="--v:{d[1] / mx:.3f}"><span class="nl-b-l">{md_linea(d[0])}</span>'
+                         f'<span class="nl-b-t"><i></i></span><b>{esc(d[2] or (str(int(d[1])) if d[1].is_integer() else str(d[1])))}</b></li>'
+                         for d in datos)
+        tit, _, fuente = arg.partition("|")
+        pie = f'<figcaption>{md_linea(fuente.strip())}</figcaption>' if fuente.strip() else ""
+        return f'<figure class="nl-grafico reveal"><p class="nl-g-t">{md_linea(tit.strip())}</p><ul>{barras}</ul>{pie}</figure>'
+    if tipo == "claves":
+        lis = "".join(f"<li>{md_linea(f.lstrip('-* '))}</li>" for f in filas)
+        return f'<aside class="nl-claves reveal"><p class="nl-k-t">{md_linea(arg or "Lo que debes saber")}</p><ul>{lis}</ul></aside>'
+    if tipo == "cita":
+        firma = f'<cite>{md_linea(arg)}</cite>' if arg else ""
+        return f'<blockquote class="nl-cita reveal"><p>{md_linea(" ".join(filas))}</p>{firma}</blockquote>'
+    if tipo == "pasos":
+        lis = "".join(f'<li class="reveal"><span>{i:02d}</span><div>{md_linea(f.lstrip("-* "))}</div></li>' for i, f in enumerate(filas, 1))
+        return f'<ol class="nl-pasos">{lis}</ol>'
+    if tipo == "tip":
+        return f'<aside class="nl-tip reveal"><p class="nl-k-t">{md_linea(arg or "Tip KUNA")}</p><p>{md_linea(" ".join(filas))}</p></aside>'
+    return ""
+
+
 def markdown(md):
     salida, parrafo, lista, tipo = [], [], [], None
     indice = []
+    secciones = []  # (titulo, ancla, primer parrafo) para el correo
+    intro = []
+    bloque = None
+    nsec = 0
 
     def cerrar_p():
         if parrafo:
             salida.append("<p>" + md_linea(" ".join(parrafo)) + "</p>")
+            if secciones and not secciones[-1][2]:
+                secciones[-1][2] = " ".join(parrafo)
+            elif not secciones and not intro:
+                intro.append(" ".join(parrafo))
             parrafo.clear()
 
     def cerrar_l():
@@ -207,6 +252,15 @@ def markdown(md):
 
     for linea in md.splitlines():
         s = linea.strip()
+        if bloque is not None:
+            if s == ":::":
+                salida.append(bloque_html(bloque[0], bloque[1], bloque[2])); bloque = None
+            else:
+                bloque[2].append(s)
+            continue
+        mb = re.match(r"^:::\s*(\w+)\s*(.*)$", s)
+        if mb:
+            cerrar_p(); cerrar_l(); bloque = (mb.group(1).lower(), mb.group(2).strip(), []); continue
         if not s:
             cerrar_p(); cerrar_l(); continue
         m = re.match(r"^(#{2,4})\s+(.*)$", s)
@@ -214,7 +268,11 @@ def markdown(md):
             cerrar_p(); cerrar_l()
             n = len(m.group(1)); txt = m.group(2); ident = slugify(txt)
             if n == 2:
-                indice.append((ident, txt))
+                txt = re.sub(r"^\d+[.)]\s+", "", txt)
+                indice.append((ident, txt)); nsec += 1
+                secciones.append([txt, ident, ""])
+                salida.append(f'<h2 id="{ident}" class="nl-sec"><span class="nl-n">{nsec:02d}</span>{md_linea(txt)}</h2>')
+                continue
             salida.append(f'<h{n} id="{ident}">{md_linea(txt)}</h{n}>')
             continue
         m = re.match(r"^[-*]\s+(.*)$", s)
@@ -234,6 +292,9 @@ def markdown(md):
         cerrar_l()
         parrafo.append(s)
     cerrar_p(); cerrar_l()
+    if bloque is not None:
+        salida.append(bloque_html(bloque[0], bloque[1], bloque[2]))
+    markdown.secciones, markdown.intro = secciones, (intro[0] if intro else "")
     return "\n".join(salida), indice
 
 # ---------------------------------------------------------------------------
@@ -395,8 +456,16 @@ def leer_articulos():
         slug = datos.get("slug") or slugify(nombre[:-3])
         html_cuerpo, indice = markdown(cuerpo)
         palabras = len(re.findall(r"\w+", cuerpo))
+        claves = re.search(r"^:::\s*claves.*?\n(.*?)\n:::", cuerpo, re.S | re.M)
+        cifras = re.search(r"^:::\s*cifras.*?\n(.*?)\n:::", cuerpo, re.S | re.M)
         arts.append({**datos, "slug": slug, "html": html_cuerpo, "indice": indice,
+                     "secciones": markdown.secciones, "intro": markdown.intro,
+                     "claves": [l.strip().lstrip("-* ") for l in claves.group(1).splitlines() if l.strip()] if claves else [],
+                     "cifras": [l.strip().partition("|")[::2] for l in cifras.group(1).splitlines() if l.strip()] if cifras else [],
                      "minutos": max(2, math.ceil(palabras / 220))})
+    arts.sort(key=lambda a: a["fecha"])
+    for i, a in enumerate(arts, 1):
+        a["edicion"] = i
     arts.sort(key=lambda a: a["fecha"], reverse=True)
     return arts
 
@@ -414,28 +483,47 @@ def tarjeta_articulo(a, r):
             f'<span class="post-mas">{a["minutos"]} min de lectura <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>')
 
 
+def caja_suscripcion(r, origen="blog"):
+    return f"""<form class="nl-sus reveal" data-suscribir novalidate>
+  <div><p class="eyebrow">Newsletter KUNA</p><h2>Recibe la próxima edición en tu correo.</h2>
+  <p>Una edición por semana con ideas prácticas de producción, cultura organizacional e inteligencia artificial. Sin relleno, y te das de baja cuando quieras.</p></div>
+  <div class="nl-sus-campos"><input type="email" name="correo" placeholder="tu@empresa.com" aria-label="Tu correo" required>
+  <label class="nl-sus-ok"><input type="checkbox" name="acepto" required> Autorizo a KUNA a tratar mis datos para enviarme el newsletter (Ley 1581 de 2012).</label>
+  <button class="btn btn-gold magnet" type="submit"><span>Suscribirme</span></button><p class="nl-sus-aviso" role="status"></p></div>
+</form>"""
+
+
 def pagina_articulo(a, todos):
     r = "../"
     u = UNIDAD_INFO.get(a.get("unidad", ""), UNIDADES[1])
-    indice = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in a["indice"])
+    indice = "".join(f'<li><a href="#{i}"><span>{n:02d}</span>{esc(t)}</a></li>' for n, (i, t) in enumerate(a["indice"], 1))
     relacionados = [x for x in todos if x["slug"] != a["slug"]][:2]
     rel = "".join(tarjeta_articulo(x, r) for x in relacionados)
+    recorte = u[0] if u[0] in ("consultoria", "produccion", "gestion") else "produccion"
+    texto_fig = {"consultoria": "CULTURA", "produccion": "ACCIÓN", "gestion": "DATOS"}[recorte]
+    url = f"{SITE_URL}/blog/{a['slug']}.html"
     cuerpo = f"""
-<article class="articulo">
-  <header class="art-hero">
+<div class="nl-progreso" aria-hidden="true"><i></i></div>
+<article class="articulo es-newsletter">
+  <header class="art-hero pag-hero-recorte">
     <canvas class="lienzo" aria-hidden="true"></canvas>
     <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-recorte hr-{recorte}" aria-hidden="true"><span class="hr-halo" data-d="10"></span><span class="hr-texto" data-d="-18">{texto_fig}</span><span class="hr-anillo" data-d="22"></span><img class="hr-figura" data-d="34" src="{r}assets/img/recortes/{recorte}.webp" alt=""></div>
     <div class="wrap art-hero-in">
       <nav class="migas" aria-label="Ruta"><a href="{r}index.html">Inicio</a><span>/</span><a href="{r}blog/">Blog</a><span>/</span><span>{esc(a.get("categoria", "Artículo"))}</span></nav>
-      <p class="eyebrow scramble">{esc(a.get("categoria", "Artículo"))}</p>
+      <p class="nl-edicion"><b>Newsletter KUNA</b><span>Edición N.º {a["edicion"]:02d}</span><span>{esc(a.get("categoria", "Artículo"))}</span></p>
       <h1 class="titulo-split">{esc(a["titulo"])}</h1>
       <p class="art-lead">{esc(a["descripcion"])}</p>
       <p class="art-datos"><span>Por {esc(a.get("autor", "Equipo KUNA"))}</span><time datetime="{a["fecha"]}">{fecha_larga(a["fecha"])}</time><span>{a["minutos"]} min de lectura</span></p>
     </div>
   </header>
-  <div class="wrap art-grid">
-    <aside class="art-indice" aria-label="En este artículo"><p>En este artículo</p><ol>{indice}</ol></aside>
+  <nav class="wrap nl-sumario reveal" aria-label="En esta edición"><p>En esta edición</p><ol>{indice}</ol></nav>
+  <div class="wrap art-grid nl-grid">
     <div class="art-cuerpo prosa">{a["html"]}
+      <div class="nl-compartir"><span>Comparte esta edición</span>
+        <a href="https://wa.me/?text={quote(a['titulo'] + ' ' + url)}" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(url)}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:?subject={quote(a['titulo'])}&amp;body={quote(url)}">Correo</a></div>
       <div class="art-cta">
         <p class="eyebrow">{u[1]} · {esc(u[2])}</p>
         <h2>¿Quieres llevar esto a tu empresa o proyecto?</h2>
@@ -444,7 +532,8 @@ def pagina_articulo(a, todos):
       </div>
     </div>
   </div>
-  {"<section class='wrap rel'><h2 class='reveal'>Sigue leyendo</h2><div class='posts'>" + rel + "</div></section>" if rel else ""}
+  <section class="wrap">{caja_suscripcion(r)}</section>
+  {"<section class='wrap rel'><h2 class='reveal'>Ediciones anteriores</h2><div class='posts'>" + rel + "</div></section>" if rel else ""}
 </article>"""
     ld = {"@type": "BlogPosting", "headline": a["titulo"], "description": a["descripcion"],
           "datePublished": a["fecha"], "dateModified": a.get("actualizado", a["fecha"]),
@@ -461,6 +550,54 @@ def pagina_articulo(a, todos):
                   jsonld=[ld, migas], og_tipo="article", clase="es-articulo")
 
 
+
+def correo_articulo(a):
+    """Versión de correo (HTML con tablas y estilos en línea, compatible con Gmail y Outlook)."""
+    u = UNIDAD_INFO.get(a.get("unidad", ""), UNIDADES[1])
+    img = u[0] if u[0] in ("consultoria", "produccion", "gestion") else "produccion"
+    url = f"{SITE_URL}/blog/{a['slug']}.html"
+    utm = "?utm_source=newsletter&utm_medium=email&utm_campaign=" + a["slug"]
+    F = "font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif;"
+    def p(t, extra=""):
+        return f'<p style="{F}margin:0 0 16px;font-size:16px;line-height:1.6;color:#2b3338;{extra}">{md_linea(t)}</p>'
+    claves = ""
+    if a["claves"]:
+        lis = "".join(f'<tr><td valign="top" style="{F}padding:0 10px 10px 0;color:#B08950;font-size:16px;font-weight:800">&#9679;</td><td style="{F}padding:0 0 10px;font-size:15px;line-height:1.5;color:#0A151B">{md_linea(c)}</td></tr>' for c in a["claves"])
+        claves = f'<tr><td style="padding:8px 40px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5EFE6;border-radius:14px"><tr><td style="padding:22px 24px"><p style="{F}margin:0 0 12px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:#B08950">Lo que debes saber</p><table role="presentation" cellpadding="0" cellspacing="0">{lis}</table></td></tr></table></td></tr>'
+    cifras = ""
+    if a["cifras"]:
+        celdas = "".join(f'<td width="{100 // len(a["cifras"])}%" valign="top" style="padding:0 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A151B;border-radius:12px"><tr><td style="{F}padding:18px 14px;text-align:center"><p style="{F}margin:0;font-size:30px;font-weight:800;color:#E9D3AE">{esc(v.strip())}</p><p style="{F}margin:6px 0 0;font-size:13px;line-height:1.4;color:#c9cdcf">{md_linea(t.strip())}</p></td></tr></table></td>' for v, t in a["cifras"][:3])
+        cifras = f'<tr><td style="padding:0 34px 26px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>{celdas}</tr></table></td></tr>'
+    secs = ""
+    for n, (tit, ancla, par) in enumerate(a["secciones"][:6], 1):
+        resumen = par if len(par) < 260 else par[:250].rsplit(" ", 1)[0] + "…"
+        secs += (f'<tr><td style="padding:0 40px 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e6e1d8"><tr>'
+                 f'<td width="54" valign="top" style="{F}padding:18px 0 0;font-size:22px;font-weight:800;color:#B08950">{n:02d}</td>'
+                 f'<td valign="top" style="padding:18px 0 0"><p style="{F}margin:0 0 6px;font-size:18px;font-weight:800;line-height:1.3;color:#0A151B">{md_linea(tit)}</p>'
+                 f'{p(resumen, "font-size:15px;margin:0 0 8px")}<a href="{url}{utm}#{ancla}" style="{F}font-size:14px;font-weight:700;color:#23535F;text-decoration:none">Leer esta sección &rarr;</a></td></tr></table></td></tr>')
+    return f"""<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>{esc(a["titulo"])} · Newsletter KUNA</title></head>
+<body style="margin:0;padding:0;background:#EDEAE4">
+<div style="display:none;max-height:0;overflow:hidden">{esc(a["descripcion"])}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDEAE4"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:18px;overflow:hidden">
+<tr><td style="background:#0A151B;padding:22px 40px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td><img src="{SITE_URL}/assets/img/correo/logo.png" width="56" alt="KUNA" style="display:block;border:0"></td>
+<td align="right" style="{F}font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#B08950;font-weight:700">Newsletter · Edición N.º {a["edicion"]:02d}</td></tr></table></td></tr>
+<tr><td><a href="{url}{utm}"><img src="{SITE_URL}/assets/img/correo/{img}.jpg" width="600" alt="" style="display:block;width:100%;height:auto;border:0"></a></td></tr>
+<tr><td style="padding:32px 40px 8px"><p style="{F}margin:0 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:#23535F">{esc(a.get("categoria", "Blog"))} · {a["minutos"]} min</p>
+<h1 style="{F}margin:0 0 14px;font-size:30px;line-height:1.15;color:#0A151B">{esc(a["titulo"])}</h1>
+{p(a["intro"] or a["descripcion"])}</td></tr>
+{claves}{cifras}{secs}
+<tr><td align="center" style="padding:10px 40px 36px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#B08950;border-radius:999px"><a href="{url}{utm}" style="{F}display:inline-block;padding:15px 30px;font-size:16px;font-weight:800;color:#0A151B;text-decoration:none">Leer la edición completa</a></td></tr></table></td></tr>
+<tr><td style="background:#23535F;padding:28px 40px"><p style="{F}margin:0 0 6px;font-size:20px;font-weight:800;color:#ffffff">¿Lo llevamos a tu empresa?</p>
+<p style="{F}margin:0 0 14px;font-size:15px;line-height:1.5;color:#dbe6e8">{esc(u[3])}.</p>
+<a href="{SITE_URL}/contacto.html{utm}&amp;unidad={u[0]}" style="{F}font-size:15px;font-weight:800;color:#E9D3AE;text-decoration:none">Hablemos &rarr;</a></td></tr>
+<tr><td style="padding:24px 40px;background:#0A151B"><p style="{F}margin:0 0 8px;font-size:12px;line-height:1.6;color:#9DA1A2">KUNA · Zipaquirá, Cundinamarca, Colombia · <a href="{SITE_URL}" style="color:#B08950">kunamedios.com</a></p>
+<p style="{F}margin:0;font-size:12px;line-height:1.6;color:#9DA1A2">Recibes este correo porque autorizaste a KUNA a enviarte su newsletter (Ley 1581 de 2012). <a href="{{{{ unsubscribe }}}}" style="color:#B08950">Darme de baja</a> · <a href="{url}" style="color:#B08950">Ver en el navegador</a></p></td></tr>
+</table></td></tr></table></body></html>"""
+
 def pagina_blog(arts):
     r = "../"
     filtros = '<button type="button" class="on" data-f="todo">Todo</button>' + "".join(
@@ -472,7 +609,7 @@ def pagina_blog(arts):
   <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap pag-hero-in">
     <p class="claqueta" aria-hidden="true">ESC. 07 · BLOG · TOMA 1</p>
-    <p class="eyebrow scramble">Blog de KUNA</p>
+    <p class="eyebrow scramble">Newsletter y blog de KUNA</p>
     <h1 class="titulo-split">Ideas para crear el futuro de tu marca, tu equipo y tu negocio.</h1>
     <p class="lead">Guías prácticas sobre producción audiovisual, cultura organizacional, gestión administrativa e inteligencia artificial para empresas en Colombia.</p>
   </div>
@@ -481,6 +618,7 @@ def pagina_blog(arts):
   <div class="wrap">
     <div class="filtros reveal" role="group" aria-label="Filtrar por unidad">{filtros}</div>
     <div class="posts posts-lista">{tarjetas}</div>
+    {caja_suscripcion(r)}
   </div>
 </section>"""
     ld = {"@type": "Blog", "name": "Blog de KUNA", "url": SITE_URL + "/blog/", "inLanguage": "es-CO",
@@ -535,6 +673,7 @@ def construir():
     generadas.append(("blog/", "0.8"))
     for a in arts:
         escribir(f"blog/{a['slug']}.html", pagina_articulo(a, arts))
+        escribir(f"newsletter/{a['slug']}.html", correo_articulo(a))
         generadas.append((f"blog/{a['slug']}.html", "0.7"))
     # Borrar artículos que ya no existen en la fuente
     validos = {f"{a['slug']}.html" for a in arts} | {"index.html"}
@@ -552,7 +691,7 @@ def construir():
              + "\n".join(urls) + "\n</urlset>\n")
 
     # robots.txt
-    escribir("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /intranet/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    escribir("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /intranet/\nDisallow: /newsletter/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 
     # feed.xml (RSS)
     items = "".join(

@@ -11,6 +11,19 @@ slug: outsourcing-administrativo-y-contable
 ---
 Las asociaciones, fundaciones y pequeñas empresas suelen tener el mismo dilema: necesitan orden administrativo y contable todos los días, pero no tienen el volumen ni el presupuesto para un equipo completo. El outsourcing es una respuesta: un aliado externo que hace ese trabajo con procesos, indicadores y soportes.
 
+::: claves Lo que debes saber
+- El outsourcing administrativo y contable le da orden diario a organizaciones que no justifican un equipo completo.
+- Cubre gestión documental, contabilidad operativa, tesorería, gobierno corporativo y convenios.
+- El contador sigue firmando; el servicio le entrega la información ordenada y a tiempo.
+- Se mide con indicadores: oportunidad, calidad, respuesta y soportes.
+:::
+
+::: cifras
+5 | frentes de trabajo que cubre el servicio
+5 | señales de que tu organización lo necesita
+4 | indicadores para medir el servicio
+:::
+
 ## ¿Qué incluye?
 
 Un servicio de apoyo administrativo y contable puede cubrir:
@@ -22,6 +35,10 @@ Un servicio de apoyo administrativo y contable puede cubrir:
 - **Convenios y proyectos:** legalización, informes de ejecución y relación con aliados.
 
 El contador sigue siendo quien firma y presenta. El servicio le entrega la información ordenada y a tiempo.
+
+::: cita Equipo KUNA
+El contador sigue siendo quien firma y presenta. Nuestro trabajo es que le llegue todo ordenado y a tiempo.
+:::
 
 ## ¿Cuándo conviene?
 
@@ -41,6 +58,10 @@ Un buen outsourcing se mide con indicadores claros, no con impresiones. Proponem
 - **Soportes:** porcentaje de tareas con evidencia aprobada.
 
 Con una bitácora y un tablero mensual, la organización sabe exactamente qué se hizo, cuándo y con qué soporte.
+
+::: tip Tip KUNA
+Pide desde el primer mes un tablero con los cuatro indicadores. Si no se puede medir, no se puede mejorar ni justificar ante la junta.
+:::
 
 ## El valor de sumar automatización
 

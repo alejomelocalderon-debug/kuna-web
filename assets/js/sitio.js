@@ -516,4 +516,20 @@ gl_FragColor=vec4(col,1.);}`;
       else window.open(wa(texto), '_blank', 'noopener');
     });
   }
+
+  /* Newsletter: barra de lectura y suscripción */
+  const prog = document.querySelector('.nl-progreso');
+  if (prog) {
+    const art = document.querySelector('.art-cuerpo');
+    const act = () => { const r = art.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * 0.4 - r.top) / r.height)); prog.style.setProperty('--p', p.toFixed(4)); };
+    addEventListener('scroll', act, { passive: true }); act();
+  }
+  document.querySelectorAll('[data-suscribir]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const correo = f.correo.value.trim(), aviso = f.querySelector('.nl-sus-aviso');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { aviso.textContent = 'Escribe un correo válido.'; f.correo.focus(); return; }
+    if (!f.acepto.checked) { aviso.textContent = 'Necesitamos tu autorización para enviarte el newsletter.'; return; }
+    aviso.textContent = '¡Listo! Abrimos tu correo para confirmar la suscripción.';
+    location.href = `mailto:${CORREO}?subject=${encodeURIComponent('Suscripción al newsletter KUNA')}&body=${encodeURIComponent('Hola KUNA, quiero recibir el newsletter en ' + correo + '. Autorizo el tratamiento de mis datos para este fin (Ley 1581 de 2012).')}`;
+  }));
 })();

@@ -11,6 +11,18 @@ slug: plan-de-comunicacion-interna-paso-a-paso
 ---
 En muchas empresas la comunicación interna funciona así: llega una noticia importante, alguien redacta un correo a última hora, se manda a "todos" y se da por comunicado. Semanas después aparece la frase de siempre: "a mí nadie me avisó". El problema casi nunca es la falta de mensajes, sino la falta de un plan que diga **qué** se comunica, **a quién**, **por dónde**, **cuándo** y **cómo se sabe si funcionó**.
 
+::: claves Lo que debes saber
+- Un plan de comunicación interna define qué se comunica, a quién, por dónde, cuándo y cómo se sabe si funcionó.
+- Empieza por escuchar: un diagnóstico corto vale más que un informe de cien páginas.
+- Los líderes son el primer canal: si ellos no entienden el mensaje, nadie más lo hará.
+:::
+
+::: cifras
+7 | pasos para armar tu plan
+8 | columnas de la plantilla
+8 a 12 | preguntas para la encuesta de diagnóstico
+:::
+
 Esta guía te lleva paso a paso para construir un plan de comunicación interna realista, pensado para empresas, cajas de compensación, asociaciones e instituciones en Colombia. Al final encuentras una plantilla que puedes copiar y llenar con tu equipo.
 
 ## Qué es un plan de comunicación interna (y qué no es)
@@ -18,6 +30,16 @@ Esta guía te lleva paso a paso para construir un plan de comunicación interna 
 Un plan de comunicación interna es un documento vivo que conecta los objetivos de la organización con lo que las personas necesitan saber, sentir y hacer. Ordena los mensajes, asigna responsables y define cómo se mide.
 
 **No es** un calendario de fechas especiales ni una lista de correos masivos. Tampoco es un manual que se guarda en una carpeta. Si el plan no cambia la forma en que la gente se entera de las cosas y conversa sobre ellas, no está cumpliendo su función.
+
+::: pasos
+**Diagnóstico:** escucha cómo circula hoy la información.
+**Objetivos:** que se puedan medir y le importen a la organización.
+**Públicos:** divide según lo que cada grupo necesita.
+**Mensajes:** coherencia, el porqué y la emoción.
+**Canales:** elige los que tu gente sí usa.
+**Calendario y responsables:** quién produce, quién aprueba y cuándo sale.
+**Medición:** aprende y ajusta cada trimestre.
+:::
 
 ## Paso 1. Escucha antes de hablar: el diagnóstico
 
@@ -73,6 +95,12 @@ No se trata de abrir más canales, sino de usar bien los que la gente ya utiliza
 
 Define un canal "oficial" para cada tipo de información. Así se reduce el ruido de los rumores.
 
+::: grafico Ejemplo de calendario: acciones de comunicación por mes en un primer trimestre | Ejemplo de plantilla para un plan nuevo; ajústalo a la realidad de tu empresa.
+Mes 1 · diagnóstico y lanzamiento | 3
+Mes 2 · campaña principal | 6
+Mes 3 · refuerzo y medición | 4
+:::
+
 ## Paso 6. Arma el calendario y asigna responsables
 
 Ordena las acciones en un calendario mensual o trimestral. Incluye fechas fijas (cierres, temporadas, aniversarios, fin de año) y deja espacio para lo imprevisto. Para cada acción define:
@@ -94,6 +122,10 @@ Sin medición, el plan se vuelve rutina. Algunos indicadores sencillos:
 - **Cambio**: el indicador del objetivo original (reportes de seguridad, adopción de un sistema, menos consultas repetidas).
 
 Revisa los resultados cada trimestre y ajusta canales, frecuencia y formatos.
+
+::: cita Equipo KUNA
+"Todos los colaboradores" no es un público.
+:::
 
 ## Plantilla de plan de comunicación interna
 

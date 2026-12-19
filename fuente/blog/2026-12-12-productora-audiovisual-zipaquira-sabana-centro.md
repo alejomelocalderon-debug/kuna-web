@@ -10,6 +10,18 @@ slug: productora-audiovisual-zipaquira-sabana-centro
 ---
 Si tienes una empresa, una marca, un evento o una canción en Zipaquirá, Chía, Cajicá, Tocancipá o cualquier municipio de Sabana Centro, ya no necesitas ir hasta Bogotá para encontrar quién te grabe. En KUNA somos una casa de producción audiovisual, gráfica y de eventos con base en Zipaquirá, y producimos desde 2017. En esta guía te contamos qué hace una productora, qué servicios ofrecemos y, sobre todo, qué preparar para pedir una cotización clara.
 
+::: claves Lo que debes saber
+- En Sabana Centro ya no tienes que ir hasta Bogotá para producir tu video, tu campaña o tu videoclip.
+- Una productora se hace cargo del proyecto completo: desarrollo, preproducción, rodaje, postproducción y entrega.
+- Para cotizar sin sorpresas, llega con objetivo, público, formato, fecha y referencias claras.
+:::
+
+::: cifras
+5 | etapas de un proyecto audiovisual completo
+10 | servicios bajo un mismo techo
+9 | datos para cotizar tu video sin sorpresas
+:::
+
 ## Qué hace una productora audiovisual (y qué no)
 
 Una productora no es solo "alguien con una cámara". Es un equipo que se hace cargo del proyecto completo, desde la idea hasta la entrega final en cada formato. Eso incluye:
@@ -48,6 +60,10 @@ Sabana Centro reúne once municipios de Cundinamarca: Cajicá, Chía, Cogua, Cot
 - **Reuniones presenciales fáciles:** un scouting o una prueba de cámara no exige un día entero de viaje.
 - **Cobertura más amplia cuando hace falta:** producimos en Sabana Centro, en Bogotá y en cualquier parte de Colombia según el proyecto.
 
+::: cita Equipo KUNA
+Antes de hablar de cámaras, hablamos de para qué es el video, a quién le habla y dónde se va a ver.
+:::
+
 ## Locaciones y permisos: lo que debes saber
 
 Muchos proyectos quieren grabar en lugares emblemáticos. Algunos requieren autorización previa:
@@ -85,6 +101,10 @@ Cuando recibas una cotización, revisa que diga claramente:
 - Cuántas rondas de ajustes incluye la edición.
 - Quién gestiona permisos, música y derechos de imagen.
 - Fechas de entrega de cada etapa.
+
+::: tip Tip KUNA
+Graba en un solo día varias piezas para redes, o aprovecha el material de un evento para tu video institucional. Así tu presupuesto rinde más.
+:::
 
 ## Algunos proyectos que hemos producido
 

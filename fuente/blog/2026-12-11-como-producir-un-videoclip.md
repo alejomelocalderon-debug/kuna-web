@@ -11,6 +11,18 @@ slug: como-producir-un-videoclip-en-colombia
 ---
 Un videoclip ya no es un lujo: es la carta de presentación de una canción. Es lo que la gente comparte, lo que el algoritmo empuja y lo que un programador de festival revisa antes de escucharte. Esta guía resume cómo trabajamos un videoclip en KUNA, de la idea al estreno, para que llegues preparado a tu próxima producción.
 
+::: claves Lo que debes saber
+- Un videoclip empieza por el concepto: qué debe sentir quien lo ve, si hay historia o performance y dónde se va a ver.
+- El costo depende de cuatro variables: días de rodaje, locaciones, equipo humano y postproducción.
+- La preproducción es la etapa que más dinero ahorra.
+:::
+
+::: cifras
+3 | preguntas antes de pensar en la cámara
+4 | variables que definen el presupuesto
+6 | etapas, del concepto al estreno
+:::
+
 ## 1. Empieza por el concepto, no por la cámara
 
 El error más común es pensar primero en el equipo técnico. Lo primero es responder tres preguntas:
@@ -32,6 +44,14 @@ El costo de un videoclip depende sobre todo de cuatro variables:
 
 Un buen productor no te dice que no: te propone alternativas para que la idea quepa en tu presupuesto sin perder fuerza.
 
+::: grafico Ejemplo: cómo se reparte el tiempo en un videoclip sencillo (semanas) | Ejemplo orientativo para un videoclip de un día de rodaje; cada proyecto cambia según su alcance.
+Concepto y tratamiento | 1
+Preproducción | 2
+Rodaje | 0.5 | 1 día
+Postproducción | 2
+Estreno y piezas para redes | 1
+:::
+
 ## 3. Preproducción: el rodaje se gana antes de grabar
 
 La preproducción es la etapa que más dinero ahorra. Incluye:
@@ -43,6 +63,10 @@ La preproducción es la etapa que más dinero ahorra. Incluye:
 - Plan de rodaje hora por hora.
 
 Si la canción tiene coreografía o playback, ensaya con la pista. En el set no hay tiempo para aprender la letra.
+
+::: cita Equipo KUNA
+El rodaje se gana antes de grabar.
+:::
 
 ## 4. El día del rodaje
 

@@ -11,6 +11,18 @@ slug: bienestar-laboral-con-las-artes
 ---
 Muchos planes de bienestar se quedan en la lista de chequeo: la torta del mes, la integración de fin de año y alguna pausa activa. Cumplen, pero no transforman. Las artes cambian esa ecuación porque involucran a las personas con el cuerpo, la voz y las emociones. Aquí van ocho ideas que hemos visto funcionar.
 
+::: claves Lo que debes saber
+- Las artes convierten el bienestar en experiencia: la gente participa, no solo asiste.
+- Teatro, música, video y puesta en escena sirven para comunicación, convivencia, inducción y reconocimiento.
+- Un plan de bienestar también se mide: participación, satisfacción, clima, rotación y ausentismo.
+:::
+
+::: cifras
+8 | ideas para llevar las artes a tu plan de bienestar
+5 min | basta para una pausa activa artística
+1 | plan anual con pocas actividades bien hechas
+:::
+
 ## 1. Talleres de teatro para la comunicación
 
 El teatro entrena la escucha, la presencia y la expresión. En un taller corto los equipos practican conversaciones difíciles, retroalimentación y trabajo en equipo en un espacio seguro y divertido.
@@ -27,6 +39,10 @@ Cambia la rutina de estiramientos por cinco minutos de ritmo, respiración guiad
 
 Cantar en grupo genera pertenencia como pocas actividades. Un ensamble que se presenta en un evento de fin de año se convierte en orgullo colectivo.
 
+::: cita Equipo KUNA
+Los nuevos colaboradores recuerdan lo que viven, no lo que leen.
+:::
+
 ## 5. Historias de la gente, en video
 
 Graba cápsulas cortas en las que los colaboradores cuentan su historia, su oficio o un logro. Es contenido de comunicación interna, reconocimiento y marca empleadora al mismo tiempo.
@@ -42,6 +58,10 @@ En lugar de una presentación larga, la cultura y los valores se presentan con d
 ## 8. Medir lo que pasa
 
 Un plan de bienestar también se mide: participación, satisfacción, percepción de clima y cambios en indicadores como rotación o ausentismo. Medir permite justificar la inversión y mejorar cada año.
+
+::: tip Tip KUNA
+Empieza con una sola actividad piloto en un área y mide participación y satisfacción. Con esos datos es más fácil conseguir presupuesto para el resto del año.
+:::
 
 ## ¿Cómo empezar?
 
