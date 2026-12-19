@@ -113,7 +113,7 @@ Desde 2017 hemos sumado ficción, documental, eventos y diseño. Algunos ejemplo
 - **Lo que guarda el monte:** cortometraje ganador de la convocatoria MINTIC Historias del Cambio 2026, con emisión en Telecafé.
 - **Corazones en Vertical:** serie de 60 microdramas verticales en tres historias, pensada para el celular.
 - **Premios Bravo 2026:** entrevistas a las maestras y maestros homenajeados, backstage de la ceremonia y coordinación administrativa.
-- **Alba Laila** (largometraje, 2021), **La Brújula Dorada** (documental, 2024) y **Semillas** (documental, 2025).
+- **Alba Layla** (largometraje, 2021), los documentales **La Brújula Dorada**, **Colombia Soñada**, **Guardianes del Neusa** y **Semillas del Páramo**, y cortometrajes como **La Araña** y **El Grito de las Gallinas**.
 - **Identidad de marca KUNA:** logosímbolo del oso andino, paleta, tipografía y manual de marca.
 
 Si estás pensando en un videoclip, te puede servir nuestra guía [Cómo producir un videoclip en Colombia](como-producir-un-videoclip-en-colombia.html).

@@ -341,6 +341,8 @@ gl_FragColor=vec4(col,1.);}`;
         $('.pn-t', pant).textContent = d.dataset.t;
         $('.pn-p', pant).textContent = $('p', d).textContent;
         $('.pn-icono', pant).innerHTML = $('svg', d).outerHTML;
+        const rimg = $('.pn-recorte img', pant);
+        if (rimg && d.dataset.r) { rimg.src = `${raiz}assets/img/recortes/${d.dataset.r}.webp`; rimg.parentNode.classList.remove('entra'); void rimg.offsetWidth; rimg.parentNode.classList.add('entra'); }
         $('.pn-marca', pant).textContent = String(i + 1).padStart(2, '0');
         $('.pn-contador b', pant).textContent = String(i + 1).padStart(2, '0');
       };
@@ -489,6 +491,13 @@ gl_FragColor=vec4(col,1.);}`;
       modal(`${media}<div class="modal-txt"><p class="eyebrow">${$('.pc-cat', c).textContent}</p><h3>${$('.pc-t', c).textContent}</h3>${$('.pc-cli', c) ? `<p class="modal-cli">${$('.pc-cli', c).textContent}</p>` : ''}${$('.pc-detalle', c).innerHTML}</div>`);
     });
   });
+
+  /* ---------- Recortes flotantes: parallax al hacer scroll ---------- */
+  const flotas = $$('.flota');
+  if (flotas.length && !reducido) {
+    const mover = () => flotas.forEach((f) => { const r = f.parentNode.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; f.style.setProperty('--fy', (p * 90).toFixed(1) + 'px'); });
+    addEventListener('scroll', mover, { passive: true }); mover();
+  }
   /* ---------- Organigrama ---------- */
   const organi = $('.organi');
   if (organi) {

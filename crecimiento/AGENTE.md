@@ -48,12 +48,9 @@ lo que KUNA hace, lleguen al sitio y escriban por WhatsApp o desde **Contáctano
   emisión en Telecafé), Corazones en Vertical (60 microdramas verticales), Premios Bravo 2026
   (entrevistas, backstage y coordinación administrativa), Zipa Lo Tiene (chatbot con IA), bot de
   servicios de la Asociación Colombiana de Actrices y Actores, FleetOS (gestión de flotas de carga), identidad de marca KUNA.
-- Proyectos y clientes (página Proyectos): Premios Bravo, Asociación Colombiana de Actrices y Actores (ACA), Solvexa, Brinsa,
-  FleetOS (app de control y legalización de viajes de conductores de carga y pasajeros), KUERPO AI (plan mensual de
-  bienestar con IA), Atajo IA (kit de IA para restaurantes) y Zipa Lo Tiene.
-- Filmografía (año, título, formato si se conoce): 2017 Bloody Love, 2017 iPhone Blood, 2018 Imitador de Aves,
-  2019 Google Rock (musical), 2021 Alba Laila (largometraje), 2021 Futuro, 2024 La Brújula Dorada (documental),
-  2025 Semillas (documental), 2025 La Araña, 2025 El Grito de las Gallinas. No inventes sinopsis de estas obras.
+- Proyectos: ya no hay página Proyectos en el menú. Están en cada unidad (consultoria.html#proyectos, produccion.html#proyectos, gestion.html#proyectos) y salen de fuente/proyectos.json, que es la fuente oficial de títulos, años y clientes. Si Alejo comparte un enlace de YouTube para un proyecto, ponlo en el campo "youtube" de ese proyecto.
+- Clientes: Solvexa, Brinsa (con S), Decathlon, ACA, Premios Bravo, ECO (sindicato de guionistas), Colegio Colombo Hispano, Gimnasio Steve Jobs, San Loreto, Olympus y Liga de Cundinamarca de Fútbol Americano.
+- Títulos exactos: Alba Layla (con Y), Emothionarium, Blurry Love, Lo que guarda el monte (ganador MinTIC Historias del Cambio). No inventes sinopsis de estas obras.
 - Alejandro Melo ha sido jurado de los Premios India Catalina, de los Premios Bravo y de los festivales de teatro del SENA en Bogotá.
 
 - Página KUNA con Propósito (proposito.html): responsabilidad social; cada proyecto destina una parte a fundaciones, medio ambiente y nuevos talentos. Enlazarla en artículos sobre impacto, comunidad o sostenibilidad. No inventar cifras de impacto.
