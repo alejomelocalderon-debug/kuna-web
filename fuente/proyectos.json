@@ -45,12 +45,24 @@
   {
    "unidad": "consultoria",
    "categoria": "Comunicación corporativa",
-   "titulo": "Logro de metas financieras",
+   "titulo": "Meta de ventas",
    "cliente": "Brinsa",
-   "desc": "Comunicación corporativa para acompañar y celebrar el logro de las metas financieras de Brinsa.",
+   "desc": "Comunicación corporativa para acompañar y celebrar la meta de ventas de Brinsa.",
    "logo": "https://www.brinsa.com.co/sites/default/files/Brinsa_Full-color_127%20x%2040%20p%C3%ADxeles_1.png",
    "fondo": "fo-brinsa",
-   "youtube": ""
+   "youtube": "https://youtu.be/3RS8pd-_3c0",
+   "anio": "2023"
+  },
+  {
+   "unidad": "consultoria",
+   "categoria": "Cultura organizacional",
+   "titulo": "Plan de reconocimiento",
+   "cliente": "Brinsa",
+   "anio": "2023",
+   "desc": "Pieza audiovisual del plan de reconocimiento a los colaboradores de Brinsa.",
+   "logo": "https://www.brinsa.com.co/sites/default/files/Brinsa_Full-color_127%20x%2040%20p%C3%ADxeles_1.png",
+   "fondo": "fo-brinsa",
+   "youtube": "https://youtu.be/lkbiyqbVvzI"
   },
   {
    "unidad": "consultoria",
@@ -83,20 +95,22 @@
   {
    "unidad": "produccion",
    "categoria": "Corporativo y comercial",
-   "titulo": "Video corporativo Decathlon",
+   "titulo": "Comercial Decathlon",
    "cliente": "Decathlon",
-   "desc": "Video de comunicación corporativa para la marca deportiva Decathlon.",
+   "desc": "Comercial para la marca deportiva Decathlon.",
    "fondo": "fo-decathlon",
-   "youtube": ""
+   "youtube": "https://youtu.be/01nDkzU8Wo0",
+   "anio": "2023"
   },
   {
    "unidad": "produccion",
    "categoria": "Corporativo y comercial",
-   "titulo": "Comercial San Loreto",
-   "cliente": "San Loreto",
-   "desc": "Comercial para San Loreto.",
+   "titulo": "Comercial Pastelería San Loretto",
+   "cliente": "Pastelería San Loretto",
+   "desc": "Comercial y B-roll de producto para Pastelería San Loretto.",
    "fondo": "fo-2",
-   "youtube": ""
+   "youtube": "https://youtu.be/_eURWTv9gjg",
+   "anio": "2022"
   },
   {
    "unidad": "produccion",
@@ -111,10 +125,11 @@
    "unidad": "produccion",
    "categoria": "Corporativo y comercial",
    "titulo": "Programa de prepensionados",
-   "cliente": "",
-   "desc": "Video del programa de prepensionados.",
+   "cliente": "Brinsa",
+   "desc": "Video del programa de prepensionados de Brinsa.",
    "fondo": "fo-6",
-   "youtube": ""
+   "youtube": "https://youtu.be/CpVZ4rqOLDo",
+   "anio": "2023"
   },
   {
    "unidad": "produccion",
@@ -156,11 +171,11 @@
   {
    "unidad": "produccion",
    "categoria": "Cortometraje",
-   "titulo": "Blurry Love",
+   "titulo": "Bloody Love",
    "anio": "2017",
    "desc": "Cortometraje.",
    "fondo": "fo-1",
-   "youtube": ""
+   "youtube": "https://youtu.be/39Lxv47wVTU"
   },
   {
    "unidad": "produccion",
@@ -178,7 +193,7 @@
    "anio": "2018",
    "desc": "Cortometraje.",
    "fondo": "fo-3",
-   "youtube": ""
+   "youtube": "https://youtu.be/OdLjlKmnAzU"
   },
   {
    "unidad": "produccion",
@@ -205,16 +220,16 @@
    "anio": "2021",
    "desc": "Cortometraje.",
    "fondo": "fo-6",
-   "youtube": ""
+   "youtube": "https://youtu.be/dDigaR57uY8"
   },
   {
    "unidad": "produccion",
    "categoria": "Cortometraje",
    "titulo": "La Araña",
-   "anio": "2024",
+   "anio": "2025",
    "desc": "Cortometraje.",
    "fondo": "fo-7",
-   "youtube": ""
+   "youtube": "https://youtu.be/ooY-mXHFjUk"
   },
   {
    "unidad": "produccion",
@@ -223,7 +238,7 @@
    "anio": "2025",
    "desc": "Cortometraje.",
    "fondo": "fo-8",
-   "youtube": ""
+   "youtube": "https://youtu.be/9SdBdjikivU"
   },
   {
    "unidad": "produccion",
@@ -413,7 +428,7 @@
    "logo": ""
   },
   {
-   "nombre": "San Loreto",
+   "nombre": "Pastelería San Loretto",
    "logo": ""
   },
   {
@@ -424,5 +439,6 @@
    "nombre": "Liga de Cundinamarca de Fútbol Americano",
    "logo": ""
   }
- ]
+ ],
+ "canal_youtube": "https://www.youtube.com/@KUNAMEDIOS"
 }

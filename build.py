@@ -424,6 +424,7 @@ def pagina(*, cuerpo, titulo, descripcion, ruta, activo, r, tono="petroleo", jso
       <h2>Contacto</h2>
       <a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp {TELEFONO}</a>
       <a href="mailto:{CORREO}">{CORREO}</a>
+      <a href="https://www.youtube.com/@KUNAMEDIOS" target="_blank" rel="noopener">YouTube · @KUNAMEDIOS</a>
       <p>{CIUDAD}, {REGION} · Colombia</p>
     </div>
   </div>
@@ -496,7 +497,8 @@ def proyectos_html(unidad, r):
             f'<div class="pc-detalle" hidden><p>{esc(p["desc"])}</p></div></article>')
     return (f'<div class="filtros reveal" role="group" aria-label="Filtrar proyectos" data-filtro-grupo="#pc-{unidad}">{filtros}</div>'
             f'<div class="pcards" id="pc-{unidad}">{"".join(tarjetas)}</div>'
-            '<p class="pc-nota reveal">Pasa el cursor sobre un proyecto con ▶ para ver un adelanto; haz clic para verlo con sonido.</p>')
+            '<p class="pc-nota reveal">Pasa el cursor sobre un proyecto con ▶ para ver un adelanto; haz clic para verlo con sonido. '
+            '<a href="https://www.youtube.com/@KUNAMEDIOS" target="_blank" rel="noopener">Ver todos en nuestro canal de YouTube →</a></p>')
 
 
 def clientes_html():
