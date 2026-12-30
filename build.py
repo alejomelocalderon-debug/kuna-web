@@ -50,6 +50,7 @@ UNIDADES = [
     ("consultoria", "01", "Consultoría organizacional", "Comunicación corporativa, cultura y bienestar laboral", "consultoria.html"),
     ("produccion", "02", "Producción audiovisual", "Cine, video, fotografía, diseño, animación, redes, teatro y eventos", "produccion.html"),
     ("gestion", "03", "Gestión e inteligencia artificial", "Apoyo administrativo y contable, automatización e IA", "gestion.html"),
+    ("productos", "04", "Productos digitales", "Nuestras propias apps y plataformas: KUERPO, Atajo IA y FleetOS", "productos.html"),
 ]
 
 # Fotos libres de Unsplash (se cargan desde su CDN). Usar en páginas como {{FOTO:clave}} o {{FOTO:clave:800}}
@@ -70,7 +71,7 @@ FOTOS = {
     "estudio_musica": "1598488035139-bdbb2231ce04", "equipo_mesa": "1622675363311-3e1904dc1885",
     "equipo_charla": "1630487656049-6db93a53a7e9",
 }
-FOTO_UNIDAD = {"consultoria": "taller_postits", "produccion": "cine_set", "gestion": "datos_laptop"}
+FOTO_UNIDAD = {"consultoria": "taller_postits", "produccion": "cine_set", "gestion": "datos_laptop", "productos": "redes_manos"}
 
 
 def foto(clave, ancho=1600):
@@ -501,6 +502,46 @@ def proyectos_html(unidad, r):
             '<a href="https://www.youtube.com/@KUNAMEDIOS" target="_blank" rel="noopener">Ver todos en nuestro canal de YouTube →</a></p>')
 
 
+def leer_productos():
+    return json.loads(leer(os.path.join(FUENTE, "productos.json")))["productos"]
+
+
+def aparatos_html(r):
+    """Pantallas reales de los productos, en profundidad (portada y tarjeta de la unidad)."""
+    capas = {"atajo": 14, "fleetos": 26, "kuerpo": 40}
+    return "".join(
+        f'<span class="ap ap-{p["id"]} ap-{p["formato"]}" data-d="{capas.get(p["id"], 20)}"><img src="{r}{p["pantalla"]}" alt=""></span>'
+        for p in leer_productos())
+
+
+def productos_html(r):
+    """Una franja por producto, con el color de su propia marca (fuente/productos.json)."""
+    franjas = []
+    for p in leer_productos():
+        nombre = esc(p["nombre"])
+        # Solo logos oficiales: mientras no haya archivo, va el nombre en texto.
+        marca = f'<h2 class="prod-marca"><img src="{r}{p["logo"]}" alt="{nombre}"></h2>' if p.get("logo") else f'<h2 class="prod-marca">{nombre}</h2>'
+        if p.get("logo") and p.get("icono"):
+            marca = f'<h2 class="prod-marca prod-marca-icono"><img src="{r}{p["logo"]}" alt="">{nombre}</h2>'
+        if p.get("url"):
+            boton = f'<a class="btn btn-xl prod-btn" href="{esc(p["url"])}" target="_blank" rel="noopener"><span>Ir a {nombre}</span></a>'
+        else:
+            boton = f'<a class="btn btn-xl prod-btn" href="{r}contacto.html?unidad=productos"><span>Pregúntanos por {nombre}</span></a>'
+        puntos = "".join(f"<li>{esc(x)}</li>" for x in p["puntos"])
+        if p.get("video"):
+            media = f'<video src="{r}{p["video"]}" poster="{r}{p["poster"]}" muted loop playsinline preload="none" data-prod-video aria-hidden="true"></video>'
+        else:
+            media = f'<img src="{r}{p.get("imagen") or p["pantalla"]}" alt="Pantalla de {nombre}" loading="lazy">'
+        extra = f'<span class="ap ap-movil prod-movil"><img src="{r}{p["pantalla"]}" alt="" loading="lazy"></span>' if p["formato"] == "movil" and not p.get("video") else ""
+        c = p["colores"]
+        franjas.append(
+            f'<section class="prod" id="{p["id"]}" style="--pf:{c["fondo"]};--pt:{c["texto"]};--pa:{c["acento"]};--pb:{c["boton_texto"]}">'
+            f'<div class="wrap prod-in"><div class="prod-txt">{marca}<p class="prod-linea">{esc(p["linea"])}</p>'
+            f'<p class="prod-desc">{esc(p["desc"])}</p><ul class="prod-puntos">{puntos}</ul>{boton}</div>'
+            f'<div class="prod-vis reveal"><span class="prod-pantalla">{media}</span>{extra}</div></div></section>')
+    return "".join(franjas)
+
+
 def clientes_html():
     cl = leer_proyectos().get("clientes", [])
     def item(c):
@@ -676,7 +717,7 @@ def correo_articulo(a):
 def pagina_blog(arts):
     r = "../"
     filtros = '<button type="button" class="on" data-f="todo">Todo</button>' + "".join(
-        f'<button type="button" data-f="{u[0]}">{esc(u[2])}</button>' for u in UNIDADES)
+        f'<button type="button" data-f="{u[0]}">{esc(u[2])}</button>' for u in UNIDADES if any(a.get("unidad") == u[0] for a in arts))
     tarjetas = "".join(tarjeta_articulo(a, r) for a in arts)
     cuerpo = f"""
 <section class="pag-hero pag-hero-recorte">
@@ -724,6 +765,10 @@ def construir():
         ultimos = "".join(tarjeta_articulo(a, r) for a in arts[: int(datos.get("posts", 3))])
         cuerpo = poner_fotos(cuerpo.replace("{{R}}", r).replace("{{BLOG_ULTIMOS}}", ultimos))
         cuerpo = re.sub(r"\{\{PROYECTOS:(\w+)\}\}", lambda m: proyectos_html(m.group(1), r), cuerpo)
+        if "{{PRODUCTOS}}" in cuerpo:
+            cuerpo = cuerpo.replace("{{PRODUCTOS}}", productos_html(r))
+        if "{{APARATOS}}" in cuerpo:
+            cuerpo = cuerpo.replace("{{APARATOS}}", aparatos_html(r))
         if "{{CLIENTES}}" in cuerpo:
             cuerpo = cuerpo.replace("{{CLIENTES}}", clientes_html())
         if "{{MAPA}}" in cuerpo:
@@ -783,10 +828,11 @@ def construir():
 
     # llms.txt (resumen para buscadores con IA)
     lineas = [f"# KUNA — {ESLOGAN}", "",
-              f"> KUNA es una empresa de {CIUDAD} ({REGION}, Colombia) con tres unidades de negocio: consultoría organizacional "
+              f"> KUNA es una empresa de {CIUDAD} ({REGION}, Colombia) con cuatro unidades de negocio: consultoría organizacional "
               "(comunicación corporativa, cultura organizacional y bienestar laboral), producción audiovisual (videoclips, "
-              "largometrajes, cortometrajes, documentales, series y contenido de marca) y gestión administrativa y contable "
-              "con automatización e inteligencia artificial para negocios.", "",
+              "largometrajes, cortometrajes, documentales, series y contenido de marca), gestión administrativa y contable "
+              "con automatización e inteligencia artificial para negocios, y productos digitales propios "
+              f"({', '.join(p['nombre'] for p in leer_productos())}).", "",
               f"Contacto: WhatsApp {TELEFONO} · {CORREO}", "", "## Páginas"]
     for clave, texto, href in MENU:
         if href:

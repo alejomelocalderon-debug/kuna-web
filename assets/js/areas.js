@@ -28,7 +28,7 @@
       h: [['Repositorios', 'GitHub de KUNA'], ['Automatizaciones', 'Flujos y bots activos'], ['Tableros de datos', 'Indicadores de clientes'], ['Soporte', 'Incidentes y mejoras']],
       tareas: ['Revisar el estado de los bots de WhatsApp', 'Atender las incidencias abiertas', 'Actualizar el tablero de indicadores', 'Documentar el cambio en el repositorio'],
       flujo: ['Solicitud', 'Análisis', 'Desarrollo', 'Pruebas', 'Producción'] },
-    ventas: { t: 'Ventas', f: 'Tu embudo comercial: prospectos, propuestas y cierres de las tres unidades.', r: 'equipo', c: '#D9822B',
+    ventas: { t: 'Ventas', f: 'Tu embudo comercial: prospectos, propuestas y cierres de todas las unidades.', r: 'equipo', c: '#D9822B',
       h: [['Prospectos', 'Empresas por contactar'], ['Propuestas', 'Enviadas y en negociación'], ['Portafolio', 'Servicios y precios de KUNA'], ['Seguimientos', 'Llamadas y reuniones de hoy']],
       tareas: ['Contactar a los prospectos nuevos', 'Enviar la propuesta pendiente', 'Hacer seguimiento a las negociaciones', 'Registrar los resultados en el embudo'],
       flujo: ['Prospecto', 'Contacto', 'Reunión', 'Propuesta', 'Negociación', 'Cierre'] },
