@@ -82,7 +82,7 @@
       { id: 3, nombre: 'Cierre administrativo Premios Bravo', cliente: 'ACA', linea: 'Soporte administrativo', responsable_id: 'c1', estado: 'en_curso', prioridad: 'alta', inicio: isoD(d(-20)), entrega: isoD(d(-1)), progreso: 40, descripcion: 'Legalización de convenios y relación de gastos.' },
       { id: 4, nombre: 'Reel de marca KUNA 2027', cliente: 'KUNA', linea: 'Producción audiovisual', responsable_id: 'c2', estado: 'por_iniciar', prioridad: 'media', inicio: isoD(d(5)), entrega: isoD(d(30)), progreso: 0, descripcion: 'Reel con lo mejor del año para el sitio web.' },
       { id: 6, nombre: 'Cierre contable de diciembre', cliente: 'KUNA', linea: 'Soporte administrativo', responsable_id: 'c5', estado: 'en_curso', prioridad: 'alta', inicio: isoD(d(-6)), entrega: isoD(d(6)), progreso: 35, descripcion: 'Causaciones, conciliaciones, retenciones y estados financieros del mes en Siigo.' },
-      { id: 7, nombre: 'Tablero de indicadores FleetOS', cliente: 'FleetOS', linea: 'Tecnología', responsable_id: 'c6', estado: 'en_curso', prioridad: 'media', inicio: isoD(d(-9)), entrega: isoD(d(8)), progreso: 60, descripcion: 'Tablero de viajes, anticipos y legalizaciones con alertas automáticas.' },
+      { id: 7, nombre: 'Tablero de indicadores Trukango', cliente: 'Trukango', linea: 'Tecnología', responsable_id: 'c6', estado: 'en_curso', prioridad: 'media', inicio: isoD(d(-9)), entrega: isoD(d(8)), progreso: 60, descripcion: 'Tablero de viajes, anticipos y legalizaciones con alertas automáticas.' },
       { id: 8, nombre: 'Propuestas comerciales 2027', cliente: 'KUNA', linea: 'Comercial', responsable_id: 'c7', estado: 'en_curso', prioridad: 'alta', inicio: isoD(d(-5)), entrega: isoD(d(10)), progreso: 30, descripcion: 'Propuestas para cajas de compensación, colegios y empresas de Sabana Centro.' },
       { id: 9, nombre: 'Lanzamiento del newsletter KUNA', cliente: 'KUNA', linea: 'Marketing', responsable_id: 'c8', estado: 'en_curso', prioridad: 'alta', inicio: isoD(d(-3)), entrega: isoD(d(12)), progreso: 45, descripcion: 'Lista con autorización, formulario de suscripción y primera edición por correo.' },
       { id: 5, nombre: 'Manual de marca KUNA', cliente: 'KUNA', linea: 'Diseño', responsable_id: 'c2', estado: 'entregado', prioridad: 'baja', inicio: isoD(d(-60)), entrega: isoD(d(-30)), progreso: 100, descripcion: 'Identidad, paleta, tipografías y aplicaciones.' }
@@ -95,7 +95,7 @@
       { id: 15, persona_id: 'c3', proyecto_id: 2, cliente: 'Zipa Lo Tiene', titulo: 'Piezas finales en alta', vence: isoD(d(2)) },
       { id: 16, persona_id: 'c4', proyecto_id: 6, cliente: 'KUNA', titulo: 'Causación de facturas de proveedores', vence: isoD(d(1)) },
       { id: 17, persona_id: 'c5', proyecto_id: 6, cliente: 'KUNA', titulo: 'Estados financieros de diciembre', vence: isoD(d(6)) },
-      { id: 18, persona_id: 'c6', proyecto_id: 7, cliente: 'FleetOS', titulo: 'Alertas de anticipos sin legalizar', vence: isoD(d(4)) },
+      { id: 18, persona_id: 'c6', proyecto_id: 7, cliente: 'Trukango', titulo: 'Alertas de anticipos sin legalizar', vence: isoD(d(4)) },
       { id: 19, persona_id: 'c7', proyecto_id: 8, cliente: 'KUNA', titulo: 'Propuesta para caja de compensación', vence: isoD(d(3)) },
       { id: 20, persona_id: 'c8', proyecto_id: 9, cliente: 'KUNA', titulo: 'Formulario de suscripción y primera edición', vence: isoD(d(5)) }
     ];

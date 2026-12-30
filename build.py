@@ -50,7 +50,7 @@ UNIDADES = [
     ("consultoria", "01", "Consultoría organizacional", "Comunicación corporativa, cultura y bienestar laboral", "consultoria.html"),
     ("produccion", "02", "Producción audiovisual", "Cine, video, fotografía, diseño, animación, redes, teatro y eventos", "produccion.html"),
     ("gestion", "03", "Gestión e inteligencia artificial", "Apoyo administrativo y contable, automatización e IA", "gestion.html"),
-    ("productos", "04", "Productos digitales", "Nuestras propias apps y plataformas: KUERPO, Atajo IA y FleetOS", "productos.html"),
+    ("productos", "04", "Productos digitales", "Nuestras propias apps y plataformas: KUERPO, Atajo IA y Trukango", "productos.html"),
 ]
 
 # Fotos libres de Unsplash (se cargan desde su CDN). Usar en páginas como {{FOTO:clave}} o {{FOTO:clave:800}}
@@ -508,7 +508,7 @@ def leer_productos():
 
 def aparatos_html(r):
     """Pantallas reales de los productos, en profundidad (portada y tarjeta de la unidad)."""
-    capas = {"atajo": 14, "fleetos": 26, "kuerpo": 40}
+    capas = {"atajo": 14, "trukango": 26, "kuerpo": 40}
     return "".join(
         f'<span class="ap ap-{p["id"]} ap-{p["formato"]}" data-d="{capas.get(p["id"], 20)}"><img src="{r}{p["pantalla"]}" alt=""></span>'
         for p in leer_productos())

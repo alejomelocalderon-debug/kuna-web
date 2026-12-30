@@ -46,27 +46,26 @@
    }
   },
   {
-   "id": "fleetos",
-   "nombre": "FleetOS",
-   "logo": "",
-   "url": "",
-   "linea": "Las cuentas de cada viaje, claras y a la mano.",
-   "desc": "Portal web y app Android para el transporte de carga en Colombia, para dueños de flota y conductores.",
+   "id": "trukango",
+   "nombre": "Trukango",
+   "logo": "assets/img/productos/trukango-logo.svg",
+   "url": "https://trukango.com",
+   "linea": "Cuánto gana cada camión, viaje por viaje.",
+   "desc": "Portal web y app Android para flotas de carga en Colombia. El conductor registra los gastos con una foto y el dueño ve la utilidad de cada viaje.",
    "puntos": [
     "Cuentas de cada viaje",
-    "Mantenimientos",
-    "Novedades de las vías"
+    "Alertas cuando un recibo no cuadra",
+    "Mantenimientos y novedades de las vías"
    ],
    "formato": "movil",
-   "pantalla": "assets/img/productos/fleetos-movil.jpg",
-   "video": "assets/video/fleetos.mp4",
-   "poster": "assets/img/proyectos/fleetos-poster.jpg",
+   "pantalla": "assets/img/productos/trukango-movil.jpg",
    "colores": {
-    "fondo": "#0C2029",
+    "fondo": "#1D0F3D",
     "texto": "#FFFFFF",
-    "acento": "#B08950",
-    "boton_texto": "#0E1116"
-   }
+    "acento": "#22E58A",
+    "boton_texto": "#0B1A14"
+   },
+   "imagen": "assets/img/productos/trukango.jpg"
   }
  ]
 }
