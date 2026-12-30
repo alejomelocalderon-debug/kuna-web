@@ -47,8 +47,8 @@ lo que KUNA hace, lleguen al sitio y escriban por WhatsApp o desde **Contáctano
 - Casos que sí se pueden mencionar: Lo que guarda el monte (ganador MINTIC Historias del Cambio 2026,
   emisión en Telecafé), Corazones en Vertical (60 microdramas verticales), Premios Bravo 2026
   (entrevistas, backstage y coordinación administrativa), Zipa Lo Tiene (chatbot con IA), bot de
-  servicios de la Asociación Colombiana de Actrices y Actores, FleetOS (gestión de flotas de carga), identidad de marca KUNA.
-- Proyectos: ya no hay página Proyectos en el menú. Están en cada unidad (consultoria.html#proyectos, produccion.html#proyectos, gestion.html#proyectos) y salen de fuente/proyectos.json. Los productos propios (KUERPO, Atajo IA y FleetOS) están en productos.html y salen de fuente/productos.json. El archivo fuente/proyectos.json es la fuente oficial de títulos, años y clientes. Si Alejo comparte un enlace de YouTube para un proyecto, ponlo en el campo "youtube" de ese proyecto.
+  servicios de la Asociación Colombiana de Actrices y Actores, Trukango (gestión de flotas de carga), identidad de marca KUNA.
+- Proyectos: ya no hay página Proyectos en el menú. Están en cada unidad (consultoria.html#proyectos, produccion.html#proyectos, gestion.html#proyectos) y salen de fuente/proyectos.json. Los productos propios (KUERPO, Atajo IA y Trukango) están en productos.html y salen de fuente/productos.json. El archivo fuente/proyectos.json es la fuente oficial de títulos, años y clientes. Si Alejo comparte un enlace de YouTube para un proyecto, ponlo en el campo "youtube" de ese proyecto.
 - Clientes: Solvexa, Brinsa (con S), Decathlon, ACA, Premios Bravo, ECO (sindicato de guionistas), Colegio Colombo Hispano, Gimnasio Steve Jobs, Pastelería San Loretto, Olympus y Liga de Cundinamarca de Fútbol Americano.
 - Títulos exactos: Alba Layla (con Y), Emothionarium, Bloody Love, Lo que guarda el monte (ganador MinTIC Historias del Cambio). No inventes sinopsis de estas obras.
 - Alejandro Melo ha sido jurado de los Premios India Catalina, de los Premios Bravo y de los festivales de teatro del SENA en Bogotá.
