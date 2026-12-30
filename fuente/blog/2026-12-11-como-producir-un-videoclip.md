@@ -9,7 +9,7 @@ palabras_clave: producir videoclip Colombia, productora de videoclips, videoclip
 imagen: evento_azul
 slug: como-producir-un-videoclip-en-colombia
 ---
-Un videoclip es la carta de presentación de tu canción. Así lo hacemos en KUNA, de la idea al estreno.
+Un videoclip es la carta de presentación de tu canción. Así lo hacemos en KUNA, [productora de videoclips](../servicios/productora-de-videoclips-bogota.html), de la idea al estreno.
 
 ::: claves En 30 segundos
 - Primero el concepto, después la cámara.

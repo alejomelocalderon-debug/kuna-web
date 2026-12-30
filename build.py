@@ -28,6 +28,7 @@ FUENTE = os.path.join(RAIZ, "fuente")
 # ---------------------------------------------------------------------------
 SITE_URL = "https://kunamedios.com"
 NOMBRE = "KUNA"
+NOMBRE_BUSCADOR = "KUNA Medios"  # nombre que ve Google: "KUNA" solo se confunde con otras marcas
 ESLOGAN = "Create the Future"
 WHATSAPP = "573222658287"
 TELEFONO = "+57 322 265 8287"
@@ -137,8 +138,13 @@ def leer(ruta):
         return f.read()
 
 
+CAMBIADAS = set()
+
+
 def escribir(ruta_rel, contenido):
     ruta = os.path.join(RAIZ, ruta_rel)
+    if not os.path.exists(ruta) or leer(ruta) != contenido:
+        CAMBIADAS.add(ruta_rel)
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     with open(ruta, "w", encoding="utf-8") as f:
         f.write(contenido)
@@ -157,6 +163,11 @@ def cabecera(texto, abre, cierra):
                 k, v = linea.split(":", 1)
                 datos[k.strip()] = v.strip()
     return datos, texto.strip()
+
+
+def portada(r):
+    """Enlace a la portada sin index.html, igual a la dirección canónica."""
+    return r or "./"
 
 
 def esc(t):
@@ -305,9 +316,10 @@ def org_jsonld():
     return {
         "@type": "ProfessionalService",
         "@id": SITE_URL + "/#kuna",
-        "name": NOMBRE,
-        "alternateName": "KUNA Medios",
+        "name": NOMBRE_BUSCADOR,
+        "alternateName": NOMBRE,
         "slogan": ESLOGAN,
+        "sameAs": ["https://www.youtube.com/@KUNAMEDIOS"],
         "url": SITE_URL + "/",
         "logo": SITE_URL + "/assets/img/logo-color.png",
         "image": SITE_URL + "/assets/img/og-kuna.png",
@@ -341,23 +353,23 @@ def menu_html(activo, r):
                 f'<div class="nav-sub">{sub}</div></div>')
         else:
             on = ' class="activo" aria-current="page"' if activo == clave else ""
-            items.append(f'<a href="{r}{href}"{on}>{texto}</a>')
+            items.append(f'<a href="{portada(r) if href == "index.html" else r + href}"{on}>{texto}</a>')
     items.append(f'<a href="{r}intranet/" class="nav-intranet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Intranet</a>')
     return "\n    ".join(items)
 
 
 def pagina(*, cuerpo, titulo, descripcion, ruta, activo, r, tono="petroleo", jsonld=None,
-           og_tipo="website", imagen=None, clase=""):
+           og_tipo="website", imagen=None, clase="", robots="index, follow, max-image-preview:large"):
     url = SITE_URL + "/" + (ruta if ruta != "index.html" else "")
     if ruta.endswith("index.html") and ruta != "index.html":
         url = SITE_URL + "/" + ruta[: -len("index.html")]
     img = SITE_URL + "/" + (imagen or "assets/img/og-kuna.png")
     grafo = [org_jsonld(), {"@type": "WebSite", "@id": SITE_URL + "/#sitio", "url": SITE_URL + "/",
-                            "name": NOMBRE, "inLanguage": "es-CO", "publisher": {"@id": SITE_URL + "/#kuna"}}]
+                            "name": NOMBRE_BUSCADOR, "alternateName": NOMBRE, "inLanguage": "es-CO", "publisher": {"@id": SITE_URL + "/#kuna"}}]
     if jsonld:
         grafo += jsonld if isinstance(jsonld, list) else [jsonld]
     ld = json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False)
-    titulo_completo = titulo if NOMBRE in titulo else f"{titulo} · {NOMBRE}"
+    titulo_completo = titulo if NOMBRE in titulo or len(titulo) > 58 else f"{titulo} · {NOMBRE_BUSCADOR}"
     return f"""<!doctype html>
 <html lang="es-CO">
 <head>
@@ -366,10 +378,10 @@ def pagina(*, cuerpo, titulo, descripcion, ruta, activo, r, tono="petroleo", jso
 <title>{esc(titulo_completo)}</title>
 <meta name="description" content="{esc(descripcion)}">
 <link rel="canonical" href="{url}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#0A151B">
 <meta property="og:locale" content="es_CO">
-<meta property="og:site_name" content="{NOMBRE}">
+<meta property="og:site_name" content="{NOMBRE_BUSCADOR}">
 <meta property="og:type" content="{og_tipo}">
 <meta property="og:title" content="{esc(titulo_completo)}">
 <meta property="og:description" content="{esc(descripcion)}">
@@ -394,7 +406,7 @@ def pagina(*, cuerpo, titulo, descripcion, ruta, activo, r, tono="petroleo", jso
 <div class="barra-progreso" aria-hidden="true"><i></i></div>
 
 <header class="top" id="top">
-  <a class="top-logo" href="{r}index.html" aria-label="KUNA, ir al inicio"><img src="{r}assets/img/simbolo-negativo.png" alt="" width="40" height="44"><span>KUNA</span></a>
+  <a class="top-logo" href="{portada(r)}" aria-label="KUNA, ir al inicio"><img src="{r}assets/img/simbolo-negativo.png" alt="" width="40" height="44"><span>KUNA</span></a>
   <nav class="nav" id="nav" aria-label="Principal">
     {menu_html(activo, r)}
   </nav>
@@ -429,6 +441,7 @@ def pagina(*, cuerpo, titulo, descripcion, ruta, activo, r, tono="petroleo", jso
       <p>{CIUDAD}, {REGION} · Colombia</p>
     </div>
   </div>
+  <nav class="wrap pie-servicios" aria-label="Servicios"><b>Servicios</b>{"".join(f'<a href="{r}servicios/{x["slug"]}.html">{esc(x["corto"])}</a>' for x in leer_servicios())}</nav>
   <p class="wrap pie-legal">© <span id="anio">{dt.date.today().year}</span> KUNA · {ESLOGAN} · Marcas y logos de clientes: propiedad de sus titulares</p>
 </footer>
 
@@ -470,6 +483,14 @@ def proyectos_html(unidad, r):
             cats.append(p["categoria"])
     filtros = '<button type="button" class="on" data-f="todo">Todos</button>' + "".join(
         f'<button type="button" data-f="{slugify(c)}">{esc(c)}</button>' for c in cats) if len(cats) > 1 else ""
+    tarjetas = tarjetas_proyecto(datos, r)
+    return (f'<div class="filtros reveal" role="group" aria-label="Filtrar proyectos" data-filtro-grupo="#pc-{unidad}">{filtros}</div>'
+            f'<div class="pcards" id="pc-{unidad}">{"".join(tarjetas)}</div>'
+            '<p class="pc-nota reveal">Pasa el cursor sobre un proyecto con ▶ para ver un adelanto; haz clic para verlo con sonido. '
+            '<a href="https://www.youtube.com/@KUNAMEDIOS" target="_blank" rel="noopener">Ver todos en nuestro canal de YouTube →</a></p>')
+
+
+def tarjetas_proyecto(datos, r):
     tarjetas = []
     for i, p in enumerate(datos):
         yt = id_youtube(p.get("youtube"))
@@ -496,10 +517,88 @@ def proyectos_html(unidad, r):
             f'<span class="pc-info"><span class="pc-cat">{esc(meta)}</span><span class="pc-t">{esc(p["titulo"])}</span>'
             f'{cli}</span></button>'
             f'<div class="pc-detalle" hidden><p>{esc(p["desc"])}</p></div></article>')
-    return (f'<div class="filtros reveal" role="group" aria-label="Filtrar proyectos" data-filtro-grupo="#pc-{unidad}">{filtros}</div>'
-            f'<div class="pcards" id="pc-{unidad}">{"".join(tarjetas)}</div>'
-            '<p class="pc-nota reveal">Pasa el cursor sobre un proyecto con ▶ para ver un adelanto; haz clic para verlo con sonido. '
-            '<a href="https://www.youtube.com/@KUNAMEDIOS" target="_blank" rel="noopener">Ver todos en nuestro canal de YouTube →</a></p>')
+    return tarjetas
+
+
+# ---------------------------------------------------------------------------
+# Páginas de servicio (fuente/servicios.json): una por cada búsqueda importante
+# ---------------------------------------------------------------------------
+
+def leer_servicios():
+    return json.loads(leer(os.path.join(FUENTE, "servicios.json")))["servicios"]
+
+
+def servicios_html(unidad, r, excepto=""):
+    """Tarjetas que enlazan a las páginas de servicio de una unidad (o de todas)."""
+    todos = [x for x in leer_servicios() if x["slug"] != excepto]
+    lista = [x for x in todos if unidad == "todas" or unidad == x["unidad"] or unidad in x.get("tambien", [])]
+    if excepto:  # al pie de un servicio: siempre tres opciones, primero las de su unidad
+        lista = (lista + [x for x in todos if x not in lista])[:3]
+    return '<div class="srv-links">' + "".join(
+        f'<a class="srv-link tilt reveal" href="{r}servicios/{x["slug"]}.html" data-cursor="Ver"><img src="{r}assets/img/recortes/{x["recorte"]}.webp" alt="" loading="lazy">'
+        f'<b>{esc(x["corto"])}</b><span>{esc(x["lead"])}</span></a>' for x in lista) + "</div>"
+
+
+def pagina_servicio(x, arts):
+    r = "../"
+    u = UNIDAD_INFO[x["unidad"]]
+    ruta = f"servicios/{x['slug']}.html"
+    url = f"{SITE_URL}/{ruta}"
+    todos = {p["titulo"]: p for p in leer_proyectos()["proyectos"]}
+    datos = [todos[t] for t in x["proyectos"]]  # KeyError = título mal escrito en servicios.json
+    art = next(a for a in arts if a["slug"] == x["articulo"])
+    wa = f"https://wa.me/{WHATSAPP}?text=" + quote(f"Hola KUNA, quiero cotizar: {x['corto']}")
+    incluye = "".join(f'<div class="serv reveal"><i class="serv-n" aria-hidden="true">{n:02d}</i><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></div>' for n, (t, d) in enumerate(x["incluye"], 1))
+    pasos = "".join(f'<li class="reveal"><span>{n:02d}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for n, (t, d) in enumerate(x["pasos"], 1))
+    faq = "".join(f'<details class="faq-i reveal"><summary>{esc(q)}</summary><div>{esc(a)}</div></details>' for q, a in x["faq"])
+    cuerpo = f"""
+<section class="pag-hero pag-hero-recorte">
+  <canvas class="lienzo" aria-hidden="true"></canvas>
+  <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-recorte hr-{x['recorte']}" aria-hidden="true"><span class="hr-halo" data-d="10"></span><span class="hr-texto" data-d="-18">{esc(x['palabra'])}</span><span class="hr-anillo" data-d="22"></span><img class="hr-figura" data-d="34" src="{r}assets/img/recortes/{x['recorte']}.webp" alt="" fetchpriority="high"></div>
+  <div class="wrap pag-hero-in">
+    <nav class="migas" aria-label="Ruta"><a href="{portada(r)}">Inicio</a><span>/</span><a href="{r}{u[4]}">{esc(u[2])}</a><span>/</span><span>{esc(x['corto'])}</span></nav>
+    <h1 class="titulo-split">{esc(x['h1'])}</h1>
+    <p class="lead">{esc(x['lead'])}</p>
+    <div class="acc"><a class="btn btn-gold btn-xl magnet" href="{wa}" target="_blank" rel="noopener"><span>Cotizar por WhatsApp</span></a><a class="btn btn-linea btn-xl magnet" href="#trabajos"><span>Ver trabajos</span></a></div>
+  </div>
+</section>
+<section class="seccion">
+  <div class="wrap dos-col dos-col-top">
+    <div class="sticky-col"><p class="eyebrow reveal">Qué hacemos</p><h2 class="titulo-split">{esc(x['bloque'])}</h2><p class="reveal">{esc(x['intro'])}</p></div>
+    <div class="serv-lista">{incluye}</div>
+  </div>
+</section>
+<section class="seccion oscura"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow reveal">Cómo trabajamos</p><h2 class="titulo-split">Cuatro tomas y listo.</h2></div>
+  <ol class="metodo metodo-4">{pasos}</ol>
+</div></section>
+<section class="seccion" id="trabajos"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow reveal">Trabajos de KUNA</p><h2 class="titulo-split">Proyectos relacionados.</h2></div>
+  <div class="pcards">{"".join(tarjetas_proyecto(datos, r))}</div>
+  <div class="acc reveal"><a class="btn btn-linea magnet" href="{r}{u[4]}#proyectos"><span>Ver todos los proyectos</span></a></div>
+</div></section>
+<section class="seccion oscura"><div class="wrap faq">
+  <div class="sec-head"><p class="eyebrow reveal">Preguntas frecuentes</p><h2 class="titulo-split">Antes de empezar.</h2></div>{faq}
+</div></section>
+<section class="seccion"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow reveal">Sigue explorando</p><h2 class="titulo-split">También te puede servir.</h2></div>
+  {servicios_html(x['unidad'], r, x['slug'])}
+  <div class="posts srv-post">{tarjeta_articulo(art, r)}</div>
+</div></section>
+<section class="cta-final"><canvas class="lienzo" aria-hidden="true"></canvas><div class="wrap">
+  <h2 class="cta-t titulo-split">Cuéntanos qué necesitas.</h2>
+  <p class="lead reveal">Te respondemos con una propuesta.</p>
+  <div class="acc reveal"><a class="btn btn-gold btn-xl magnet" href="{wa}" target="_blank" rel="noopener"><span>Escribir por WhatsApp</span></a><a class="btn btn-linea btn-xl magnet" href="{r}contacto.html?unidad={x['unidad']}"><span>Usar el formulario</span></a></div>
+</div></section>"""
+    ld = [{"@type": "Service", "name": x["corto"], "serviceType": x["servicio"], "description": x["descripcion"],
+           "provider": {"@id": SITE_URL + "/#kuna"}, "areaServed": x["zonas"], "url": url},
+          {"@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE_URL + "/"},
+              {"@type": "ListItem", "position": 2, "name": u[2], "item": f"{SITE_URL}/{u[4]}"},
+              {"@type": "ListItem", "position": 3, "name": x["corto"]}]}]
+    return pagina(cuerpo=cuerpo, titulo=x["titulo"], descripcion=x["descripcion"], ruta=ruta, activo=x["unidad"],
+                  r=r, tono=x["unidad"], jsonld=ld)
 
 
 def leer_productos():
@@ -626,7 +725,7 @@ def pagina_articulo(a, todos):
     <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="hero-recorte hr-{recorte}" aria-hidden="true"><span class="hr-halo" data-d="10"></span><span class="hr-texto" data-d="-18">{texto_fig}</span><span class="hr-anillo" data-d="22"></span><img class="hr-figura" data-d="34" src="{r}assets/img/recortes/{recorte}.webp" alt=""></div>
     <div class="wrap art-hero-in">
-      <nav class="migas" aria-label="Ruta"><a href="{r}index.html">Inicio</a><span>/</span><a href="{r}blog/">Blog</a><span>/</span><span>{esc(a.get("categoria", "Artículo"))}</span></nav>
+      <nav class="migas" aria-label="Ruta"><a href="{portada(r)}">Inicio</a><span>/</span><a href="{r}blog/">Blog</a><span>/</span><span>{esc(a.get("categoria", "Artículo"))}</span></nav>
       <p class="nl-edicion"><b>Newsletter KUNA</b><span>Edición N.º {a["edicion"]:02d}</span><span>{esc(a.get("categoria", "Artículo"))}</span></p>
       <h1 class="titulo-split">{esc(a["titulo"])}</h1>
       <p class="art-lead">{esc(a["descripcion"])}</p>
@@ -753,6 +852,9 @@ def pagina_blog(arts):
 def construir():
     arts = leer_articulos()
     generadas = []
+    CAMBIADAS.clear()
+    ruta_mapa = os.path.join(RAIZ, "sitemap.xml")
+    fechas = dict(re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", leer(ruta_mapa))) if os.path.exists(ruta_mapa) else {}
 
     # Páginas
     carpeta = os.path.join(FUENTE, "paginas")
@@ -765,6 +867,7 @@ def construir():
         ultimos = "".join(tarjeta_articulo(a, r) for a in arts[: int(datos.get("posts", 3))])
         cuerpo = poner_fotos(cuerpo.replace("{{R}}", r).replace("{{BLOG_ULTIMOS}}", ultimos))
         cuerpo = re.sub(r"\{\{PROYECTOS:(\w+)\}\}", lambda m: proyectos_html(m.group(1), r), cuerpo)
+        cuerpo = re.sub(r"\{\{SERVICIOS:(\w+)\}\}", lambda m: servicios_html(m.group(1), r), cuerpo)
         if "{{PRODUCTOS}}" in cuerpo:
             cuerpo = cuerpo.replace("{{PRODUCTOS}}", productos_html(r))
         if "{{APARATOS}}" in cuerpo:
@@ -792,6 +895,25 @@ def construir():
                               jsonld=jsonld, clase=datos.get("clase", "")))
         generadas.append((ruta, datos.get("prioridad", "0.8")))
 
+    # Servicios
+    servicios = leer_servicios()
+    for x in servicios:
+        escribir(f"servicios/{x['slug']}.html", pagina_servicio(x, arts))
+        generadas.append((f"servicios/{x['slug']}.html", "0.9"))
+    for f in os.listdir(os.path.join(RAIZ, "servicios")):
+        if f.endswith(".html") and f[:-5] not in {x["slug"] for x in servicios}:
+            os.remove(os.path.join(RAIZ, "servicios", f))
+
+    # Página de error (GitHub Pages la muestra en cualquier dirección que no exista)
+    escribir("404.html", pagina(
+        cuerpo=f"""<section class="pag-hero"><canvas class="lienzo" aria-hidden="true"></canvas><div class="wrap pag-hero-in">
+<p class="eyebrow">Error 404</p><h1 class="titulo-split">Esta toma no quedó en el corte final.</h1>
+<p class="lead">La página que buscas no existe o cambió de lugar.</p>
+<div class="acc"><a class="btn btn-gold btn-xl magnet" href="/"><span>Volver al inicio</span></a></div></div></section>
+<section class="seccion"><div class="wrap">{servicios_html("todas", "/")}</div></section>""",
+        titulo="Página no encontrada", descripcion="La página que buscas no existe o cambió de lugar.",
+        ruta="404.html", activo="", r="/", robots="noindex"))
+
     # Blog
     escribir("blog/index.html", pagina_blog(arts))
     generadas.append(("blog/", "0.8"))
@@ -810,7 +932,10 @@ def construir():
     urls = []
     for ruta, prio in generadas:
         loc = SITE_URL + "/" + ("" if ruta == "index.html" else ruta)
-        urls.append(f"  <url><loc>{loc}</loc><lastmod>{hoy}</lastmod><priority>{prio}</priority></url>")
+        # La fecha solo se mueve si la página cambió: Google ignora los mapas que dicen "hoy" siempre
+        archivo = ruta + "index.html" if ruta.endswith("/") else ruta
+        fecha = fechas.get(loc, hoy) if archivo not in CAMBIADAS else hoy
+        urls.append(f"  <url><loc>{loc}</loc><lastmod>{fecha}</lastmod><priority>{prio}</priority></url>")
     escribir("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
              + "\n".join(urls) + "\n</urlset>\n")
 
@@ -836,9 +961,10 @@ def construir():
               f"Contacto: WhatsApp {TELEFONO} · {CORREO}", "", "## Páginas"]
     for clave, texto, href in MENU:
         if href:
-            lineas.append(f"- [{texto}]({SITE_URL}/{href})")
+            lineas.append(f"- [{texto}]({SITE_URL}/{'' if href == 'index.html' else href})")
     for u in UNIDADES:
         lineas.append(f"- [{u[2]}]({SITE_URL}/{u[4]}): {u[3]}")
+    lineas += ["", "## Servicios"] + [f"- [{x['titulo']}]({SITE_URL}/servicios/{x['slug']}.html): {x['descripcion']}" for x in servicios]
     lineas += ["", "## Blog"] + [f"- [{a['titulo']}]({SITE_URL}/blog/{a['slug']}.html): {a['descripcion']}" for a in arts]
     escribir("llms.txt", "\n".join(lineas) + "\n")
 

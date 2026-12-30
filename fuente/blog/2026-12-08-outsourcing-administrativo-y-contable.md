@@ -28,7 +28,7 @@ Orden todos los días, sin montar un equipo completo. Eso es el outsourcing admi
 
 ## Cuándo conviene
 
-Cuando las tareas llegan tarde, los errores se repiten, todo depende de una sola persona o el volumen no justifica una nómina completa.
+Cuando las tareas llegan tarde, los errores se repiten, todo depende de una sola persona o el volumen no justifica una nómina completa. Pasa mucho en [asociaciones y fundaciones](../servicios/apoyo-administrativo-para-asociaciones-y-fundaciones.html).
 
 ::: cita Equipo KUNA
 Si no se puede medir, no se puede mejorar.

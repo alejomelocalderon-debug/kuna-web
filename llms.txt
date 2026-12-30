@@ -5,7 +5,7 @@
 Contacto: WhatsApp +57 322 265 8287 · gerenciageneral@kunamedios.com
 
 ## Páginas
-- [Inicio](https://kunamedios.com/index.html)
+- [Inicio](https://kunamedios.com/)
 - [Historia](https://kunamedios.com/historia.html)
 - [Quiénes somos](https://kunamedios.com/nosotros.html)
 - [Propósito](https://kunamedios.com/proposito.html)
@@ -16,9 +16,18 @@ Contacto: WhatsApp +57 322 265 8287 · gerenciageneral@kunamedios.com
 - [Gestión e inteligencia artificial](https://kunamedios.com/gestion.html): Apoyo administrativo y contable, automatización e IA
 - [Productos digitales](https://kunamedios.com/productos.html): Nuestras propias apps y plataformas: KUERPO, Atajo IA y Trukango
 
+## Servicios
+- [Productora audiovisual en Zipaquirá, Chía y Cajicá](https://kunamedios.com/servicios/productora-audiovisual-zipaquira.html): Productora audiovisual con sede en Zipaquirá: video para empresas, fotografía, cine y contenido para redes en Chía, Cajicá y toda Sabana Centro. Cotiza por WhatsApp.
+- [Video corporativo en Bogotá para empresas](https://kunamedios.com/servicios/video-corporativo-bogota.html): Producción de video corporativo e institucional en Bogotá y Sabana Centro: guion, rodaje, edición y versiones para redes. Trabajos para Brinsa y Decathlon.
+- [Productora de videoclips en Bogotá y Zipaquirá](https://kunamedios.com/servicios/productora-de-videoclips-bogota.html): Producción de videoclips para artistas en Bogotá, Zipaquirá y Colombia: concepto visual, dirección, rodaje, edición, color y piezas verticales para el estreno.
+- [Cubrimiento de eventos en Bogotá: video y fotografía](https://kunamedios.com/servicios/cubrimiento-de-eventos-bogota.html): Video y fotografía para eventos corporativos, premiaciones y festivales en Bogotá y Sabana Centro: entrevistas, backstage, resumen y clips para redes.
+- [Talleres de teatro para empresas en Bogotá](https://kunamedios.com/servicios/talleres-de-teatro-para-empresas.html): Talleres de teatro para empresas en Bogotá, Sabana Centro y toda Colombia: comunicación, liderazgo, integración y teatro foro para equipos y cajas de compensación.
+- [Chatbot de WhatsApp con IA para empresas en Colombia](https://kunamedios.com/servicios/chatbot-whatsapp-para-empresas.html): Creamos tu chatbot de WhatsApp con IA: responde, recomienda, agenda y pasa a una persona. Hecho a la medida en Colombia. Conoce el caso Zipa Lo Tiene.
+- [Outsourcing administrativo para asociaciones y fundaciones](https://kunamedios.com/servicios/apoyo-administrativo-para-asociaciones-y-fundaciones.html): Outsourcing administrativo y apoyo contable para asociaciones, fundaciones y gremios en Colombia: Siigo, pagos, actas, asambleas, convenios e informes.
+
 ## Blog
 - [Plan de comunicación interna paso a paso (con plantilla para tu empresa)](https://kunamedios.com/blog/plan-de-comunicacion-interna-paso-a-paso.html): Cómo armar un plan de comunicación interna en 7 pasos: diagnóstico, públicos, mensajes, canales, calendario y medición. Incluye plantilla para empresas en Colombia.
-- [Productora audiovisual en Zipaquirá y Sabana Centro: qué hacemos y cómo cotizar](https://kunamedios.com/blog/productora-audiovisual-zipaquira-sabana-centro.html): Qué hace una productora audiovisual en Zipaquirá y Sabana Centro, qué servicios ofrece KUNA y qué información preparar para cotizar tu video sin sorpresas.
+- [Cómo cotizar un video sin sorpresas: qué preparar antes de escribir](https://kunamedios.com/blog/productora-audiovisual-zipaquira-sabana-centro.html): Qué información preparar para cotizar un video: objetivo, público, fecha y referencias. Guía corta de KUNA para empresas, artistas y comercios.
 - [Cómo producir un videoclip en Colombia: guía paso a paso para artistas](https://kunamedios.com/blog/como-producir-un-videoclip-en-colombia.html): Qué necesitas para producir un videoclip profesional en Colombia: concepto, presupuesto, equipo, rodaje, postproducción y estreno en redes. Guía práctica de KUNA.
 - [Bienestar laboral con las artes: 8 ideas para empresas y cajas de compensación](https://kunamedios.com/blog/bienestar-laboral-con-las-artes.html): Ideas prácticas para un plan de bienestar laboral que la gente quiera vivir: talleres de teatro, música, narrativa y experiencias culturales para empresas en Colombia.
 - [Chatbot de WhatsApp con inteligencia artificial: qué puede hacer por tu negocio](https://kunamedios.com/blog/chatbot-de-whatsapp-con-inteligencia-artificial.html): Qué es un chatbot de WhatsApp con IA, qué tareas puede automatizar, cuánto tarda implementarlo y qué aprendimos creando el bot de Zipa Lo Tiene en Zipaquirá.

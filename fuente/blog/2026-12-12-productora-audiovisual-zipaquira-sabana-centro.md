@@ -1,14 +1,15 @@
 ---
-titulo: Productora audiovisual en Zipaquirá y Sabana Centro: qué hacemos y cómo cotizar
-descripcion: Qué hace una productora audiovisual en Zipaquirá y Sabana Centro, qué servicios ofrece KUNA y qué información preparar para cotizar tu video sin sorpresas.
+titulo: Cómo cotizar un video sin sorpresas: qué preparar antes de escribir
+descripcion: Qué información preparar para cotizar un video: objetivo, público, fecha y referencias. Guía corta de KUNA para empresas, artistas y comercios.
+actualizado: 2026-12-30
 fecha: 2026-12-12
 autor: Alejandro Melo
 categoria: Producción audiovisual
 unidad: produccion
-palabras_clave: productora audiovisual Zipaquirá, video Sabana Centro, productora audiovisual Cundinamarca, cotizar video corporativo, productora de video Chía Cajicá
+palabras_clave: cotizar video, cotizar video corporativo, qué necesita una productora para cotizar
 slug: productora-audiovisual-zipaquira-sabana-centro
 ---
-Si estás en Zipaquirá, Chía, Cajicá o cualquier municipio de Sabana Centro, ya no tienes que ir hasta Bogotá para producir tu video.
+Una buena cotización empieza antes de hablar de cámaras. Si buscas una [productora audiovisual en Zipaquirá y Sabana Centro](../servicios/productora-audiovisual-zipaquira.html), llega con esto listo.
 
 ::: claves En 30 segundos
 - Producimos desde 2017: cine, video, foto, diseño, animación, redes y eventos.
