@@ -1,0 +1,197 @@
+{
+ "_nota": "Una página por servicio buscado en Google (salen en /servicios/). Solo hechos que ya estén en el sitio: sin precios, cifras ni clientes inventados.",
+ "servicios": [
+  {
+   "slug": "productora-audiovisual-zipaquira",
+   "unidad": "produccion", "recorte": "camarografo", "palabra": "RODAJE",
+   "corto": "Productora audiovisual en Zipaquirá",
+   "titulo": "Productora audiovisual en Zipaquirá, Chía y Cajicá",
+   "descripcion": "Productora audiovisual con sede en Zipaquirá: video para empresas, fotografía, cine y contenido para redes en Chía, Cajicá y toda Sabana Centro. Cotiza por WhatsApp.",
+   "servicio": "Producción audiovisual en Sabana Centro",
+   "zonas": ["Zipaquirá", "Chía", "Cajicá", "Sabana Centro", "Cundinamarca"],
+   "h1": "Productora audiovisual en Zipaquirá y Sabana Centro.",
+   "lead": "Grabamos donde estás. Video, fotografía, cine y contenido para redes, con un equipo de Zipaquirá que conoce el territorio.",
+   "bloque": "Tu proyecto se queda en casa.",
+   "intro": "Desde 2017 contamos historias de marcas, artistas y comunidades. Un solo equipo lleva la idea, el rodaje y la edición.",
+   "incluye": [
+    ["Video para empresas y comercios", "Comerciales, institucionales, testimonios y lanzamientos."],
+    ["Fotografía", "Producto, retrato, equipos de trabajo y eventos."],
+    ["Contenido para redes", "Parrillas, piezas y videos verticales para cada plataforma."],
+    ["Cine y documental", "Historias del territorio, como Guardianes del Neusa y Semillas del Páramo."]
+   ],
+   "pasos": [["Conversamos", "Nos cuentas el objetivo, el público y la fecha."], ["Proponemos", "Idea, plan de rodaje y presupuesto claro."], ["Grabamos", "Dirección, cámara, luz y sonido en tu locación."], ["Entregamos", "Versiones listas para cada red y pantalla."]],
+   "proyectos": ["Comercial Pastelería San Loretto", "Programa de prepensionados", "Guardianes del Neusa"],
+   "faq": [
+    ["¿En qué municipios trabajan?", "Tenemos sede en Zipaquirá y grabamos en Chía, Cajicá, el resto de Sabana Centro, Bogotá y cualquier parte de Colombia según el proyecto."],
+    ["¿Qué necesito para pedir una cotización?", "El objetivo del video, a quién le habla, la fecha en que lo necesitas y, si tienes, referencias que te gusten."],
+    ["¿Pueden hacer foto y video el mismo día?", "Sí. Planeamos la jornada para que del mismo rodaje salgan el video, las fotos y las piezas para redes."]
+   ],
+   "articulo": "productora-audiovisual-zipaquira-sabana-centro"
+  },
+  {
+   "slug": "video-corporativo-bogota",
+   "tambien": ["consultoria"],
+   "unidad": "produccion", "recorte": "produccion", "palabra": "ACCIÓN",
+   "corto": "Video corporativo en Bogotá",
+   "titulo": "Video corporativo en Bogotá para empresas",
+   "descripcion": "Producción de video corporativo e institucional en Bogotá y Sabana Centro: guion, rodaje, edición y versiones para redes. Trabajos para Brinsa y Decathlon.",
+   "servicio": "Producción de video corporativo",
+   "zonas": ["Bogotá", "Sabana Centro", "Colombia"],
+   "h1": "Video corporativo en Bogotá, con mirada de cine.",
+   "lead": "Hacemos videos que tu equipo y tus clientes sí quieren terminar de ver. Del guion a la última versión para redes.",
+   "bloque": "Un video para cada momento de tu empresa.",
+   "intro": "Unimos dos oficios: el cine y la comunicación interna. Por eso primero definimos para qué es el video y después encendemos la cámara.",
+   "incluye": [
+    ["Video institucional", "Quién eres y qué haces, contado por tu gente."],
+    ["Comunicación interna", "Reconocimientos, metas, inducción y mensajes de la gerencia."],
+    ["Comerciales y lanzamientos", "Piezas de marca y de producto para pauta y redes."],
+    ["Testimonios y casos", "Clientes y colaboradores que hablan por ti."]
+   ],
+   "pasos": [["Objetivo", "Qué debe pasar después de ver el video."], ["Guion", "La historia, las personas y las locaciones."], ["Rodaje", "Un equipo que cuida la imagen y los tiempos de tu operación."], ["Edición", "Color, sonido, animación y versiones por canal."]],
+   "proyectos": ["Plan de reconocimiento", "Comercial Decathlon", "Meta de ventas"],
+   "faq": [
+    ["¿Cuánto cuesta un video corporativo?", "Depende de la duración, los días de rodaje, las locaciones, el equipo técnico y la postproducción. Cuéntanos tu idea y te enviamos una propuesta con alternativas para tu presupuesto."],
+    ["¿Graban dentro de nuestras instalaciones?", "Sí. En la preproducción acordamos contigo horarios, espacios y permisos para no frenar la operación."],
+    ["¿Entregan versiones para redes sociales?", "Sí. Del mismo rodaje sacamos versiones horizontales, verticales y cortas según los canales que uses."]
+   ],
+   "articulo": "plan-de-comunicacion-interna-paso-a-paso"
+  },
+  {
+   "slug": "productora-de-videoclips-bogota",
+   "unidad": "produccion", "recorte": "microfono", "palabra": "PLAY",
+   "corto": "Productora de videoclips",
+   "titulo": "Productora de videoclips en Bogotá y Zipaquirá",
+   "descripcion": "Producción de videoclips para artistas en Bogotá, Zipaquirá y Colombia: concepto visual, dirección, rodaje, edición, color y piezas verticales para el estreno.",
+   "servicio": "Producción de videoclips",
+   "zonas": ["Bogotá", "Zipaquirá", "Colombia"],
+   "h1": "Productora de videoclips para que tu canción se vea.",
+   "lead": "Nos dirige un músico y cineasta. Entendemos la canción antes de pensar en la cámara.",
+   "bloque": "Todo lo que necesita tu lanzamiento.",
+   "intro": "Puede ser tu primer lanzamiento o uno más de tu carrera. El concepto se ajusta a tu presupuesto, no al revés.",
+   "incluye": [
+    ["Concepto visual", "Historia, performance o ambos, a partir de tu letra."],
+    ["Dirección y rodaje", "Casting, locaciones, arte, cámara y luz."],
+    ["Postproducción", "Montaje al ritmo de la canción, color y efectos."],
+    ["Piezas para el estreno", "Teasers y versiones verticales para TikTok, Reels y Shorts."]
+   ],
+   "pasos": [["Escuchar", "La canción, tu historia y tus referencias."], ["Imaginar", "Propuesta visual y plan de rodaje."], ["Rodar", "Dirección de artistas y equipo técnico en set."], ["Estrenar", "Entrega final y piezas para redes."]],
+   "proyectos": ["10-15 Saturday Night", "We Will Rock You", "Bloody Love"],
+   "faq": [
+    ["¿Cuánto cuesta un videoclip?", "Lo definen cuatro cosas: días de rodaje, locaciones, equipo y postproducción. Cuéntanos tu idea y te proponemos caminos para tu presupuesto."],
+    ["¿Puedo llegar sin una idea clara?", "Sí. Mándanos la canción y construimos el concepto contigo."],
+    ["¿Hacen el video vertical para redes?", "Sí. Lo planeamos desde el rodaje para que las versiones verticales no sean un recorte improvisado."]
+   ],
+   "articulo": "como-producir-un-videoclip-en-colombia"
+  },
+  {
+   "slug": "cubrimiento-de-eventos-bogota",
+   "tambien": ["consultoria"],
+   "unidad": "produccion", "recorte": "claqueta", "palabra": "EN VIVO",
+   "corto": "Cubrimiento de eventos",
+   "titulo": "Cubrimiento de eventos en Bogotá: video y fotografía",
+   "descripcion": "Video y fotografía para eventos corporativos, premiaciones y festivales en Bogotá y Sabana Centro: entrevistas, backstage, resumen y clips para redes.",
+   "servicio": "Cubrimiento audiovisual de eventos",
+   "zonas": ["Bogotá", "Sabana Centro", "Colombia"],
+   "h1": "Cubrimiento de eventos en video y fotografía.",
+   "lead": "Tu evento dura unas horas. Lo que grabamos sigue trabajando por ti durante meses.",
+   "bloque": "Desde la alfombra hasta el backstage.",
+   "intro": "En los Premios Bravo 2026 hicimos las entrevistas a las maestras y maestros homenajeados, el backstage de la ceremonia y la coordinación administrativa.",
+   "incluye": [
+    ["Video resumen", "La emoción del evento en una pieza corta."],
+    ["Entrevistas y backstage", "Lo que la gente no alcanzó a ver."],
+    ["Fotografía", "Momentos, asistentes, marcas y escenario."],
+    ["Producción del evento", "Concepto, logística y producción técnica si la necesitas."]
+   ],
+   "pasos": [["Agenda", "Revisamos el programa y los momentos clave."], ["Plan", "Equipo, posiciones y entrevistas."], ["Evento", "Grabamos sin estorbar."], ["Entrega", "Resumen, fotos y clips para redes."]],
+   "proyectos": ["Premios Bravo", "Sesión de fotos corporativas"],
+   "faq": [
+    ["¿Qué tipo de eventos cubren?", "Eventos corporativos, premiaciones, festivales, conciertos, teatro y ceremonias."],
+    ["¿También organizan el evento?", "Sí. Podemos encargarnos del concepto, la logística y la producción técnica, o solo del cubrimiento."],
+    ["¿Con cuánta anticipación debo escribirles?", "Lo antes posible, para reservar la fecha y visitar el lugar. Si tu evento es pronto, escríbenos por WhatsApp y te decimos si alcanzamos."]
+   ],
+   "articulo": "productora-audiovisual-zipaquira-sabana-centro"
+  },
+  {
+   "slug": "talleres-de-teatro-para-empresas",
+   "unidad": "consultoria", "recorte": "escena", "palabra": "ESCENA",
+   "corto": "Talleres de teatro para empresas",
+   "titulo": "Talleres de teatro para empresas en Bogotá",
+   "descripcion": "Talleres de teatro para empresas en Bogotá, Sabana Centro y toda Colombia: comunicación, liderazgo, integración y teatro foro para equipos y cajas de compensación.",
+   "servicio": "Talleres de teatro para empresas",
+   "zonas": ["Bogotá", "Sabana Centro", "Colombia"],
+   "h1": "Talleres de teatro para empresas que quieren comunicarse mejor.",
+   "lead": "Tu equipo no viene a actuar. Viene a escuchar, hablar con seguridad y resolver juntos lo que en una reunión no se dice.",
+   "bloque": "Aprender con el cuerpo, la voz y la risa.",
+   "intro": "Nos dirige un actor que también hace comunicación corporativa. Cada taller parte de algo que de verdad pasa en tu empresa.",
+   "incluye": [
+    ["Comunicación y presencia", "Voz, escucha y conversaciones difíciles."],
+    ["Teatro foro", "Una escena real del trabajo que el público puede cambiar."],
+    ["Liderazgo desde la escena", "Comunicación asertiva para jefes y coordinadores."],
+    ["Integración y pausas artísticas", "Improvisación, ritmo y juego para jornadas de bienestar."]
+   ],
+   "pasos": [["Escuchar", "Qué le está pasando al equipo."], ["Diseñar", "Un taller a la medida del grupo y del tiempo."], ["Vivir", "La jornada, en tu sede o donde prefieras."], ["Medir", "Participación, satisfacción y próximos pasos."]],
+   "proyectos": ["Bienestar en Marcha", "Plan de reconocimiento", "Universidad Kilómetro 0"],
+   "faq": [
+    ["¿Hay que saber actuar?", "No. Los ejercicios están pensados para personas que nunca se han subido a un escenario, y nadie está obligado a exponerse."],
+    ["¿Se puede contratar un solo taller?", "Sí. Puede ser una jornada puntual o parte de un programa anual de bienestar o cultura."],
+    ["¿Trabajan con cajas de compensación?", "Sí. Diseñamos programas y experiencias a la medida para sus empresas afiliadas."],
+    ["¿Se puede hacer virtual?", "Muchas actividades se adaptan a formato virtual o híbrido. Lo definimos contigo según el objetivo."]
+   ],
+   "articulo": "bienestar-laboral-con-las-artes"
+  },
+  {
+   "slug": "chatbot-whatsapp-para-empresas",
+   "unidad": "gestion", "recorte": "telefono", "palabra": "24/7",
+   "corto": "Chatbot de WhatsApp para empresas",
+   "titulo": "Chatbot de WhatsApp con IA para empresas en Colombia",
+   "descripcion": "Creamos tu chatbot de WhatsApp con IA: responde, recomienda, agenda y pasa a una persona. Hecho a la medida en Colombia. Conoce el caso Zipa Lo Tiene.",
+   "servicio": "Desarrollo de chatbots de WhatsApp con inteligencia artificial",
+   "zonas": ["Colombia", "Bogotá", "Zipaquirá"],
+   "h1": "Chatbot de WhatsApp con IA para tu empresa.",
+   "lead": "Tus clientes escriben a cualquier hora. Un asistente con tu información y tu tono les responde.",
+   "bloque": "No es una plataforma para que la armes tú.",
+   "intro": "Lo diseñamos, lo conectamos y lo mejoramos contigo. Así creamos el asistente de Zipa Lo Tiene y el bot que atiende a los asociados de la Asociación Colombiana de Actrices y Actores.",
+   "incluye": [
+    ["Atiende y recomienda", "Entiende lo que la persona escribe con sus propias palabras."],
+    ["Agenda y toma datos", "Deja la información lista en tus hojas de cálculo o tu CRM."],
+    ["Pasa a una persona", "Cuando la conversación lo necesita, entra tu equipo."],
+    ["Conectado a tu operación", "Formularios, correo y procesos automatizados con n8n."]
+   ],
+   "pasos": [["Demo", "Ves qué es posible para tu negocio."], ["Diagnóstico", "Qué preguntan tus clientes y qué datos tienes."], ["Desarrollo", "Flujo, tono, integración y pruebas."], ["Lanzamiento", "Capacitación, soporte y mejoras."]],
+   "proyectos": ["Zipa Lo Tiene", "Asociación Colombiana de Actrices y Actores"],
+   "faq": [
+    ["¿Cuánto tarda en estar listo?", "Depende de lo que tenga que hacer y de las integraciones. Después del diagnóstico te damos un cronograma claro por fases."],
+    ["¿Reemplaza a mi equipo?", "No. Se encarga de lo repetitivo y pasa a una persona las conversaciones que lo necesitan."],
+    ["¿Qué necesito para empezar?", "Un número de WhatsApp para el negocio y tu información ordenada: productos, servicios, horarios y preguntas frecuentes."]
+   ],
+   "articulo": "chatbot-de-whatsapp-con-inteligencia-artificial"
+  },
+  {
+   "slug": "apoyo-administrativo-para-asociaciones-y-fundaciones",
+   "unidad": "gestion", "recorte": "gestion", "palabra": "ORDEN",
+   "corto": "Apoyo administrativo para asociaciones",
+   "titulo": "Outsourcing administrativo para asociaciones y fundaciones",
+   "descripcion": "Outsourcing administrativo y apoyo contable para asociaciones, fundaciones y gremios en Colombia: Siigo, pagos, actas, asambleas, convenios e informes.",
+   "servicio": "Outsourcing administrativo y apoyo contable para entidades sin ánimo de lucro",
+   "zonas": ["Colombia", "Bogotá", "Cundinamarca"],
+   "h1": "Outsourcing administrativo para asociaciones y fundaciones.",
+   "lead": "Tu organización existe por una causa. Nosotros llevamos el papeleo, los pagos y los informes.",
+   "bloque": "Una oficina en orden, sin una nómina completa.",
+   "intro": "Conocemos el día a día de un gremio: prestamos apoyo administrativo y contable a la Asociación Colombiana de Actrices y Actores.",
+   "incluye": [
+    ["Juntas y asambleas", "Agenda, convocatorias, actas e informes."],
+    ["Contabilidad operativa en Siigo", "Causación, conciliaciones y retenciones listas para tu contador."],
+    ["Pagos y flujo de caja", "Proyección, programación de giros y control de cartera."],
+    ["Convenios y asociados", "Legalización, informes de ejecución y boletines por correo."]
+   ],
+   "pasos": [["Diagnóstico", "Qué está atrasado y qué se repite."], ["Plan", "Tareas, responsables y tiempos de respuesta."], ["Operación", "Trabajo diario con soporte de cada gestión."], ["Informe", "Tablero mensual para tu junta."]],
+   "proyectos": ["Asociación Colombiana de Actrices y Actores"],
+   "faq": [
+    ["¿Reemplazan al contador o al revisor fiscal?", "No. Hacemos el trabajo operativo y les entregamos la información ordenada para que revisen, firmen y presenten."],
+    ["¿Trabajan de forma virtual?", "Sí. Estamos en Zipaquirá y atendemos toda Colombia, de forma presencial y virtual."],
+    ["¿Podemos empezar solo con una parte?", "Sí. Puedes empezar por lo más urgente, como los pagos o las actas, y ampliar después."]
+   ],
+   "articulo": "outsourcing-administrativo-y-contable"
+  }
+ ]
+}

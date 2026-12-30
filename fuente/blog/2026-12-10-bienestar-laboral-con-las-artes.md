@@ -20,7 +20,7 @@ El bienestar que se recuerda no es la torta del mes. Es el que se vive con el cu
 ## Ideas que funcionan
 
 ::: pasos
-**Teatro para comunicarse:** escucha, presencia y conversaciones difíciles.
+**[Teatro para empresas](../servicios/talleres-de-teatro-para-empresas.html):** escucha, presencia y conversaciones difíciles.
 **Teatro foro:** una escena real del trabajo que el público cambia.
 **Pausas artísticas:** cinco minutos de ritmo, respiración o improvisación.
 **Coros de empresa:** cantar juntos crea pertenencia.

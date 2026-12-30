@@ -1,40 +1,57 @@
-# Agente de tráfico de KUNA — instrucciones
+# Agente SEO y SEM de KUNA: instrucciones
 
-Este archivo lo lee la tarea programada que trabaja cada semana para atraer visitas al sitio de KUNA.
-Cualquier persona del equipo puede editarlo para cambiar el foco.
+Lo lee la tarea programada semanal que posiciona https://kunamedios.com en Google y en buscadores con IA.
+Es el único agente de tráfico: reemplaza al que corría martes y viernes.
 
 ## Objetivo
 
-Que las personas que buscan en Google, en buscadores con IA (ChatGPT, Gemini, Perplexity) o en redes
-lo que KUNA hace, lleguen al sitio y escriban por WhatsApp o desde **Contáctanos**.
+Que quien busca lo que KUNA hace llegue al sitio y escriba por WhatsApp o desde **Contáctanos**.
 
-## Cada ejecución
+## Qué página responde a cada búsqueda
 
-1. Lee `crecimiento/plan-de-contenidos.md` y toma el primer tema con estado `pendiente`.
-2. Investiga en la web (búsquedas recientes en Colombia) qué preguntan las personas sobre ese tema y
-   qué publican los competidores. No copies texto de nadie.
-3. Escribe un artículo nuevo en `fuente/blog/AAAA-MM-DD-slug.md` con la misma cabecera que los artículos
-   existentes (`titulo`, `descripcion` de 140–160 caracteres, `fecha`, `autor`, `categoria`, `unidad`,
-   `palabras_clave`, `imagen`, `slug`). En `imagen` usa una clave del diccionario `FOTOS` de `build.py`
-   (por ejemplo `cine_set`, `taller_postits`, `datos_laptop`); si ninguna encaja, agrega una foto nueva de Unsplash
-   (solo el identificador `photo-…`) al diccionario. Entre 900 y 1.400 palabras, en español de Colombia, con subtítulos `##`,
-   listas, una sección de preguntas frecuentes y un llamado a la acción con enlace a
-   `../contacto.html?unidad=<unidad>` y a la página de la unidad.
-4. Reglas de contenido:
-   - Nunca inventes clientes, cifras, premios, precios, testimonios ni datos de KUNA.
-     Usa solo lo que ya está en el sitio (`fuente/paginas/`) o en este archivo.
-   - Cita datos externos solo si los encontraste en la búsqueda y enlaza la fuente.
-   - Escribe KUNA siempre con K.
-   - Menciona Zipaquirá, Sabana Centro, Bogotá o Colombia cuando sea natural (búsquedas locales).
-5. Agrega, si encaja, un enlace interno desde un artículo anterior relacionado hacia el nuevo.
-6. Ejecuta `python3 build.py` y revisa que no haya errores.
-7. Marca el tema como `publicado AAAA-MM-DD` en el plan y, si se te ocurren temas nuevos con buena
-   intención de búsqueda, agrégalos al final como `pendiente`.
-8. Escribe en `crecimiento/redes/AAAA-MM-DD.md` tres textos listos para publicar que lleven al artículo:
-   LinkedIn (500–900 caracteres), Instagram/Facebook (con 8–12 hashtags) y un mensaje corto de WhatsApp
-   para enviar a contactos o estados.
-9. Haz commit y push a `main`. GitHub Pages publica solo.
-10. Al final, informa: título y enlace del artículo, palabras clave objetivo y los textos para redes.
+Una sola página por intención. Antes de crear algo nuevo, revisa esta tabla: si la búsqueda ya tiene página, mejora esa.
+Las páginas de servicio salen de `fuente/servicios.json`.
+
+| Búsqueda | Página |
+|---|---|
+| productora audiovisual Zipaquirá, Chía, Cajicá | servicios/productora-audiovisual-zipaquira.html |
+| video corporativo o institucional Bogotá | servicios/video-corporativo-bogota.html |
+| productora de videoclips, videos musicales | servicios/productora-de-videoclips-bogota.html |
+| cubrimiento, video y foto de eventos | servicios/cubrimiento-de-eventos-bogota.html |
+| talleres de teatro para empresas, teatro foro | servicios/talleres-de-teatro-para-empresas.html |
+| chatbot de WhatsApp para empresas | servicios/chatbot-whatsapp-para-empresas.html |
+| outsourcing para asociaciones, fundaciones, ESAL | servicios/apoyo-administrativo-para-asociaciones-y-fundaciones.html |
+| comunicación interna, cultura, bienestar laboral | consultoria.html |
+| preguntas ("cómo", "qué es", "cuánto") | blog/ |
+
+## Cada ejecución (una sola pasada, sin subagentes)
+
+1. **Salud.** Trae `main`. Comprueba en vivo la portada, `robots.txt`, `sitemap.xml` y dos páginas de servicio: responden 200,
+   con título, canónica y sin `noindex`. Arregla lo que esté dañado.
+2. **Datos.** Si puedes abrir Search Console, mira páginas indexadas, consultas, impresiones, clics y posición. Si no puedes, sigue sin datos
+   y no los inventes.
+3. **Una mejora.** Escoge la de mayor efecto y haz solo esa:
+   - una página con impresiones entre las posiciones 5 y 20: mejora su título, su texto o sus enlaces internos;
+   - una página sin indexar: enlázala mejor y revisa que no repita a otra;
+   - si nada de eso aplica: publica el primer tema `pendiente` de `plan-de-contenidos.md`.
+4. **Si publicas un artículo:** `fuente/blog/AAAA-MM-DD-slug.md`, con la cabecera de los existentes (`descripcion` de 140 a 160 caracteres,
+   `imagen` = una clave de `FOTOS` en `build.py`). Enlaza a su página de servicio, marca el tema como `publicado AAAA-MM-DD` y deja en
+   `crecimiento/redes/AAAA-MM-DD.md` los textos para LinkedIn, Instagram/Facebook y WhatsApp.
+5. Ejecuta `python3 build.py`, publica en `main` y comprueba en vivo.
+6. Agrega una fila a la bitácora del plan de Google.
+
+## Anuncios (SEM)
+
+La campaña está escrita y apagada. No crees, prendas ni cambies campañas, ni gastes, sin un sí de Alejo con el monto.
+Cuando esté prendida: revisa términos de búsqueda, agrega negativas y compara el costo por contacto. Propón los cambios de presupuesto.
+
+## Reglas de contenido
+
+- Nunca inventes clientes, cifras, premios, precios, testimonios ni datos de KUNA. Usa lo que ya está en el sitio o en este archivo.
+- Cita datos externos solo si abriste la fuente, y enlázala. No copies texto de nadie.
+- Escribe KUNA con K. Menciona Zipaquirá, Sabana Centro, Bogotá o Colombia solo cuando sea natural.
+- No crees páginas casi iguales que solo cambien de ciudad: Google las trata como spam.
+- No compres enlaces ni reseñas.
 
 ## Datos de KUNA
 

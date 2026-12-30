@@ -9,7 +9,7 @@ palabras_clave: chatbot WhatsApp con IA, chatbot para negocios Colombia, automat
 imagen: redes
 slug: chatbot-de-whatsapp-con-inteligencia-artificial
 ---
-Tus clientes escriben por WhatsApp. Un asistente con IA les responde a cualquier hora, con tu información y con tu tono.
+Tus clientes escriben por WhatsApp. Un [asistente de WhatsApp con IA](../servicios/chatbot-whatsapp-para-empresas.html) les responde a cualquier hora, con tu información y con tu tono.
 
 ::: claves En 30 segundos
 - Entiende lo que la persona escribe con sus propias palabras.

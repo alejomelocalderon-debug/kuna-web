@@ -1,7 +1,7 @@
 # KUNA — sitio web e intranet
 
 Sitio público de KUNA (varias páginas, blog y SEO) e intranet del equipo, publicados con GitHub Pages:
-https://alejomelocalderon-debug.github.io/kuna-web/
+https://kunamedios.com/
 
 ## Cómo se edita el sitio
 
@@ -9,6 +9,7 @@ El sitio se genera con `python3 build.py` (sin librerías externas):
 
 - `fuente/paginas/*.html`: contenido de cada página (Inicio, Historia, Quiénes somos, Consultoría,
   Producción, Gestión e IA, Contacto). Arriba de cada archivo van el título y la descripción para Google.
+- `fuente/servicios.json`: páginas de servicio (`/servicios/`), una por cada búsqueda importante en Google.
 - `fuente/blog/*.md`: artículos del blog en Markdown con su cabecera de datos.
 - `build.py`: plantilla común (menú, pie, metadatos, datos estructurados) y genera `index.html`,
   las páginas, `blog/`, `sitemap.xml`, `feed.xml`, `robots.txt` y `llms.txt`.
@@ -19,8 +20,7 @@ El sitio se genera con `python3 build.py` (sin librerías externas):
 
 ## Crecimiento
 
-`crecimiento/AGENTE.md` y `crecimiento/plan-de-contenidos.md` guían la tarea programada que publica
-artículos y prepara textos para redes cada semana (`crecimiento/redes/`).
+`crecimiento/AGENTE.md` y `crecimiento/plan-de-contenidos.md` guían la tarea programada semanal de SEO y SEM (`crecimiento/redes/`).
 
 ## Intranet
 
