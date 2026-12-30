@@ -1,6 +1,6 @@
 # KUNA — Create the Future
 
-> KUNA es una empresa de Zipaquirá (Cundinamarca, Colombia) con cuatro unidades de negocio: consultoría organizacional (comunicación corporativa, cultura organizacional y bienestar laboral), producción audiovisual (videoclips, largometrajes, cortometrajes, documentales, series y contenido de marca), gestión administrativa y contable con automatización e inteligencia artificial para negocios, y productos digitales propios (KUERPO AI, ATAJO AI, FleetOS).
+> KUNA es una empresa de Zipaquirá (Cundinamarca, Colombia) con cuatro unidades de negocio: consultoría organizacional (comunicación corporativa, cultura organizacional y bienestar laboral), producción audiovisual (videoclips, largometrajes, cortometrajes, documentales, series y contenido de marca), gestión administrativa y contable con automatización e inteligencia artificial para negocios, y productos digitales propios (KUERPO, Atajo IA, FleetOS).
 
 Contacto: WhatsApp +57 322 265 8287 · gerenciageneral@kunamedios.com
 
@@ -14,7 +14,7 @@ Contacto: WhatsApp +57 322 265 8287 · gerenciageneral@kunamedios.com
 - [Consultoría organizacional](https://kunamedios.com/consultoria.html): Comunicación corporativa, cultura y bienestar laboral
 - [Producción audiovisual](https://kunamedios.com/produccion.html): Cine, video, fotografía, diseño, animación, redes, teatro y eventos
 - [Gestión e inteligencia artificial](https://kunamedios.com/gestion.html): Apoyo administrativo y contable, automatización e IA
-- [Productos digitales](https://kunamedios.com/productos.html): Nuestras propias apps y plataformas: KUERPO AI, ATAJO AI y FleetOS
+- [Productos digitales](https://kunamedios.com/productos.html): Nuestras propias apps y plataformas: KUERPO, Atajo IA y FleetOS
 
 ## Blog
 - [Plan de comunicación interna paso a paso (con plantilla para tu empresa)](https://kunamedios.com/blog/plan-de-comunicacion-interna-paso-a-paso.html): Cómo armar un plan de comunicación interna en 7 pasos: diagnóstico, públicos, mensajes, canales, calendario y medición. Incluye plantilla para empresas en Colombia.

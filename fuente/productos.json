@@ -1,13 +1,13 @@
 {
- "_nota": "Productos digitales de KUNA. 'logo': ruta del logo OFICIAL del producto (no recrear). 'url': página pública; si está vacía, el botón lleva a Contacto.",
+ "_nota": "Productos digitales de KUNA. 'logo': ruta del logo OFICIAL del producto (no recrear). 'url': página pública; si está vacía, el botón lleva a Contacto. 'icono': true si el logo es solo el símbolo, para mostrar el nombre al lado.",
  "productos": [
   {
    "id": "kuerpo",
-   "nombre": "KUERPO AI",
-   "logo": "",
-   "url": "",
+   "nombre": "KUERPO",
+   "logo": "assets/img/productos/kuerpo-icono.png",
+   "url": "https://alejomelocalderon-debug.github.io/kuerpo/",
    "linea": "Tu plan de bienestar, hecho con tus respuestas.",
-   "desc": "Plataforma que arma un plan mensual de alimentación, entrenamiento, hábitos y bienestar emocional para cada persona.",
+   "desc": "App con un plan mensual de alimentación, entrenamiento, hábitos y bienestar emocional, hecho para cada persona.",
    "puntos": [
     "Retos para marcar cada día",
     "Una racha que muestra tu constancia",
@@ -21,15 +21,16 @@
     "texto": "#0E1A14",
     "acento": "#0E1A14",
     "boton_texto": "#E4FE39"
-   }
+   },
+   "icono": true
   },
   {
    "id": "atajo",
-   "nombre": "ATAJO AI",
-   "logo": "",
-   "url": "",
+   "nombre": "Atajo IA",
+   "logo": "assets/img/productos/atajo-logo.png",
+   "url": "https://alejomelocalderon-debug.github.io/kits-ia/",
    "linea": "Tú cocinas. La inteligencia artificial atiende lo demás.",
-   "desc": "Kit de inteligencia artificial para restaurantes: un manual con prompts listos y automatizaciones paso a paso.",
+   "desc": "Kits de inteligencia artificial para restaurantes y negocios de comida, con prompts listos y automatizaciones paso a paso. El primero es el Kit de IA para Restaurantes, Volumen 1.",
    "puntos": [
     "Responder WhatsApp más rápido",
     "Cuidar la reputación del restaurante",
@@ -49,12 +50,12 @@
    "nombre": "FleetOS",
    "logo": "",
    "url": "",
-   "linea": "Cada viaje, controlado y legalizado desde el celular.",
-   "desc": "App para conductores de carga y de pasajeros que reúne los soportes de cada viaje hasta su cierre.",
+   "linea": "Las cuentas de cada viaje, claras y a la mano.",
+   "desc": "Portal web y app Android para el transporte de carga en Colombia, para dueños de flota y conductores.",
    "puntos": [
-    "Anticipos",
-    "Soportes de peajes y combustible",
-    "Cumplidos de entrega"
+    "Cuentas de cada viaje",
+    "Mantenimientos",
+    "Novedades de las vías"
    ],
    "formato": "movil",
    "pantalla": "assets/img/productos/fleetos-movil.jpg",

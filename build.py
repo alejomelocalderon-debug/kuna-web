@@ -50,7 +50,7 @@ UNIDADES = [
     ("consultoria", "01", "Consultoría organizacional", "Comunicación corporativa, cultura y bienestar laboral", "consultoria.html"),
     ("produccion", "02", "Producción audiovisual", "Cine, video, fotografía, diseño, animación, redes, teatro y eventos", "produccion.html"),
     ("gestion", "03", "Gestión e inteligencia artificial", "Apoyo administrativo y contable, automatización e IA", "gestion.html"),
-    ("productos", "04", "Productos digitales", "Nuestras propias apps y plataformas: KUERPO AI, ATAJO AI y FleetOS", "productos.html"),
+    ("productos", "04", "Productos digitales", "Nuestras propias apps y plataformas: KUERPO, Atajo IA y FleetOS", "productos.html"),
 ]
 
 # Fotos libres de Unsplash (se cargan desde su CDN). Usar en páginas como {{FOTO:clave}} o {{FOTO:clave:800}}
@@ -521,6 +521,8 @@ def productos_html(r):
         nombre = esc(p["nombre"])
         # Solo logos oficiales: mientras no haya archivo, va el nombre en texto.
         marca = f'<h2 class="prod-marca"><img src="{r}{p["logo"]}" alt="{nombre}"></h2>' if p.get("logo") else f'<h2 class="prod-marca">{nombre}</h2>'
+        if p.get("logo") and p.get("icono"):
+            marca = f'<h2 class="prod-marca prod-marca-icono"><img src="{r}{p["logo"]}" alt="">{nombre}</h2>'
         if p.get("url"):
             boton = f'<a class="btn btn-xl prod-btn" href="{esc(p["url"])}" target="_blank" rel="noopener"><span>Ir a {nombre}</span></a>'
         else:
