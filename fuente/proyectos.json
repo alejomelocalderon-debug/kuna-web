@@ -352,37 +352,12 @@
   },
   {
    "unidad": "gestion",
-   "categoria": "Apps y software",
-   "titulo": "FleetOS",
-   "cliente": "Transporte de carga y pasajeros",
-   "desc": "App para controlar y legalizar los viajes de conductores de carga y de pasajeros: anticipos, soportes de peajes y combustible, cumplidos de entrega y cierre del viaje desde el celular.",
-   "video": "assets/video/fleetos.mp4",
-   "img": "assets/img/proyectos/fleetos-poster.jpg",
-   "destacado": true
-  },
-  {
-   "unidad": "gestion",
    "categoria": "Inteligencia artificial",
    "titulo": "Zipa Lo Tiene",
    "cliente": "Zipa Lo Tiene",
    "desc": "Asistente de WhatsApp con inteligencia artificial para la vitrina comercial de Zipaquirá: entiende lo que la persona busca y la conecta con los negocios.",
-   "img": "assets/img/proyectos/zipa.jpg"
-  },
-  {
-   "unidad": "gestion",
-   "categoria": "Inteligencia artificial",
-   "titulo": "KUERPO AI",
-   "cliente": "Producto propio",
-   "desc": "Plataforma de bienestar que arma un plan mensual de alimentación, entrenamiento, hábitos y bienestar emocional a partir de las respuestas de cada persona.",
-   "img": "assets/img/proyectos/kuerpo.jpg"
-  },
-  {
-   "unidad": "gestion",
-   "categoria": "Inteligencia artificial",
-   "titulo": "Atajo IA",
-   "cliente": "Producto propio",
-   "desc": "Kit de inteligencia artificial para restaurantes: manual con prompts listos y automatizaciones paso a paso.",
-   "img": "assets/img/proyectos/atajo.jpg"
+   "img": "assets/img/proyectos/zipa.jpg",
+   "destacado": true
   },
   {
    "unidad": "gestion",

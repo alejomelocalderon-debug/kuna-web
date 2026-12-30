@@ -499,6 +499,12 @@ gl_FragColor=vec4(col,1.);}`;
     addEventListener('scroll', mover, { passive: true }); mover();
   }
 
+  /* ---------- Productos digitales: el video solo corre a la vista ---------- */
+  $$('[data-prod-video]').forEach((v) => {
+    if (reducido) { v.controls = true; return; }
+    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .3 }).observe(v);
+  });
+
   /* ---------- Capa audiovisual ---------- */
   // Filtro "térmico" (mapa de color de marca) para recortes artísticos
   if (!document.getElementById('termico')) {
@@ -558,7 +564,7 @@ gl_FragColor=vec4(col,1.);}`;
   if (form) {
     const pedida = new URLSearchParams(location.search).get('unidad');
     if (pedida) { const r = form.querySelector(`input[name=unidad][value="${pedida}"]`); if (r) r.checked = true; }
-    const NOMBRES = { consultoria: 'Consultoría organizacional', produccion: 'Producción audiovisual', gestion: 'Gestión e inteligencia artificial', proposito: 'KUNA con Propósito', otro: 'Otro tema' };
+    const NOMBRES = { consultoria: 'Consultoría organizacional', produccion: 'Producción audiovisual', gestion: 'Gestión e inteligencia artificial', productos: 'Productos digitales', proposito: 'KUNA con Propósito', otro: 'Otro tema' };
     let via = 'whatsapp';
     $$('button[type=submit]', form).forEach((b) => b.addEventListener('click', () => (via = b.dataset.via)));
     form.addEventListener('submit', (e) => {

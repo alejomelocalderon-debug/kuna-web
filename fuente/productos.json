@@ -1,0 +1,71 @@
+{
+ "_nota": "Productos digitales de KUNA. 'logo': ruta del logo OFICIAL del producto (no recrear). 'url': página pública; si está vacía, el botón lleva a Contacto.",
+ "productos": [
+  {
+   "id": "kuerpo",
+   "nombre": "KUERPO AI",
+   "logo": "",
+   "url": "",
+   "linea": "Tu plan de bienestar, hecho con tus respuestas.",
+   "desc": "Plataforma que arma un plan mensual de alimentación, entrenamiento, hábitos y bienestar emocional para cada persona.",
+   "puntos": [
+    "Retos para marcar cada día",
+    "Una racha que muestra tu constancia",
+    "Un plan nuevo cada mes según cómo te fue"
+   ],
+   "formato": "movil",
+   "pantalla": "assets/img/proyectos/kuerpo-movil.jpg",
+   "imagen": "assets/img/proyectos/kuerpo.jpg",
+   "colores": {
+    "fondo": "#E4FE39",
+    "texto": "#0E1A14",
+    "acento": "#0E1A14",
+    "boton_texto": "#E4FE39"
+   }
+  },
+  {
+   "id": "atajo",
+   "nombre": "ATAJO AI",
+   "logo": "",
+   "url": "",
+   "linea": "Tú cocinas. La inteligencia artificial atiende lo demás.",
+   "desc": "Kit de inteligencia artificial para restaurantes: un manual con prompts listos y automatizaciones paso a paso.",
+   "puntos": [
+    "Responder WhatsApp más rápido",
+    "Cuidar la reputación del restaurante",
+    "Controlar los costos"
+   ],
+   "formato": "ventana",
+   "pantalla": "assets/img/proyectos/atajo.jpg",
+   "colores": {
+    "fondo": "#FCF3EE",
+    "texto": "#2A1712",
+    "acento": "#C93A28",
+    "boton_texto": "#FFFFFF"
+   }
+  },
+  {
+   "id": "fleetos",
+   "nombre": "FleetOS",
+   "logo": "",
+   "url": "",
+   "linea": "Cada viaje, controlado y legalizado desde el celular.",
+   "desc": "App para conductores de carga y de pasajeros que reúne los soportes de cada viaje hasta su cierre.",
+   "puntos": [
+    "Anticipos",
+    "Soportes de peajes y combustible",
+    "Cumplidos de entrega"
+   ],
+   "formato": "movil",
+   "pantalla": "assets/img/productos/fleetos-movil.jpg",
+   "video": "assets/video/fleetos.mp4",
+   "poster": "assets/img/proyectos/fleetos-poster.jpg",
+   "colores": {
+    "fondo": "#0C2029",
+    "texto": "#FFFFFF",
+    "acento": "#B08950",
+    "boton_texto": "#0E1116"
+   }
+  }
+ ]
+}
