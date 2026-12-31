@@ -230,7 +230,7 @@ def bloque_html(tipo, arg, lineas):
         firma = f'<cite>{md_linea(arg)}</cite>' if arg else ""
         return f'<blockquote class="nl-cita reveal"><p>{md_linea(" ".join(filas))}</p>{firma}</blockquote>'
     if tipo == "pasos":
-        lis = "".join(f'<li class="reveal"><span>{i:02d}</span><div>{md_linea(f.lstrip("-* "))}</div></li>' for i, f in enumerate(filas, 1))
+        lis = "".join(f'<li class="reveal"><span>{i:02d}</span><div>{md_linea(re.sub(r"^[-*]\s+", "", f.strip()))}</div></li>' for i, f in enumerate(filas, 1))
         return f'<ol class="nl-pasos">{lis}</ol>'
     if tipo == "tip":
         return f'<aside class="nl-tip reveal"><p class="nl-k-t">{md_linea(arg or "Tip KUNA")}</p><p>{md_linea(" ".join(filas))}</p></aside>'
@@ -701,20 +701,36 @@ def caja_suscripcion(r, origen="blog"):
 </form>"""
 
 
+# Figuras del blog (assets/img/recortes). Rotan por edición para no repetir las mismas caras; sumar nuevas al final.
+RECORTES_PORTADA = {
+    "consultoria": ["megafono", "actor", "consultora"],
+    "produccion": ["fotografa", "director", "camara-set"],
+    "gestion": ["analista", "llamada", "ejecutiva"],
+}
+RECORTES_ARTE = [
+    "silla-director", "celular", "claqueta", "consultora", "microfono", "llamada", "camara-cine", "megafono",
+    "bailarina", "proposito", "actor", "saxofonista", "cantante", "bailarin", "proyector", "actriz",
+    "camarografo", "camara-set", "gala", "escena", "ballet", "mascara", "breakdance", "actriz-epoca",
+    "director", "fotografa", "ejecutiva", "lector",
+]
+
+
 def pagina_articulo(a, todos):
     r = "../"
     u = UNIDAD_INFO.get(a.get("unidad", ""), UNIDADES[1])
     indice = "".join(f'<li><a href="#{i}"><span>{n:02d}</span>{esc(t)}</a></li>' for n, (i, t) in enumerate(a["indice"], 1))
     relacionados = [x for x in todos if x["slug"] != a["slug"]][:2]
     rel = "".join(tarjeta_articulo(x, r) for x in relacionados)
-    recorte = u[0] if u[0] in ("consultoria", "produccion", "gestion") else "produccion"
-    texto_fig = {"consultoria": "CULTURA", "produccion": "ACCIÓN", "gestion": "DATOS"}[recorte]
+    unidad = u[0] if u[0] in RECORTES_PORTADA else "produccion"
+    texto_fig = {"consultoria": "CULTURA", "produccion": "ACCIÓN", "gestion": "DATOS"}[unidad]
+    previos = sum(1 for x in todos if x.get("unidad") == a.get("unidad") and x["edicion"] < a["edicion"])
+    recorte = RECORTES_PORTADA[unidad][previos % len(RECORTES_PORTADA[unidad])]
     url = f"{SITE_URL}/blog/{a['slug']}.html"
-    ARTE = ["escena", "claqueta", "camarografo", "microfono", "telefono", "equipo", "lector", "proposito", "consultoria", "gestion", "produccion", "alejo-set"]
+    arte = [x for x in RECORTES_ARTE if x != recorte]
     partes = re.split(r'(?=<h2 id="[^"]*" class="nl-sec">)', a["html"])
     html_esc = partes[0]
     for n, parte in enumerate(partes[1:]):
-        fig = ARTE[(a["edicion"] * 3 + n) % len(ARTE)]
+        fig = arte[((a["edicion"] - 1) * 4 + n) % len(arte)]
         lado = "izq" if n % 2 == 0 else "der"
         html_esc += (f'<section class="nl-esc nl-esc-{lado}"><figure class="nl-arte reveal" data-remolino aria-hidden="true">'
                      f'<img src="{r}assets/img/recortes/{fig}.webp" alt="" loading="lazy"></figure><div class="nl-esc-txt">{parte}</div></section>')

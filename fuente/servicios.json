@@ -3,7 +3,7 @@
  "servicios": [
   {
    "slug": "productora-audiovisual-zipaquira",
-   "unidad": "produccion", "recorte": "camarografo", "palabra": "RODAJE",
+   "unidad": "produccion", "recorte": "camara-cine", "palabra": "RODAJE",
    "corto": "Productora audiovisual en Zipaquirá",
    "titulo": "Productora audiovisual en Zipaquirá, Chía y Cajicá",
    "descripcion": "Productora audiovisual con sede en Zipaquirá: video para empresas, fotografía, cine y contenido para redes en Chía, Cajicá y toda Sabana Centro. Cotiza por WhatsApp.",
@@ -31,7 +31,7 @@
   {
    "slug": "video-corporativo-bogota",
    "tambien": ["consultoria"],
-   "unidad": "produccion", "recorte": "produccion", "palabra": "ACCIÓN",
+   "unidad": "produccion", "recorte": "camarografo", "palabra": "ACCIÓN",
    "corto": "Video corporativo en Bogotá",
    "titulo": "Video corporativo en Bogotá para empresas",
    "descripcion": "Producción de video corporativo e institucional en Bogotá y Sabana Centro: guion, rodaje, edición y versiones para redes. Trabajos para Brinsa y Decathlon.",
@@ -58,7 +58,7 @@
   },
   {
    "slug": "productora-de-videoclips-bogota",
-   "unidad": "produccion", "recorte": "microfono", "palabra": "PLAY",
+   "unidad": "produccion", "recorte": "cantante", "palabra": "PLAY",
    "corto": "Productora de videoclips",
    "titulo": "Productora de videoclips en Bogotá y Zipaquirá",
    "descripcion": "Producción de videoclips para artistas en Bogotá, Zipaquirá y Colombia: concepto visual, dirección, rodaje, edición, color y piezas verticales para el estreno.",
@@ -86,7 +86,7 @@
   {
    "slug": "cubrimiento-de-eventos-bogota",
    "tambien": ["consultoria"],
-   "unidad": "produccion", "recorte": "claqueta", "palabra": "EN VIVO",
+   "unidad": "produccion", "recorte": "saxofonista", "palabra": "EN VIVO",
    "corto": "Cubrimiento de eventos",
    "titulo": "Cubrimiento de eventos en Bogotá: video y fotografía",
    "descripcion": "Video y fotografía para eventos corporativos, premiaciones y festivales en Bogotá y Sabana Centro: entrevistas, backstage, resumen y clips para redes.",
@@ -113,7 +113,7 @@
   },
   {
    "slug": "talleres-de-teatro-para-empresas",
-   "unidad": "consultoria", "recorte": "escena", "palabra": "ESCENA",
+   "unidad": "consultoria", "recorte": "actriz", "palabra": "ESCENA",
    "corto": "Talleres de teatro para empresas",
    "titulo": "Talleres de teatro para empresas en Bogotá",
    "descripcion": "Talleres de teatro para empresas en Bogotá, Sabana Centro y toda Colombia: comunicación, liderazgo, integración y teatro foro para equipos y cajas de compensación.",
@@ -141,7 +141,7 @@
   },
   {
    "slug": "chatbot-whatsapp-para-empresas",
-   "unidad": "gestion", "recorte": "telefono", "palabra": "24/7",
+   "unidad": "gestion", "recorte": "celular", "palabra": "24/7",
    "corto": "Chatbot de WhatsApp para empresas",
    "titulo": "Chatbot de WhatsApp con IA para empresas en Colombia",
    "descripcion": "Creamos tu chatbot de WhatsApp con IA: responde, recomienda, agenda y pasa a una persona. Hecho a la medida en Colombia. Conoce el caso Zipa Lo Tiene.",
