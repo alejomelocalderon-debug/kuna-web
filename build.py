@@ -51,7 +51,7 @@ UNIDADES = [
     ("consultoria", "01", "Consultoría organizacional", "Comunicación corporativa, cultura y bienestar laboral", "consultoria.html"),
     ("produccion", "02", "Producción audiovisual", "Cine, video, fotografía, diseño, animación, redes, teatro y eventos", "produccion.html"),
     ("gestion", "03", "Gestión e inteligencia artificial", "Apoyo administrativo y contable, automatización e IA", "gestion.html"),
-    ("productos", "04", "Productos digitales", "Nuestras propias apps y plataformas: KUERPO, Atajo IA y Trukango", "productos.html"),
+    ("productos", "04", "Productos digitales", "Nuestras propias apps y plataformas: KUERPO, Atajo IA, Trukango y Revuelo", "productos.html"),
 ]
 
 # Fotos libres de Unsplash (se cargan desde su CDN). Usar en páginas como {{FOTO:clave}} o {{FOTO:clave:800}}
@@ -608,10 +608,10 @@ def leer_productos():
 
 def aparatos_html(r):
     """Pantallas reales de los productos, en profundidad (portada y tarjeta de la unidad)."""
-    capas = {"atajo": 14, "trukango": 26, "kuerpo": 40}
+    capas = {"atajo": 14, "trukango": 26, "revuelo": 32, "kuerpo": 40}
     return "".join(
         f'<span class="ap ap-{p["id"]} ap-{p["formato"]}" data-d="{capas.get(p["id"], 20)}"><img src="{r}{p["pantalla"]}" alt=""></span>'
-        for p in leer_productos())
+        for p in leer_productos() if p.get("pantalla"))
 
 
 def productos_html(r):
@@ -625,11 +625,15 @@ def productos_html(r):
             marca = f'<h2 class="prod-marca prod-marca-icono"><img src="{r}{p["logo"]}" alt="">{nombre}</h2>'
         if p.get("url"):
             boton = f'<a class="btn btn-xl prod-btn" href="{esc(p["url"])}" target="_blank" rel="noopener"><span>Ir a {nombre}</span></a>'
+        elif p.get("nota"):
+            boton = f'<p class="prod-nota">{esc(p["nota"])}</p>'
         else:
             boton = f'<a class="btn btn-xl prod-btn" href="{r}contacto.html?unidad=productos"><span>Pregúntanos por {nombre}</span></a>'
         puntos = "".join(f"<li>{esc(x)}</li>" for x in p["puntos"])
         if p.get("video"):
             media = f'<video src="{r}{p["video"]}" poster="{r}{p["poster"]}" muted loop playsinline preload="none" data-prod-video aria-hidden="true"></video>'
+        elif not p.get("pantalla"):
+            media = f'<img src="{r}{p["logo"]}" alt="" loading="lazy">'
         else:
             media = f'<img src="{r}{p.get("imagen") or p["pantalla"]}" alt="Pantalla de {nombre}" loading="lazy">'
         extra = f'<span class="ap ap-movil prod-movil"><img src="{r}{p["pantalla"]}" alt="" loading="lazy"></span>' if p["formato"] == "movil" and not p.get("video") else ""
@@ -638,7 +642,7 @@ def productos_html(r):
             f'<section class="prod" id="{p["id"]}" style="--pf:{c["fondo"]};--pt:{c["texto"]};--pa:{c["acento"]};--pb:{c["boton_texto"]}">'
             f'<div class="wrap prod-in"><div class="prod-txt">{marca}<p class="prod-linea">{esc(p["linea"])}</p>'
             f'<p class="prod-desc">{esc(p["desc"])}</p><ul class="prod-puntos">{puntos}</ul>{boton}</div>'
-            f'<div class="prod-vis reveal"><span class="prod-pantalla">{media}</span>{extra}</div></div></section>')
+            f'<div class="prod-vis reveal"><span class="prod-pantalla{" prod-solo-logo" if not p.get("pantalla") else ""}">{media}</span>{extra}</div></div></section>')
     return "".join(franjas)
 
 

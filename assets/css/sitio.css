@@ -1280,12 +1280,14 @@ iframe.pc-prev{width:178%;height:178%;left:-39%;top:-39%}
 .ap-ventana{aspect-ratio:800/506;border:.25em solid #05090C;border-radius:.8em}
 .aparatos .ap-atajo{width:74%;left:0;top:20%;rotate:-7deg;z-index:2}
 .aparatos .ap-trukango{height:70%;right:7%;top:8%;rotate:9deg;z-index:3}
+.aparatos .ap-revuelo{width:52%;left:-5%;bottom:7%;rotate:5deg;z-index:3}
 .aparatos .ap-kuerpo{height:80%;left:38%;bottom:4%;rotate:-3deg;z-index:4}
 .hr-aparatos{aspect-ratio:1;font-size:clamp(9px,1.1vw,17px)}
 .unidad-figura.aparatos{left:50%;right:auto;width:300px;margin-left:-150px;font-size:9px}
 .unidad-figura .ap{transition:translate .8s cubic-bezier(.2,.8,.2,1),rotate .8s cubic-bezier(.2,.8,.2,1)}
 .unidad:hover .ap-atajo{translate:-18px 0;rotate:-11deg}
 .unidad:hover .ap-trukango{translate:18px -8px;rotate:13deg}
+.unidad:hover .ap-revuelo{translate:-14px 6px;rotate:9deg}
 .unidad:hover .ap-kuerpo{translate:0 -10px;rotate:0deg}
 /* Una franja por producto, con su propio color */
 .prod{background:var(--pf);color:var(--pt);padding:clamp(72px,9vw,130px) 0;overflow:hidden;scroll-margin-top:60px}
@@ -1338,3 +1340,5 @@ iframe.pc-prev{width:178%;height:178%;left:-39%;top:-39%}
 
 /* Portada de artículos: el texto a la izquierda, sin tapar la cara de la figura */
 @media (min-width:981px){.es-newsletter .art-hero-in{max-width:1240px}.es-newsletter .art-hero-in>*{max-width:min(54%,660px)}.es-newsletter .art-hero h1{font-size:clamp(34px,4.2vw,58px)}}
+.prod-solo-logo{width:min(58%,340px);margin-inline:auto;border-radius:22%;rotate:-5deg}
+.prod-nota{font-weight:700;color:var(--pa)}

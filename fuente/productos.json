@@ -1,5 +1,5 @@
 {
- "_nota": "Productos digitales de KUNA. 'logo': ruta del logo OFICIAL del producto (no recrear). 'url': página pública; si está vacía, el botón lleva a Contacto. 'icono': true si el logo es solo el símbolo, para mostrar el nombre al lado.",
+ "_nota": "Productos digitales de KUNA. 'logo': ruta del logo OFICIAL del producto (no recrear). 'url': página pública; si está vacía, el botón lleva a Contacto. 'icono': true si el logo es solo el símbolo, para mostrar el nombre al lado. 'pantalla' vacía: se muestra el logo en grande. 'nota': texto en lugar del botón cuando no hay 'url'.",
  "productos": [
   {
    "id": "kuerpo",
@@ -65,6 +65,28 @@
     "boton_texto": "#0B1A14"
    },
    "imagen": "assets/img/productos/trukango.jpg"
+  },
+  {
+   "id": "revuelo",
+   "nombre": "Revuelo",
+   "logo": "assets/img/productos/revuelo-icono.png",
+   "icono": true,
+   "url": "",
+   "linea": "Todas tus redes, en un solo lugar.",
+   "desc": "Revuelo reúne las redes de todos tus proyectos en un solo lugar. Creado para quienes manejan varias marcas a la vez.",
+   "puntos": [
+    "Un perfil por proyecto",
+    "Publicaciones programadas",
+    "Estadísticas claras"
+   ],
+   "formato": "logo",
+   "colores": {
+    "fondo": "#C41C62",
+    "texto": "#FFFFFF",
+    "acento": "#FFEF4B",
+    "boton_texto": "#2A0540"
+   },
+   "nota": "Por ahora es de uso interno."
   }
  ]
 }
