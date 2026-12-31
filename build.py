@@ -637,6 +637,8 @@ def productos_html(r):
         else:
             media = f'<img src="{r}{p.get("imagen") or p["pantalla"]}" alt="Pantalla de {nombre}" loading="lazy">'
         extra = f'<span class="ap ap-movil prod-movil"><img src="{r}{p["pantalla"]}" alt="" loading="lazy"></span>' if p["formato"] == "movil" and not p.get("video") else ""
+        if p.get("mas"):
+            extra += '<span class="prod-mas">' + "".join(f'<img src="{r}{x}" alt="" loading="lazy">' for x in p["mas"]) + '</span>'
         c = p["colores"]
         franjas.append(
             f'<section class="prod" id="{p["id"]}" style="--pf:{c["fondo"]};--pt:{c["texto"]};--pa:{c["acento"]};--pb:{c["boton_texto"]}">'

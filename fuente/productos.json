@@ -1,5 +1,5 @@
 {
- "_nota": "Productos digitales de KUNA. 'logo': ruta del logo OFICIAL del producto (no recrear). 'url': página pública; si está vacía, el botón lleva a Contacto. 'icono': true si el logo es solo el símbolo, para mostrar el nombre al lado. 'pantalla' vacía: se muestra el logo en grande. 'nota': texto en lugar del botón cuando no hay 'url'.",
+ "_nota": "Productos digitales de KUNA. 'logo': ruta del logo OFICIAL del producto (no recrear). 'url': página pública; si está vacía, el botón lleva a Contacto. 'icono': true si el logo es solo el símbolo, para mostrar el nombre al lado. 'pantalla' vacía: se muestra el logo en grande. 'nota': texto en lugar del botón cuando no hay 'url'. 'mas': pantallas pequeñas adicionales.",
  "productos": [
   {
    "id": "kuerpo",
@@ -79,14 +79,19 @@
     "Publicaciones programadas",
     "Estadísticas claras"
    ],
-   "formato": "logo",
+   "formato": "ventana",
    "colores": {
     "fondo": "#C41C62",
     "texto": "#FFFFFF",
     "acento": "#FFEF4B",
     "boton_texto": "#2A0540"
    },
-   "nota": "Por ahora es de uso interno."
+   "nota": "Por ahora es de uso interno.",
+   "pantalla": "assets/img/productos/revuelo.jpg",
+   "mas": [
+    "assets/img/productos/revuelo-planetas.jpg",
+    "assets/img/productos/revuelo-munecos.jpg"
+   ]
   }
  ]
 }
