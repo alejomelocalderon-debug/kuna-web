@@ -487,7 +487,7 @@ gl_FragColor=vec4(col,1.);}`;
       sale();
       const media = yt ? `<div class="modal-media"><iframe src="${ytUrl(yt, true)}" title="${$('.pc-t', c).textContent}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>`
         : vid ? `<div class="modal-media"><video src="${vid}" autoplay controls playsinline style="width:100%;display:block"></video></div>`
-        : `<div class="modal-media modal-poster">${vis.outerHTML}<span class="modal-pronto">Video próximamente</span></div>`;
+        : `<div class="modal-media modal-poster">${vis.outerHTML}${'sinVideo' in c.dataset ? '' : '<span class="modal-pronto">Video próximamente</span>'}</div>`;
       modal(`${media}<div class="modal-txt"><p class="eyebrow">${$('.pc-cat', c).textContent}</p><h3>${$('.pc-t', c).textContent}</h3>${$('.pc-cli', c) ? `<p class="modal-cli">${$('.pc-cli', c).textContent}</p>` : ''}${$('.pc-detalle', c).innerHTML}</div>`);
     });
   });
