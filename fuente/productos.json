@@ -4,7 +4,7 @@
   {
    "id": "kuerpo",
    "nombre": "KUERPO",
-   "logo": "assets/img/productos/kuerpo-icono.png",
+   "logo": "assets/img/productos/kuerpo-logo.svg",
    "url": "https://alejomelocalderon-debug.github.io/kuerpo/",
    "linea": "Tu plan de bienestar, hecho con tus respuestas.",
    "desc": "App con un plan mensual de alimentación, entrenamiento, hábitos y bienestar emocional, hecho para cada persona.",
@@ -21,8 +21,7 @@
     "texto": "#0E1A14",
     "acento": "#0E1A14",
     "boton_texto": "#E4FE39"
-   },
-   "icono": true
+   }
   },
   {
    "id": "atajo",
