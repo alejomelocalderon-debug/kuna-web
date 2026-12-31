@@ -74,4 +74,4 @@ Cuando esté prendida: revisa términos de búsqueda, agrega negativas y compara
 
 ## Extensión y estilo (pedido de Alejo, 19 dic)
 - Artículos cortos y fáciles de leer: máximo 350 palabras, frases cortas, 3 o 4 secciones `##`, cada una de 1 a 3 frases más un bloque visual. Nada de textos largos.
-- Cada sección se muestra como escena en zigzag con un recorte artístico; no hace falta indicar imágenes.
+- Cada sección se muestra como escena en zigzag con un recorte artístico; no hace falta indicar imágenes. Las figuras rotan solas (`RECORTES_ARTE` y `RECORTES_PORTADA` en `build.py`).
