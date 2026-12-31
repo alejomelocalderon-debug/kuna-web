@@ -230,7 +230,7 @@ def bloque_html(tipo, arg, lineas):
         firma = f'<cite>{md_linea(arg)}</cite>' if arg else ""
         return f'<blockquote class="nl-cita reveal"><p>{md_linea(" ".join(filas))}</p>{firma}</blockquote>'
     if tipo == "pasos":
-        lis = "".join(f'<li class="reveal"><span>{i:02d}</span><div>{md_linea(f.lstrip("-* "))}</div></li>' for i, f in enumerate(filas, 1))
+        lis = "".join(f'<li class="reveal"><span>{i:02d}</span><div>{md_linea(re.sub(r"^[-*]\s+", "", f.strip()))}</div></li>' for i, f in enumerate(filas, 1))
         return f'<ol class="nl-pasos">{lis}</ol>'
     if tipo == "tip":
         return f'<aside class="nl-tip reveal"><p class="nl-k-t">{md_linea(arg or "Tip KUNA")}</p><p>{md_linea(" ".join(filas))}</p></aside>'
