@@ -499,7 +499,8 @@ def tarjetas_proyecto(datos, r):
             img = r + img
         if yt and not img:
             img = f"https://i.ytimg.com/vi/{yt}/hqdefault.jpg"
-        visual = f'<img class="pc-img" src="{img}" alt="" loading="lazy">' if img else ""
+        pos = f' style="object-position:{p["pos"]}"' if p.get("pos") else ""  # encuadre de afiches verticales
+        visual = f'<img class="pc-img" src="{img}" alt="" loading="lazy"{pos}>' if img else ""
         if p.get("logo"):
             visual += f'<img class="pc-logo" src="{p["logo"]}" alt="{esc(p.get("cliente") or p["titulo"])}" loading="lazy">'
         sin_img = not img and not p.get("logo")
@@ -511,7 +512,7 @@ def tarjetas_proyecto(datos, r):
         cli = f'<span class="pc-cli">{esc(p["cliente"])}</span>' if p.get("cliente") else ""
         marca = '<span class="pc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' if (yt or p.get("video")) else ""
         tarjetas.append(
-            f'<article class="pcard reveal{" pc-dest" if p.get("destacado") else ""}{" pc-poster" if sin_img else ""}" data-cat="{slugify(p["categoria"])}" data-yt="{yt}"{video} style="--i:{i % 6}">'
+            f'<article class="pcard reveal{" pc-dest" if p.get("destacado") else ""}{" pc-poster" if sin_img else ""}" data-cat="{slugify(p["categoria"])}" data-yt="{yt}"{video}{" data-sin-video" if p.get("sin_video") else ""} style="--i:{i % 6}">'
             f'<button type="button" class="pc-btn" data-cursor="{"Ver" if (yt or p.get("video")) else "Leer"}" aria-label="Ver {esc(p["titulo"])}">'
             f'<span class="pc-visual {p.get("fondo", "fo-5")}">{visual}<span class="pc-obt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>{marca}</span>'
             f'<span class="pc-info"><span class="pc-cat">{esc(meta)}</span><span class="pc-t">{esc(p["titulo"])}</span>'

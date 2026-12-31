@@ -45,6 +45,17 @@
   {
    "unidad": "consultoria",
    "categoria": "Comunicación corporativa",
+   "titulo": "Logística que funciona de verdad",
+   "cliente": "Solvexa",
+   "desc": "Piezas para el LinkedIn de Solvexa: gráfica, carrusel y video con un mismo mensaje de marca.",
+   "img": "assets/img/proyectos/solvexa-linkedin.jpg",
+   "anio": "2026",
+   "youtube": "",
+   "sin_video": true
+  },
+  {
+   "unidad": "consultoria",
+   "categoria": "Comunicación corporativa",
    "titulo": "Meta de ventas",
    "cliente": "Brinsa",
    "desc": "Comunicación corporativa para acompañar y celebrar la meta de ventas de Brinsa.",
@@ -90,6 +101,19 @@
    "desc": "Cortometraje ganador de la convocatoria Historias del Cambio del Ministerio TIC. Uno de los proyectos más importantes de KUNA.",
    "fondo": "fv-monte",
    "destacado": true,
+   "youtube": "",
+   "img": "assets/img/proyectos/lo-que-guarda-el-monte.jpg",
+   "pos": "50% 62%",
+   "anio": "2026"
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Series y TV",
+   "titulo": "No Estás Solo",
+   "cliente": "Serie original de KUNA",
+   "desc": "Historias de terror animadas en español, para adolescentes y adultos, con narración actuada y clips verticales para redes.",
+   "img": "assets/img/proyectos/no-estas-solo.jpg",
+   "pos": "0% 50%",
    "youtube": ""
   },
   {
@@ -114,6 +138,15 @@
   },
   {
    "unidad": "produccion",
+   "categoria": "Series y TV",
+   "titulo": "Cachivarte",
+   "cliente": "Serie original de KUNA",
+   "desc": "Programa de arte para niños de Latinoamérica. Ali Colores, el títere Retazo y Los Cachivaches, objetos que cobraron vida, proponen manualidades, un dato curioso y un número de baile, teatro, música, danza o circo en cada capítulo.",
+   "img": "assets/img/proyectos/cachivarte.jpg",
+   "youtube": ""
+  },
+  {
+   "unidad": "produccion",
    "categoria": "Corporativo y comercial",
    "titulo": "Video de los 30 años",
    "cliente": "",
@@ -134,6 +167,18 @@
   {
    "unidad": "produccion",
    "categoria": "Fotografía",
+   "titulo": "Fotografía corporativa Solvexa",
+   "cliente": "Solvexa",
+   "desc": "Fotografía de la flota y la operación de Solvexa para sus piezas de comunicación.",
+   "img": "assets/img/proyectos/solvexa-fotografia.jpg",
+   "pos": "50% 70%",
+   "anio": "2026",
+   "youtube": "",
+   "sin_video": true
+  },
+  {
+   "unidad": "produccion",
+   "categoria": "Fotografía",
    "titulo": "Sesión de fotos corporativas",
    "cliente": "",
    "desc": "Sesión de fotografía corporativa: retratos y equipos de trabajo.",
@@ -146,9 +191,11 @@
    "titulo": "Premios Bravo",
    "cliente": "Premios Bravo",
    "desc": "Entrevistas a las maestras y maestros homenajeados, backstage de la ceremonia y coordinación administrativa de la edición 2026.",
-   "logo": "https://premiosbravo.com.co/wp-content/uploads/2025/06/logo-bravo-blanco-amarillo.png.webp",
    "fondo": "fo-bravo",
-   "youtube": ""
+   "youtube": "",
+   "img": "assets/img/proyectos/premios-bravo-2026.jpg",
+   "pos": "50% 61%",
+   "anio": "2026"
   },
   {
    "unidad": "produccion",
