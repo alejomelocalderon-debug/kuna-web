@@ -10,6 +10,7 @@ El sitio se genera con `python3 build.py` (sin librerías externas):
 - `fuente/paginas/*.html`: contenido de cada página (Inicio, Historia, Quiénes somos, Consultoría,
   Producción, Gestión e IA, Contacto). Arriba de cada archivo van el título y la descripción para Google.
 - `fuente/servicios.json`: páginas de servicio (`/servicios/`), una por cada búsqueda importante en Google.
+- `fuente/videos.json`: videos verticales de cada unidad (`{{VIDEOS:unidad}}`); un artículo muestra el suyo con `video: id` en su cabecera.
 - `fuente/blog/*.md`: artículos del blog en Markdown con su cabecera de datos.
 - `build.py`: plantilla común (menú, pie, metadatos, datos estructurados) y genera `index.html`,
   las páginas, `blog/`, `sitemap.xml`, `feed.xml`, `robots.txt` y `llms.txt`.

@@ -512,13 +512,37 @@ def tarjetas_proyecto(datos, r):
         cli = f'<span class="pc-cli">{esc(p["cliente"])}</span>' if p.get("cliente") else ""
         marca = '<span class="pc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' if (yt or p.get("video")) else ""
         tarjetas.append(
-            f'<article class="pcard reveal{" pc-dest" if p.get("destacado") else ""}{" pc-poster" if sin_img else ""}" data-cat="{slugify(p["categoria"])}" data-yt="{yt}"{video}{" data-sin-video" if p.get("sin_video") else ""} style="--i:{i % 6}">'
+            f'<article class="pcard reveal{" pc-dest" if p.get("destacado") else ""}{" pc-poster" if sin_img else ""}" data-cat="{slugify(p["categoria"])}" data-yt="{yt}"{video}{" data-sin-video" if p.get("sin_video") else ""}{" data-vertical" if p.get("vertical") else ""} style="--i:{i % 6}">'
             f'<button type="button" class="pc-btn" data-cursor="{"Ver" if (yt or p.get("video")) else "Leer"}" aria-label="Ver {esc(p["titulo"])}">'
             f'<span class="pc-visual {p.get("fondo", "fo-5")}">{visual}<span class="pc-obt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>{marca}</span>'
             f'<span class="pc-info"><span class="pc-cat">{esc(meta)}</span><span class="pc-t">{esc(p["titulo"])}</span>'
             f'{cli}</span></button>'
             f'<div class="pc-detalle" hidden><p>{esc(p["desc"])}</p></div></article>')
     return tarjetas
+
+
+# ---------------------------------------------------------------------------
+# Videos verticales propios (fuente/videos.json)
+# ---------------------------------------------------------------------------
+
+def leer_videos():
+    return {v["id"]: v for v in json.loads(leer(os.path.join(FUENTE, "videos.json")))["videos"]}
+
+
+def video_jsonld(v):
+    return {"@type": "VideoObject", "name": v["titulo"], "description": v["desc"], "uploadDate": v["fecha"] + "T08:00:00-05:00",
+            "duration": f"PT{v['duracion']}S", "inLanguage": "es", "publisher": {"@id": SITE_URL + "/#kuna"},
+            "thumbnailUrl": f"{SITE_URL}/assets/img/videos/{v['id']}.jpg", "contentUrl": f"{SITE_URL}/assets/video/{v['id']}.mp4"}
+
+
+def videos_html(unidad, r):
+    tarjetas = "".join(
+        f'<button type="button" class="vcard reveal" data-video="{r}assets/video/{v["id"]}.mp4" data-cursor="Ver" style="--i:{i}" aria-label="Ver el video: {esc(v["titulo"])}">'
+        f'<span class="vc-visual"><img src="{r}assets/img/videos/{v["id"]}.jpg" alt="" width="720" height="1280" loading="lazy">'
+        f'<span class="pc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>'
+        f'<span class="pc-info"><span class="pc-cat">{esc(v["categoria"])}</span><span class="pc-t">{esc(v["titulo"])}</span><span class="pc-cli">{esc(v["desc"])}</span></span></button>'
+        for i, v in enumerate(v for v in leer_videos().values() if v["unidad"] == unidad))
+    return f'<div class="vcards">{tarjetas}</div>'
 
 
 # ---------------------------------------------------------------------------
@@ -694,7 +718,7 @@ def tarjeta_articulo(a, r):
     return (f'<a class="post-card tilt reveal" href="{r}blog/{a["slug"]}.html" data-cursor="Leer" data-unidad="{a.get("unidad", "")}">'
             f'<span class="post-meta"><i>{etiqueta}</i><time datetime="{a["fecha"]}">{fecha_larga(a["fecha"])}</time></span>'
             f'<strong>{esc(a["titulo"])}</strong><span class="post-res">{esc(a["descripcion"])}</span>'
-            f'<span class="post-mas">{a["minutos"]} min de lectura <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>')
+            f'<span class="post-mas">{"Video y " if a.get("video") else ""}{a["minutos"]} min de lectura <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>')
 
 
 def caja_suscripcion(r, origen="blog"):
@@ -735,6 +759,10 @@ def pagina_articulo(a, todos):
     arte = [x for x in RECORTES_ARTE if x != recorte]
     partes = re.split(r'(?=<h2 id="[^"]*" class="nl-sec">)', a["html"])
     html_esc = partes[0]
+    video = leer_videos()[a["video"]] if a.get("video") else None  # KeyError = id mal escrito en la cabecera
+    if video:
+        html_esc = (f'<section class="nl-video"><div class="nl-video-marco reveal"><video src="{r}assets/video/{video["id"]}.mp4" poster="{r}assets/img/videos/{video["id"]}.jpg" '
+                    f'controls playsinline preload="none" width="720" height="1280" aria-label="Video: {esc(video["titulo"])}"></video></div><div class="nl-esc-txt">{partes[0]}</div></section>')
     for n, parte in enumerate(partes[1:]):
         fig = arte[((a["edicion"] - 1) * 4 + n) % len(arte)]
         lado = "izq" if n % 2 == 0 else "der"
@@ -783,6 +811,8 @@ def pagina_articulo(a, todos):
         {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE_URL + "/"},
         {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE_URL + "/blog/"},
         {"@type": "ListItem", "position": 3, "name": a["titulo"]}]}
+    if video:
+        ld["video"] = video_jsonld(video)
     return pagina(cuerpo=cuerpo, titulo=a["titulo"], descripcion=a["descripcion"],
                   ruta=f"blog/{a['slug']}.html", activo="blog", r=r, tono=u[0],
                   jsonld=[ld, migas], og_tipo="article", clase="es-articulo")
@@ -890,6 +920,8 @@ def construir():
         ultimos = "".join(tarjeta_articulo(a, r) for a in arts[: int(datos.get("posts", 3))])
         cuerpo = poner_fotos(cuerpo.replace("{{R}}", r).replace("{{BLOG_ULTIMOS}}", ultimos))
         cuerpo = re.sub(r"\{\{PROYECTOS:(\w+)\}\}", lambda m: proyectos_html(m.group(1), r), cuerpo)
+        unidades_video = re.findall(r"\{\{VIDEOS:(\w+)\}\}", cuerpo)
+        cuerpo = re.sub(r"\{\{VIDEOS:(\w+)\}\}", lambda m: videos_html(m.group(1), r), cuerpo)
         cuerpo = re.sub(r"\{\{SERVICIOS:(\w+)\}\}", lambda m: servicios_html(m.group(1), r), cuerpo)
         if "{{PRODUCTOS}}" in cuerpo:
             cuerpo = cuerpo.replace("{{PRODUCTOS}}", productos_html(r))
@@ -913,6 +945,9 @@ def construir():
                     {"@type": "Question", "name": re.sub("<[^>]+>", "", q).strip(),
                      "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a).strip()}} for q, a in preguntas]}
                 jsonld = [x for x in [jsonld, faq] if x]
+        if unidades_video:
+            jsonld = (jsonld if isinstance(jsonld, list) else [jsonld] if jsonld else []) + [
+                video_jsonld(v) for v in leer_videos().values() if v["unidad"] in unidades_video]
         escribir(ruta, pagina(cuerpo=cuerpo, titulo=datos["titulo"], descripcion=datos["descripcion"], ruta=ruta,
                               activo=datos.get("menu", ""), r=r, tono=datos.get("tono", "petroleo"),
                               jsonld=jsonld, clase=datos.get("clase", "")))
