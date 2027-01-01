@@ -197,7 +197,6 @@
    "pos": "50% 61%",
    "anio": "2026"
   },
-  {"unidad": "produccion", "categoria": "Animación", "titulo": "El mapa del folclor colombiano", "cliente": "Serie educativa de Alejo Melo", "desc": "Cuatro regiones, cuatro ritmos: cumbia en el Caribe, bambuco en los Andes, currulao en el Pacífico y joropo en los Llanos.", "img": "assets/img/videos/mapa-del-folclor.jpg", "pos": "50% 30%", "video": "assets/video/mapa-del-folclor.mp4", "vertical": true, "anio": "2026", "youtube": ""},
   {
    "unidad": "produccion",
    "categoria": "Animación",
