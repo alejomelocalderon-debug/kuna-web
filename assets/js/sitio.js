@@ -307,9 +307,9 @@ gl_FragColor=vec4(col,1.);}`;
   document.addEventListener('click', (e) => { $$('.nav-grupo.abierto').forEach((g) => { if (!g.contains(e.target) && innerWidth > 1180) { g.classList.remove('abierto'); $('.nav-desplegar', g).setAttribute('aria-expanded', 'false'); } }); });
 
   /* ---------- Reel ---------- */
-  function modal(html) {
+  function modal(html, nombre = 'Reel de KUNA') {
     const m = document.createElement('div');
-    m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Reel de KUNA');
+    m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', nombre);
     m.innerHTML = `<div class="modal-fondo" data-cerrar></div><div class="modal-caja"><button type="button" class="modal-x" data-cerrar aria-label="Cerrar">×</button>${html}</div>`;
     body.appendChild(m); body.style.overflow = 'hidden';
     const cerrar = () => { m.remove(); body.style.overflow = ''; removeEventListener('keydown', esc); };
@@ -486,11 +486,14 @@ gl_FragColor=vec4(col,1.);}`;
     $('.pc-btn', c).addEventListener('click', () => {
       sale();
       const media = yt ? `<div class="modal-media"><iframe src="${ytUrl(yt, true)}" title="${$('.pc-t', c).textContent}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>`
-        : vid ? `<div class="modal-media"><video src="${vid}" autoplay controls playsinline style="width:100%;display:block"></video></div>`
+        : vid ? `<div class="modal-media${'vertical' in c.dataset ? ' modal-vertical' : ''}"><video src="${vid}" autoplay controls playsinline style="width:100%;display:block"></video></div>`
         : `<div class="modal-media modal-poster">${vis.outerHTML}${'sinVideo' in c.dataset ? '' : '<span class="modal-pronto">Video próximamente</span>'}</div>`;
       modal(`${media}<div class="modal-txt"><p class="eyebrow">${$('.pc-cat', c).textContent}</p><h3>${$('.pc-t', c).textContent}</h3>${$('.pc-cli', c) ? `<p class="modal-cli">${$('.pc-cli', c).textContent}</p>` : ''}${$('.pc-detalle', c).innerHTML}</div>`);
     });
   });
+
+  /* ---------- Videos verticales propios ---------- */
+  $$('.vcard').forEach((c) => c.addEventListener('click', () => modal(`<div class="modal-media modal-vertical"><video src="${c.dataset.video}" poster="${$('img', c).src}" autoplay controls playsinline></video></div><div class="modal-txt"><p class="eyebrow">${$('.pc-cat', c).textContent}</p><h3>${$('.pc-t', c).textContent}</h3><p>${$('.pc-cli', c).textContent}</p></div>`, $('.pc-t', c).textContent)));
 
   /* ---------- Recortes flotantes: parallax al hacer scroll ---------- */
   const flotas = $$('.flota');
