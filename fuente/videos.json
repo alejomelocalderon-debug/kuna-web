@@ -4,8 +4,6 @@
   {"id": "por-que-tu-equipo-no-se-entera", "unidad": "consultoria", "categoria": "Comunicación interna", "titulo": "Por qué tu equipo no se entera de lo que comunicas", "desc": "Cuatro causas y cómo resolverlas.", "fecha": "2026-12-31", "duracion": 69},
   {"id": "cultura-organizacional", "unidad": "consultoria", "categoria": "Cultura organizacional", "titulo": "La cultura no está en la pared", "desc": "Los tres niveles de Schein y cuatro preguntas para mirar tu empresa.", "fecha": "2026-12-31", "duracion": 86},
   {"id": "canales-y-frecuencia", "unidad": "consultoria", "categoria": "Comunicación interna", "titulo": "No todo mensaje va por el mismo canal", "desc": "Cuatro preguntas para tu plan de comunicación.", "fecha": "2026-12-31", "duracion": 92},
-  {"id": "bienestar-laboral", "unidad": "blog", "categoria": "Bienestar laboral", "titulo": "El bienestar no se regala, se diseña", "desc": "Qué es el burnout según la OMS y cuatro pasos para diseñar el bienestar.", "fecha": "2026-12-31", "duracion": 97},
-  {"id": "valores-que-se-practican", "unidad": "blog", "categoria": "Cultura organizacional", "titulo": "Un valor que no cuesta es una frase", "desc": "Los cuatro tipos de valores de Lencioni.", "fecha": "2026-12-31", "duracion": 80},
-  {"id": "pausas-activas", "unidad": "blog", "categoria": "Bienestar laboral", "titulo": "La pausa que nadie hace", "desc": "Pausas activas: una rutina y tres claves.", "fecha": "2026-12-31", "duracion": 79}
+  {"id": "bienestar-laboral", "unidad": "blog", "categoria": "Bienestar laboral", "titulo": "El bienestar no se regala, se diseña", "desc": "Qué es el burnout según la OMS y cuatro pasos para diseñar el bienestar.", "fecha": "2026-12-31", "duracion": 97}
  ]
 }

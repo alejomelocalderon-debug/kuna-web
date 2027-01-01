@@ -12,7 +12,7 @@ Orden de prioridad: el agente toma el primer `pendiente`. Se alternan las tres u
 | 6 | Plan de comunicación interna paso a paso (con plantilla) | consultoria | plan de comunicación interna, comunicación corporativa | publicado 2026-12-15 |
 | 7 | Cómo automatizar procesos de una pyme con n8n e IA | gestion | automatización de procesos pymes, n8n Colombia | pendiente |
 | 8 | Video corporativo: tipos, duración y cómo planearlo | produccion | video corporativo empresa, video institucional | pendiente |
-| 9 | Cultura organizacional: cómo pasar de los valores en la pared a la práctica | consultoria | cultura organizacional ejemplos, valores corporativos | publicado 2026-12-31 (valores corporativos, con video) |
+| 9 | Cultura organizacional: cómo pasar de los valores en la pared a la práctica | consultoria | cultura organizacional ejemplos, valores corporativos | listo: sale cuando el video se publique en LinkedIn |
 | 10 | Flujo de caja para asociaciones y fundaciones: guía práctica | gestion | flujo de caja asociación, proyección de pagos | pendiente |
 | 11 | Microdramas verticales: el nuevo formato de ficción para TikTok y Reels | produccion | microdramas verticales, series verticales | pendiente |
 | 12 | Actividades de bienestar para cajas de compensación y empresas afiliadas | consultoria | bienestar cajas de compensación, actividades de integración | pendiente |
@@ -29,4 +29,4 @@ Orden de prioridad: el agente toma el primer `pendiente`. Se alternan las tres u
 | 23 | Cómo comunicar un cambio organizacional sin generar rumores (reestructuración, nuevo sistema, fusión) | consultoria | comunicación del cambio organizacional, gestión del cambio comunicación | pendiente |
 | 24 | Inducción de personal creativa: cómo diseñar una inducción experiencial | consultoria | inducción de personal ideas, programa de inducción empresa | pendiente |
 | 25 | Estrategia de bienestar laboral: 4 pasos para prevenir el burnout (con video) | consultoria | estrategia de bienestar laboral, burnout laboral | publicado 2026-12-31 |
-| 26 | Pausas activas en el trabajo: rutina corta y 3 claves (con video) | consultoria | pausas activas en el trabajo, Ley 1355 de 2009 | publicado 2026-12-31 |
+| 26 | Pausas activas en el trabajo: rutina corta y 3 claves (con video) | consultoria | pausas activas en el trabajo, Ley 1355 de 2009 | listo: sale cuando el video se publique en LinkedIn |
