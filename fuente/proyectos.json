@@ -197,7 +197,19 @@
    "pos": "50% 61%",
    "anio": "2026"
   },
-  {"unidad": "produccion", "categoria": "Animación", "titulo": "El mapa del folclor colombiano", "cliente": "Serie educativa de Alejo Melo", "desc": "Cuatro regiones, cuatro ritmos: cumbia en el Caribe, bambuco en los Andes, currulao en el Pacífico y joropo en los Llanos.", "img": "assets/img/videos/mapa-del-folclor.jpg", "pos": "50% 30%", "video": "assets/video/mapa-del-folclor.mp4", "vertical": true, "anio": "2026", "youtube": ""},
+  {
+   "unidad": "produccion",
+   "categoria": "Animación",
+   "titulo": "El mapa del folclor colombiano",
+   "cliente": "Serie educativa de Alejo Melo",
+   "desc": "Cuatro regiones, cuatro ritmos: cumbia en el Caribe, bambuco en los Andes, currulao en el Pacífico y joropo en los Llanos.",
+   "img": "assets/img/videos/mapa-del-folclor.jpg",
+   "pos": "50% 30%",
+   "video": "assets/video/mapa-del-folclor.mp4",
+   "vertical": true,
+   "anio": "2026",
+   "youtube": ""
+  },
   {
    "unidad": "produccion",
    "categoria": "Animación",
@@ -388,7 +400,7 @@
    "titulo": "10-15 Saturday Night",
    "desc": "Videoclip.",
    "fondo": "fo-2",
-   "youtube": ""
+   "youtube": "https://youtu.be/NVRgyN-IX-4"
   },
   {
    "unidad": "produccion",
@@ -396,7 +408,7 @@
    "titulo": "We Will Rock You",
    "desc": "Tráiler del musical.",
    "fondo": "fo-7",
-   "youtube": ""
+   "youtube": "https://youtu.be/65QnPnDTvhw"
   },
   {
    "unidad": "gestion",
