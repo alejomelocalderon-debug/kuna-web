@@ -458,12 +458,26 @@ gl_FragColor=vec4(col,1.);}`;
     });
   });
 
+  /* ---------- Proyectos plegados: se ve la selección y el resto con un botón ---------- */
+  const desplegar = (caja) => {
+    if (!caja || !caja.classList.contains('plegado')) return;
+    caja.classList.remove('plegado');
+    const b = $(`[data-ver-todos="#${caja.id}"]`); if (b) b.parentElement.hidden = true;
+  };
+  $$('.pcards.plegable').forEach((c) => c.classList.add('plegado'));
+  $$('[data-ver-todos]').forEach((b) => b.addEventListener('click', () => {
+    const caja = $(b.dataset.verTodos);
+    desplegar(caja);
+    const sig = $('.pcard[data-mas] .pc-btn', caja); if (sig) sig.focus({ preventScroll: true });
+  }));
+
   /* ---------- Filtros (blog, servicios, filmografía, proyectos) ---------- */
   $$('.filtros:not(.org-filtros)').forEach((g) => {
     const destino = g.dataset.filtroGrupo;
     $$('button', g).forEach((f) => f.addEventListener('click', () => {
       $$('button', g).forEach((x) => x.classList.toggle('on', x === f));
       const items = destino ? $$('[data-cat]', $(destino)) : $$('.posts-lista .post-card');
+      if (destino) desplegar($(destino));
       items.forEach((p) => p.classList.toggle('fuera', f.dataset.f !== 'todo' && !((destino ? (p.dataset.cats || p.dataset.cat) : p.dataset.unidad) || '').split(' ').includes(f.dataset.f)));
     }));
   });

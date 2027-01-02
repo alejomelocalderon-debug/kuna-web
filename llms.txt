@@ -6,11 +6,11 @@ Contacto: WhatsApp +57 322 265 8287 · gerenciageneral@kunamedios.com
 
 ## Páginas
 - [Inicio](https://kunamedios.com/)
-- [Historia](https://kunamedios.com/historia.html)
 - [Quiénes somos](https://kunamedios.com/nosotros.html)
 - [Propósito](https://kunamedios.com/proposito.html)
 - [Blog](https://kunamedios.com/blog/)
-- [Contáctanos](https://kunamedios.com/contacto.html)
+- [Contacto](https://kunamedios.com/contacto.html)
+- [Historia](https://kunamedios.com/historia.html)
 - [Consultoría organizacional](https://kunamedios.com/consultoria.html): Comunicación corporativa, cultura y bienestar laboral
 - [Producción audiovisual](https://kunamedios.com/produccion.html): Cine, video, fotografía, diseño, animación, redes, teatro y eventos
 - [Gestión e inteligencia artificial](https://kunamedios.com/gestion.html): Apoyo administrativo y contable, automatización e IA
