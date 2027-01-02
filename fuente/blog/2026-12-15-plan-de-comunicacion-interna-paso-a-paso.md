@@ -1,6 +1,6 @@
 ---
-titulo: Plan de comunicación interna paso a paso (con plantilla para tu empresa)
-descripcion: Cómo armar un plan de comunicación interna en 7 pasos: diagnóstico, públicos, mensajes, canales, calendario y medición. Incluye plantilla para empresas en Colombia.
+titulo: Plan de comunicación interna: 7 pasos y plantilla en Excel
+descripcion: Plan de comunicación interna en 7 pasos, con plantilla gratis en Excel: públicos, mensajes, canales, calendario y medición. Lista para usar en tu empresa.
 fecha: 2026-12-15
 autor: Alejandro Melo
 categoria: Consultoría organizacional
@@ -35,7 +35,7 @@ slug: plan-de-comunicacion-interna-paso-a-paso
 
 ## La plantilla
 
-Una tabla con ocho columnas: objetivo, público, mensaje, canal, formato, fecha, responsable e indicador.
+[Descarga gratis la plantilla en Excel](../assets/recursos/plantilla-plan-de-comunicacion-interna.xlsx). Trae una fila por acción con objetivo, público, mensaje, canal, formato, fecha, responsable e indicador, y una hoja que calcula el avance.
 
 ::: grafico Ejemplo: acciones por mes en un primer trimestre | Ejemplo de plantilla para un plan nuevo.
 Mes 1 · diagnóstico | 3
