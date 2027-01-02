@@ -9,7 +9,7 @@ palabras_clave: plan de comunicación interna, comunicación corporativa, comuni
 imagen: taller_presenta
 slug: plan-de-comunicacion-interna-paso-a-paso
 ---
-"A mí nadie me avisó." Si esa frase suena en tu empresa, lo que falta no son mensajes: es un plan.
+"A mí nadie me avisó." Si esa frase suena en tu empresa, lo que falta no son mensajes: es un plan. Y detrás de un buen plan hay una [cultura organizacional](../servicios/consultoria-en-cultura-organizacional.html) clara.
 
 ::: claves En 30 segundos
 - Un plan dice qué se comunica, a quién, por dónde, cuándo y cómo se mide.
