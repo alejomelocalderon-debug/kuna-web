@@ -1,10 +1,10 @@
 {
- "_nota": "Proyectos de KUNA por unidad. Para que un video se vea al pasar el cursor, pega en 'youtube' el enlace del video (youtu.be/... o youtube.com/watch?v=...). 'destacado': true lo pone más grande.",
+ "_nota": "Proyectos de KUNA por unidad. Para que un video se vea al pasar el cursor, pega en 'youtube' el enlace del video (youtu.be/... o youtube.com/watch?v=...). 'destacado': true lo pone más grande. 'arriba': true lo deja en la selección que se ve primero; los demás salen con el botón 'Ver los N proyectos'.",
  "proyectos": [
   {
    "unidad": "consultoria",
    "categoria": "Comunicación corporativa",
-   "titulo": "Universidad Kilómetro 0",
+   "titulo": "Universidad Kilómetro 0", "arriba": true,
    "cliente": "Solvexa",
    "desc": "Universidad corporativa diseñada para Solvexa: formación, cultura y comunicación para los equipos de una empresa de transporte y logística.",
    "img": "https://solvexalogistica.com.co/images/homepage/servicio-transporte-quimicos-solvexa.jpg",
@@ -15,7 +15,7 @@
   {
    "unidad": "consultoria",
    "categoria": "Cultura organizacional",
-   "titulo": "Solverso",
+   "titulo": "Solverso", "arriba": true,
    "cliente": "Solvexa",
    "desc": "Programa de innovación de Solvexa: un espacio para que los colaboradores propongan y desarrollen ideas que mejoran la operación.",
    "logo": "https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg",
@@ -35,7 +35,7 @@
   {
    "unidad": "consultoria",
    "categoria": "Bienestar laboral",
-   "titulo": "Bienestar en Marcha",
+   "titulo": "Bienestar en Marcha", "arriba": true,
    "cliente": "Solvexa",
    "desc": "Programa de bienestar laboral para los colaboradores de Solvexa.",
    "logo": "https://solvexalogistica.com.co/images/logo-solvexa-blanco.svg",
@@ -45,7 +45,7 @@
   {
    "unidad": "consultoria",
    "categoria": "Comunicación corporativa",
-   "titulo": "Comunicación interna y LinkedIn",
+   "titulo": "Comunicación interna y LinkedIn", "arriba": true,
    "cliente": "Solvexa",
    "desc": "Ejemplos de lo que KUNA crea para comunicación organizacional: piezas de LinkedIn, campañas internas y mensajes de fin de año, hechas para Solvexa.",
    "img": "assets/img/proyectos/solvexa-comunicacion.jpg",
@@ -56,7 +56,7 @@
   {
    "unidad": "consultoria",
    "categoria": "Comunicación corporativa",
-   "titulo": "Meta de ventas",
+   "titulo": "Meta de ventas", "arriba": true,
    "cliente": "Brinsa",
    "desc": "Comunicación corporativa para acompañar y celebrar la meta de ventas de Brinsa.",
    "logo": "https://www.brinsa.com.co/sites/default/files/Brinsa_Full-color_127%20x%2040%20p%C3%ADxeles_1.png",
@@ -67,7 +67,7 @@
   {
    "unidad": "consultoria",
    "categoria": "Cultura organizacional",
-   "titulo": "Plan de reconocimiento",
+   "titulo": "Plan de reconocimiento", "arriba": true,
    "cliente": "Brinsa",
    "anio": "2023",
    "desc": "Pieza audiovisual del plan de reconocimiento a los colaboradores de Brinsa.",
@@ -96,7 +96,7 @@
   {
    "unidad": "produccion",
    "categoria": "Cortometraje",
-   "titulo": "Lo que guarda el monte",
+   "titulo": "Lo que guarda el monte", "arriba": true,
    "cliente": "MinTIC · Historias del Cambio",
    "desc": "Cortometraje ganador de la convocatoria Historias del Cambio del Ministerio TIC. Uno de los proyectos más importantes de KUNA.",
    "fondo": "fv-monte",
@@ -109,7 +109,7 @@
   {
    "unidad": "produccion",
    "categoria": "Series y TV",
-   "titulo": "No Estás Solo",
+   "titulo": "No Estás Solo", "arriba": true,
    "cliente": "Serie original de KUNA",
    "desc": "Historias de terror animadas en español, para adolescentes y adultos, con narración actuada y clips verticales para redes.",
    "img": "assets/img/proyectos/no-estas-solo.jpg",
@@ -119,7 +119,7 @@
   {
    "unidad": "produccion",
    "categoria": "Corporativo y comercial",
-   "titulo": "Comercial Decathlon",
+   "titulo": "Comercial Decathlon", "arriba": true,
    "cliente": "Decathlon",
    "desc": "Comercial para la marca deportiva Decathlon.",
    "fondo": "fo-decathlon",
@@ -129,7 +129,7 @@
   {
    "unidad": "produccion",
    "categoria": "Corporativo y comercial",
-   "titulo": "Comercial Pastelería San Loretto",
+   "titulo": "Comercial Pastelería San Loretto", "arriba": true,
    "cliente": "Pastelería San Loretto",
    "desc": "Comercial y B-roll de producto para Pastelería San Loretto.",
    "fondo": "fo-2",
@@ -139,7 +139,7 @@
   {
    "unidad": "produccion",
    "categoria": "Series y TV",
-   "titulo": "Cachivarte",
+   "titulo": "Cachivarte", "arriba": true,
    "cliente": "Serie original de KUNA",
    "desc": "Programa de arte para niños de Latinoamérica. Ali Colores, el títere Retazo y Los Cachivaches, objetos que cobraron vida, proponen manualidades, un dato curioso y un número de baile, teatro, música, danza o circo en cada capítulo.",
    "img": "assets/img/proyectos/cachivarte.jpg",
@@ -157,7 +157,7 @@
   {
    "unidad": "produccion",
    "categoria": "Corporativo y comercial",
-   "titulo": "Programa de prepensionados",
+   "titulo": "Programa de prepensionados", "arriba": true,
    "cliente": "Brinsa",
    "desc": "Video del programa de prepensionados de Brinsa.",
    "fondo": "fo-6",
@@ -167,7 +167,7 @@
   {
    "unidad": "produccion",
    "categoria": "Fotografía",
-   "titulo": "Fotografía corporativa Solvexa",
+   "titulo": "Fotografía corporativa Solvexa", "arriba": true,
    "cliente": "Solvexa",
    "desc": "Fotografía de la flota y la operación de Solvexa para sus piezas de comunicación.",
    "img": "assets/img/proyectos/solvexa-fotografia.jpg",
@@ -188,7 +188,7 @@
   {
    "unidad": "produccion",
    "categoria": "Eventos",
-   "titulo": "Premios Bravo",
+   "titulo": "Premios Bravo", "arriba": true,
    "cliente": "Premios Bravo",
    "desc": "Entrevistas a las maestras y maestros homenajeados, backstage de la ceremonia y coordinación administrativa de la edición 2026.",
    "fondo": "fo-bravo",
@@ -222,7 +222,7 @@
   {
    "unidad": "produccion",
    "categoria": "Animación",
-   "titulo": "EMOTIONARIUM",
+   "titulo": "EMOTIONARIUM", "arriba": true,
    "cliente": "Animación original de KUNA",
    "desc": "¿Y si las emociones se vendieran? En una ciudad sin color, la gente hace fila para comprar emociones enjauladas, hasta que alguien decide liberarlas. Capítulo piloto: «La Rebelión de la Alegría».",
    "fondo": "fo-13",
@@ -354,7 +354,7 @@
   {
    "unidad": "produccion",
    "categoria": "Largometraje",
-   "titulo": "Alba Layla",
+   "titulo": "Alba Layla", "arriba": true,
    "anio": "2021",
    "desc": "Retrato de la cantante Alba Layla, entre el escenario, las entrevistas y el camerino, adaptado de la dramaturgia de Carlos Araque. Guion audiovisual de Alejandro Melo.",
    "fondo": "fo-1",

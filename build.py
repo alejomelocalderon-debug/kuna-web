@@ -39,13 +39,11 @@ WEB_ALEJANDRO = ""
 REGION = "Cundinamarca"
 
 MENU = [
-    ("inicio", "Inicio", "index.html"),
-    ("historia", "Historia", "historia.html"),
-    ("nosotros", "Quiénes somos", "nosotros.html"),
     ("unidades", "Unidades", None),
+    ("nosotros", "Quiénes somos", "nosotros.html"),
     ("proposito", "Propósito", "proposito.html"),
     ("blog", "Blog", "blog/"),
-    ("contacto", "Contáctanos", "contacto.html"),
+    ("contacto", "Contacto", "contacto.html"),
 ]
 UNIDADES = [
     ("consultoria", "01", "Consultoría organizacional", "Comunicación corporativa, cultura y bienestar laboral", "consultoria.html"),
@@ -349,12 +347,11 @@ def menu_html(activo, r):
             on = " activo" if activo in [u[0] for u in UNIDADES] else ""
             items.append(
                 f'<div class="nav-grupo{on}"><button type="button" class="nav-desplegar" aria-expanded="false">'
-                f'Unidades <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>'
+                f'Servicios <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>'
                 f'<div class="nav-sub">{sub}</div></div>')
         else:
             on = ' class="activo" aria-current="page"' if activo == clave else ""
             items.append(f'<a href="{portada(r) if href == "index.html" else r + href}"{on}>{texto}</a>')
-    items.append(f'<a href="{r}intranet/" class="nav-intranet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Intranet</a>')
     return "\n    ".join(items)
 
 
@@ -402,7 +399,6 @@ def pagina(*, cuerpo, titulo, descripcion, ruta, activo, r, tono="petroleo", jso
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="obturador" aria-hidden="true"><i class="ob-a"></i><i class="ob-b"></i><span class="ob-tc">KUNA · 00:00:00:00</span></div>
 <div class="grano" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 <div class="barra-progreso" aria-hidden="true"><i></i></div>
 
 <header class="top" id="top">
@@ -419,7 +415,6 @@ def pagina(*, cuerpo, titulo, descripcion, ruta, activo, r, tono="petroleo", jso
 </main>
 
 <footer class="pie">
-  <div class="pie-marquee" aria-hidden="true"><div><span>Create the Future</span><span>Create the Future</span><span>Create the Future</span><span>Create the Future</span></div></div>
   <div class="wrap pie-grid">
     <div class="pie-marca">
       <img src="{r}assets/img/logo-negativo.png" alt="KUNA" width="120" height="132" loading="lazy">
@@ -431,7 +426,7 @@ def pagina(*, cuerpo, titulo, descripcion, ruta, activo, r, tono="petroleo", jso
     </nav>
     <nav aria-label="KUNA">
       <h2>KUNA</h2>
-      <a href="{r}historia.html">Historia</a><a href="{r}nosotros.html">Quiénes somos</a><a href="{r}blog/">Blog</a><a href="{r}intranet/">Intranet del equipo</a>
+      <a href="{r}historia.html">Historia</a><a href="{r}nosotros.html">Quiénes somos</a><a href="{r}proposito.html">Propósito</a><a href="{r}blog/">Blog</a><a href="{r}intranet/">Intranet del equipo</a>
     </nav>
     <div>
       <h2>Contacto</h2>
@@ -477,6 +472,11 @@ def proyectos_html(unidad, r):
     datos = [p for p in leer_proyectos()["proyectos"] if p["unidad"] == unidad]
     if not datos:
         return ""
+    datos.sort(key=lambda p: not p.get("arriba"))  # primero la selección; el resto queda plegado
+    arriba = sum(1 for p in datos if p.get("arriba"))
+    plegar = 0 < arriba < len(datos)
+    if plegar:
+        datos = [{**p, "mas": not p.get("arriba")} for p in datos]
     cats = []
     for p in datos:
         if p["categoria"] not in cats:
@@ -485,9 +485,27 @@ def proyectos_html(unidad, r):
         f'<button type="button" data-f="{slugify(c)}">{esc(c)}</button>' for c in cats) if len(cats) > 1 else ""
     tarjetas = tarjetas_proyecto(datos, r)
     return (f'<div class="filtros reveal" role="group" aria-label="Filtrar proyectos" data-filtro-grupo="#pc-{unidad}">{filtros}</div>'
-            f'<div class="pcards" id="pc-{unidad}">{"".join(tarjetas)}</div>'
-            '<p class="pc-nota reveal">Pasa el cursor sobre un proyecto con ▶ para ver un adelanto; haz clic para verlo con sonido. '
+            f'<div class="pcards{" plegable" if plegar else ""}" id="pc-{unidad}">{"".join(tarjetas)}</div>'
+            + (f'<p class="pc-todos"><button type="button" class="btn btn-linea" data-ver-todos="#pc-{unidad}"><span>Ver los {len(datos)} proyectos</span></button></p>' if plegar else "") +
+            '<p class="pc-nota reveal">'
             '<a href="https://www.youtube.com/@KUNAMEDIOS" target="_blank" rel="noopener">Ver todos en nuestro canal de YouTube →</a></p>')
+
+
+# Selección de la portada, en este orden (títulos de fuente/proyectos.json)
+PORTADA = ["Lo que guarda el monte", "Comercial Decathlon", "Premios Bravo", "Comunicación interna y LinkedIn", "Plan de reconocimiento", "Zipa Lo Tiene"]
+
+
+def portada_proyectos_html(r):
+    todos = {p["titulo"]: p for p in leer_proyectos()["proyectos"]}
+    datos = [{**todos[t], "destacado": False} for t in PORTADA if t in todos]
+    return f'<div class="pcards pcards-3">{"".join(tarjetas_proyecto(datos, r))}</div>'
+
+
+def enlaces_servicios_html(unidad, r):
+    """Enlaces breves a las páginas de servicio de una unidad."""
+    lista = [x for x in leer_servicios() if unidad == x["unidad"] or unidad in x.get("tambien", [])]
+    return '<p class="srv-breves reveal"><b>También por separado:</b> ' + "".join(
+        f'<a href="{r}servicios/{x["slug"]}.html">{esc(x["corto"])}</a>' for x in lista) + "</p>"
 
 
 def tarjetas_proyecto(datos, r):
@@ -512,7 +530,7 @@ def tarjetas_proyecto(datos, r):
         cli = f'<span class="pc-cli">{esc(p["cliente"])}</span>' if p.get("cliente") else ""
         marca = '<span class="pc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' if (yt or p.get("video")) else ""
         tarjetas.append(
-            f'<article class="pcard reveal{" pc-dest" if p.get("destacado") else ""}{" pc-poster" if sin_img else ""}" data-cat="{slugify(p["categoria"])}" data-yt="{yt}"{video}{" data-sin-video" if p.get("sin_video") else ""}{" data-vertical" if p.get("vertical") else ""} style="--i:{i % 6}">'
+            f'<article class="pcard reveal{" pc-dest" if p.get("destacado") else ""}{" pc-poster" if sin_img else ""}" data-cat="{slugify(p["categoria"])}" data-yt="{yt}"{video}{" data-sin-video" if p.get("sin_video") else ""}{" data-vertical" if p.get("vertical") else ""}{" data-mas" if p.get("mas") else ""} style="--i:{i % 6}">'
             f'<button type="button" class="pc-btn" data-cursor="{"Ver" if (yt or p.get("video")) else "Leer"}" aria-label="Ver {esc(p["titulo"])}">'
             f'<span class="pc-visual {p.get("fondo", "fo-5")}">{visual}<span class="pc-obt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>{marca}</span>'
             f'<span class="pc-info"><span class="pc-cat">{esc(meta)}</span><span class="pc-t">{esc(p["titulo"])}</span>'
@@ -923,6 +941,8 @@ def construir():
         unidades_video = re.findall(r"\{\{VIDEOS:(\w+)\}\}", cuerpo)
         cuerpo = re.sub(r"\{\{VIDEOS:(\w+)\}\}", lambda m: videos_html(m.group(1), r), cuerpo)
         cuerpo = re.sub(r"\{\{SERVICIOS:(\w+)\}\}", lambda m: servicios_html(m.group(1), r), cuerpo)
+        cuerpo = re.sub(r"\{\{ENLACES_SERVICIOS:(\w+)\}\}", lambda m: enlaces_servicios_html(m.group(1), r), cuerpo)
+        cuerpo = cuerpo.replace("{{PORTADA_PROYECTOS}}", portada_proyectos_html(r))
         if "{{PRODUCTOS}}" in cuerpo:
             cuerpo = cuerpo.replace("{{PRODUCTOS}}", productos_html(r))
         if "{{APARATOS}}" in cuerpo:
@@ -1017,7 +1037,7 @@ def construir():
               "con automatización e inteligencia artificial para negocios, y productos digitales propios "
               f"({', '.join(p['nombre'] for p in leer_productos())}).", "",
               f"Contacto: WhatsApp {TELEFONO} · {CORREO}", "", "## Páginas"]
-    for clave, texto, href in MENU:
+    for clave, texto, href in [("inicio", "Inicio", "index.html"), *MENU, ("historia", "Historia", "historia.html")]:
         if href:
             lineas.append(f"- [{texto}]({SITE_URL}/{'' if href == 'index.html' else href})")
     for u in UNIDADES:
