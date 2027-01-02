@@ -10,6 +10,7 @@ Que quien busca lo que KUNA hace llegue al sitio y escriba por WhatsApp o desde 
 **Prioridad (Alejo, 1 ene 2027):** empresas que puedan pagar servicios de alto valor en producción audiovisual, contenido, inteligencia artificial
 a la medida, bienestar y cultura organizacional. Ante dos mejoras parecidas, gana la que le habla a gerencia, gestión humana, comunicaciones o mercadeo
 de una empresa mediana o grande. También pidió no saturar el sitio: mejora lo que existe antes de sumar páginas, y nada nuevo en el menú.
+No sumes secciones a Inicio ni a las unidades sin quitar otra.
 
 ## Qué página responde a cada búsqueda
 
