@@ -7,6 +7,10 @@ Es el único agente de tráfico: reemplaza al que corría martes y viernes.
 
 Que quien busca lo que KUNA hace llegue al sitio y escriba por WhatsApp o desde **Contáctanos**.
 
+**Prioridad (Alejo, 1 ene 2027):** empresas que puedan pagar servicios de alto valor en producción audiovisual, contenido, inteligencia artificial
+a la medida, bienestar y cultura organizacional. Ante dos mejoras parecidas, gana la que le habla a gerencia, gestión humana, comunicaciones o mercadeo
+de una empresa mediana o grande. También pidió no saturar el sitio: mejora lo que existe antes de sumar páginas, y nada nuevo en el menú.
+
 ## Qué página responde a cada búsqueda
 
 Una sola página por intención. Antes de crear algo nuevo, revisa esta tabla: si la búsqueda ya tiene página, mejora esa.
@@ -21,7 +25,11 @@ Las páginas de servicio salen de `fuente/servicios.json`.
 | talleres de teatro para empresas, teatro foro | servicios/talleres-de-teatro-para-empresas.html |
 | chatbot de WhatsApp para empresas | servicios/chatbot-whatsapp-para-empresas.html |
 | outsourcing para asociaciones, fundaciones, ESAL | servicios/apoyo-administrativo-para-asociaciones-y-fundaciones.html |
-| comunicación interna, cultura, bienestar laboral | consultoria.html |
+| consultoría en cultura organizacional, clima, reconocimiento | servicios/consultoria-en-cultura-organizacional.html |
+| programas de bienestar laboral para empresas y cajas | servicios/programas-de-bienestar-laboral-para-empresas.html |
+| creación de contenido, manejo de redes y LinkedIn para empresas | servicios/creacion-de-contenido-para-empresas.html |
+| inteligencia artificial y automatización a la medida | servicios/inteligencia-artificial-a-la-medida-para-empresas.html |
+| comunicación interna y corporativa, consultoría organizacional | consultoria.html |
 | preguntas ("cómo", "qué es", "cuánto") | blog/ |
 
 ## Cada ejecución (una sola pasada, sin subagentes)
