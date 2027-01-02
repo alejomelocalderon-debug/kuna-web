@@ -37,7 +37,7 @@ La Organización Mundial de la Salud [lo describe como un fenómeno laboral](htt
 
 ## Beneficios o estrategia
 
-Los beneficios suman. Pero si no cambia cómo se trabaja, son un detalle bonito sobre un problema intacto.
+Los beneficios suman. Pero si no cambia cómo se trabaja, son un detalle bonito sobre un problema intacto. Así armamos un [programa de bienestar laboral](../servicios/programas-de-bienestar-laboral-para-empresas.html).
 
 ::: tip Tip KUNA
 Si el problema es la sobrecarga, ninguna clase de yoga lo resuelve. Lo resuelve repartir mejor las tareas o ajustar los plazos.
