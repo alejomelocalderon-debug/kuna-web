@@ -223,10 +223,12 @@
    "unidad": "produccion",
    "categoria": "Animación",
    "titulo": "EMOTIONARIUM",
-   "cliente": "",
-   "desc": "Cortometraje animado.",
+   "cliente": "Animación original de KUNA",
+   "desc": "¿Y si las emociones se vendieran? En una ciudad sin color, la gente hace fila para comprar emociones enjauladas, hasta que alguien decide liberarlas. Capítulo piloto: «La Rebelión de la Alegría».",
    "fondo": "fo-13",
-   "youtube": ""
+   "youtube": "",
+   "img": "assets/img/proyectos/emotionarium.jpg",
+   "pos": "100% 50%"
   },
   {
    "unidad": "produccion",
@@ -260,18 +262,21 @@
    "categoria": "Cortometraje",
    "titulo": "Imitador de Aves",
    "anio": "2018",
-   "desc": "Cortometraje.",
+   "desc": "Entre las carpas de un circo, un joven de tirantes abre los brazos como un ave y termina frente a la cuerda floja.",
    "fondo": "fo-4",
-   "youtube": ""
+   "youtube": "",
+   "img": "assets/img/proyectos/imitador-de-aves.jpg"
   },
   {
    "unidad": "produccion",
    "categoria": "Cortometraje",
    "titulo": "Futuro",
    "anio": "2021",
-   "desc": "Cortometraje.",
+   "desc": "Filminuto experimental hecho en Zipaquirá: tres jóvenes pasan de la inquietud a la violencia, bajo el lema S.O.S. Colombia.",
    "fondo": "fo-5",
-   "youtube": ""
+   "youtube": "",
+   "img": "assets/img/proyectos/futuro.jpg",
+   "pos": "75% 50%"
   },
   {
    "unidad": "produccion",
@@ -314,9 +319,11 @@
    "categoria": "Documental",
    "titulo": "La Brújula Dorada",
    "anio": "2021",
-   "desc": "Documental.",
+   "desc": "Un recorrido por la Reserva EcoShezua entre bosque nativo, restauración ecológica y rituales de tierra, agua y fuego.",
    "fondo": "fo-10",
-   "youtube": ""
+   "youtube": "",
+   "img": "assets/img/proyectos/la-brujula-dorada.jpg",
+   "pos": "60% 50%"
   },
   {
    "unidad": "produccion",
@@ -349,18 +356,23 @@
    "categoria": "Largometraje",
    "titulo": "Alba Layla",
    "anio": "2021",
-   "desc": "Largometraje.",
+   "desc": "Retrato de la cantante Alba Layla, entre el escenario, las entrevistas y el camerino, adaptado de la dramaturgia de Carlos Araque. Guion audiovisual de Alejandro Melo.",
    "fondo": "fo-1",
    "destacado": true,
-   "youtube": ""
+   "youtube": "",
+   "cliente": "Telekinesis Producciones y 245 Films",
+   "img": "assets/img/proyectos/alba-layla.jpg"
   },
   {
    "unidad": "produccion",
    "categoria": "Largometraje",
    "titulo": "Juego de Niños",
-   "desc": "Largometraje.",
+   "desc": "Celeste, una joven en silla de ruedas, cruza una cortina desde su cuarto y entra a un show de circo lleno de malabares, monociclo y personajes de colores.",
    "fondo": "fo-5",
-   "youtube": ""
+   "youtube": "",
+   "img": "assets/img/proyectos/juego-de-ninos.jpg",
+   "pos": "30% 50%",
+   "anio": "2021"
   },
   {
    "unidad": "produccion",
@@ -382,9 +394,10 @@
    "unidad": "produccion",
    "categoria": "Series y TV",
    "titulo": "Siempre Fuerte",
-   "desc": "Serie.",
+   "desc": "Teaser de la historia de Alison Loaiza en Wattpad sobre una joven, su desesperación y una pregunta: ¿lograrán vivir?",
    "fondo": "fo-11",
-   "youtube": ""
+   "youtube": "",
+   "img": "assets/img/proyectos/siempre-fuerte.jpg"
   },
   {
    "unidad": "produccion",
@@ -393,6 +406,17 @@
    "desc": "Serie.",
    "fondo": "fo-6",
    "youtube": ""
+  },
+  {
+   "titulo": "Remake de The Office",
+   "unidad": "produccion",
+   "categoria": "Series y TV",
+   "cliente": "Ejercicio académico de la CUN",
+   "desc": "Recreación de una escena de la serie The Office.",
+   "fondo": "fo-4",
+   "youtube": "",
+   "img": "assets/img/proyectos/remake-the-office.jpg",
+   "pos": "20% 50%"
   },
   {
    "unidad": "produccion",
